@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-up SIP Calculator: Top-up SIP Returns with Yearly Increase</title>
+<meta name="description" content="Free step-up SIP calculator for India. See how raising your monthly SIP by a set % every year grows your money, compared with a regular SIP, with a yearly table.">
+<link rel="canonical" href="https://niveshcalc.com/step-up-sip-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Step-up SIP Calculator: Top-up SIP Returns with Yearly Increase">
+<meta property="og:description" content="Free step-up SIP calculator for India. See how raising your monthly SIP by a set % every year grows your money, compared with a regular SIP, with a yearly table.">
+<meta property="og:url" content="https://niveshcalc.com/step-up-sip-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Step-up SIP Calculator: Top-up SIP Returns with Yearly Increase", "description": "Free step-up SIP calculator for India. See how raising your monthly SIP by a set % every year grows your money, compared with a regular SIP, with a yearly table.", "url": "https://niveshcalc.com/step-up-sip-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a step-up SIP?", "acceptedAnswer": {"@type": "Answer", "text": "A SIP whose monthly amount rises by a set percentage or amount every year, usually to keep pace with your salary. It is also called a top-up SIP."}}, {"@type": "Question", "name": "How much should I step up my SIP each year?", "acceptedAnswer": {"@type": "Answer", "text": "Many investors use 5% to 10%, close to their yearly pay rise. A higher step-up builds a bigger corpus, as long as you can afford it."}}, {"@type": "Question", "name": "Can I stop the step-up later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most fund houses and apps let you change or stop the top-up, or the SIP itself, at any time without a penalty."}}, {"@type": "Question", "name": "Is a step-up SIP better than a regular SIP?", "acceptedAnswer": {"@type": "Answer", "text": "It builds a larger corpus because you invest more as your income grows. The returns on each rupee are the same; the gain comes from investing more over time."}}, {"@type": "Question", "name": "How are step-up SIP returns calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each year's instalments are worked out like a normal SIP, paid at the start of each month and compounded monthly, then left to grow until the end. The calculator adds up every year."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "Step-up SIP calculator", "item": "https://niveshcalc.com/step-up-sip-calculator.html"}]}</script>
+</head>
+<body data-calc="stepsip">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Step-up SIP</p>
+<h1>Step-up SIP Calculator</h1>
+<p class="lead">See what your SIP could grow to if you raise it a little every year, and how much more that gives you than a regular SIP.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Starting monthly SIP (&#8377;)</span><input type="number" id="amt" value="10000" min="500" max="200000" step="500" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="10000" min="500" max="200000" step="500" aria-label="Starting monthly SIP (&#8377;)">
+</div><div class="field">
+<label for="step"><span>Yearly step-up (%)<span class="hint">How much you raise the SIP each year</span></span><input type="number" id="step" value="10" min="0" max="50" step="1" inputmode="decimal"></label>
+<input type="range" id="step-r" value="10" min="0" max="50" step="1" aria-label="Yearly step-up (%)">
+</div><div class="field">
+<label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="12" min="1" max="30" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="12" min="1" max="30" step="0.1" aria-label="Expected return (% a year)">
+</div><div class="field">
+<label for="years"><span>Time period (years)</span><input type="number" id="years" value="10" min="1" max="40" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="10" min="1" max="40" step="1" aria-label="Time period (years)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total invested</dt><dd id="r-inv">&ndash;</dd><dt>Estimated returns</dt><dd id="r-gain">&ndash;</dd><dt>SIP in the last year</dt><dd id="r-last">&ndash;</dd><dt>Future value</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>How your step-up SIP grows each year</h2>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Monthly SIP</th><th>Invested so far</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Future value</strong> is what your SIP could be worth at the end. <strong>SIP in the last year</strong> is how large your monthly instalment will have become. The line below compares it with a regular SIP that never rises.</p>
+<p>The table shows your monthly SIP each year, the total you have put in so far, and the value. A step-up adds most in the later years, so the longer you invest, the bigger the gap over a regular SIP.</p>
+<p>Returns from equity funds go up and down; the expected return is an average, not a promise.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Rohan starts a SIP of &#8377;10,000 a month, raises it by 10% every year, and invests for 10 years at an expected 12%.</p>
+<div class="scroll"><table><tbody><tr><td>SIP in year 1 and year 2</td><td>&#8377;10,000, then &#8377;11,000</td></tr><tr><td>SIP in year 10</td><td>10,000 &times; 1.1<sup>9</sup> = &#8377;23,579</td></tr><tr><td>Total invested</td><td>&#8377;19,12,491</td></tr><tr><td>Future value</td><td><strong>&#8377;33,74,326</strong></td></tr><tr><td>Regular &#8377;10,000 SIP for comparison</td><td>&#8377;23,23,391</td></tr></tbody></table></div>
+<p>The step-up adds about &#8377;10.5 lakh to Rohan's final value. He invests &#8377;7.1 lakh more than with a regular SIP, and his money grows by &#8377;3.4 lakh more on top of that.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Value = &Sigma; P<sub>y</sub> &times; [((1 + i)<sup>12</sup> &minus; 1) &divide; i] &times; (1 + i) &times; (1 + i)<sup>12 &times; (N &minus; y)</sup></strong></p>
+<p>P<sub>y</sub> is the monthly SIP in year y, which is the starting SIP &times; (1 + step-up)<sup>y &minus; 1</sup>. i is the monthly return (annual rate &divide; 12 &divide; 100) and N is the number of years. Each year's twelve instalments are worked out like a normal SIP, paid at the start of each month, and then grow until the end of the period.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>What a step-up SIP is</h2>
+<p>A step-up SIP, also called a top-up SIP, is a SIP whose instalment goes up by a fixed percentage or amount once a year. Most mutual funds and apps let you set this when you start the SIP. The idea is simple: your salary usually rises every year, so your investment can rise with it, without you having to remember to increase it.</p>
+<h3>Why it makes such a difference</h3>
+<p>A regular SIP stays the same while your income and prices go up, so in real terms it shrinks each year. A step-up keeps your saving in line with your income. Because the extra money compounds for years, a modest 10% step-up can add 40% to 50% to the final value over 10 years, and far more over 20 or 25 years.</p>
+<h3>How much to step up</h3>
+<p>Many people choose 5% to 10%, close to their expected pay rise. If your pay rises faster, a higher step-up gets you to big goals sooner. You can also pause or lower the step-up later if money is tight. To work out the SIP you need for a goal, try our <a href="retirement-calculator.html">retirement calculator</a>; to see a plain SIP, use the <a href="sip-calculator.html">SIP calculator</a>.</p>
+<h3>Tax</h3>
+<p>A step-up SIP is taxed like any SIP. For equity funds, gains on units held more than 12 months are taxed at 12.5% above &#8377;1.25 lakh a year, and at 20% if sold sooner. Each instalment has its own holding period. See our <a href="capital-gains-tax-calculator.html">capital gains tax calculator</a>.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is a step-up SIP?</summary><p>A SIP whose monthly amount rises by a set percentage or amount every year, usually to keep pace with your salary. It is also called a top-up SIP.</p></details><details><summary>How much should I step up my SIP each year?</summary><p>Many investors use 5% to 10%, close to their yearly pay rise. A higher step-up builds a bigger corpus, as long as you can afford it.</p></details><details><summary>Can I stop the step-up later?</summary><p>Yes. Most fund houses and apps let you change or stop the top-up, or the SIP itself, at any time without a penalty.</p></details><details><summary>Is a step-up SIP better than a regular SIP?</summary><p>It builds a larger corpus because you invest more as your income grows. The returns on each rupee are the same; the gain comes from investing more over time.</p></details><details><summary>How are step-up SIP returns calculated?</summary><p>Each year's instalments are worked out like a normal SIP, paid at the start of each month and compounded monthly, then left to grow until the end. The calculator adds up every year.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="nps-calculator.html"><h3>NPS calculator</h3><p>NPS corpus, lump sum and monthly pension at 60.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a><a href="rd-calculator.html">RD calculator</a><a href="step-up-sip-calculator.html">Step-up SIP calculator</a><a href="ssy-calculator.html">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator.html">NPS calculator</a><a href="hra-calculator.html">HRA exemption calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

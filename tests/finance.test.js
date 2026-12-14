@@ -216,3 +216,59 @@ test('Capital gains: debt fund bought after April 2023 is always at slab rate', 
   assert.strictEqual(g.longTerm, false);
   assert.strictEqual(g.total, 15600);
 });
+
+// ---------------------------------------------------------------- Batch 4
+test('RD: ₹5,000 a month, 6.7%, 60 months matches India Post (₹3,56,830)', () => {
+  const d = F.rd(5000, 6.7, 60);
+  assert.strictEqual(r(d.value), 356829);
+  assert.strictEqual(d.invested, 300000);
+  assert.strictEqual(d.yearly.length, 5);
+  assert.strictEqual(r(d.yearly[4].value), r(d.value));
+});
+
+test('RD: ₹10,000 a month, 7%, 12 months (bank calculator)', () => {
+  assert.strictEqual(r(F.rd(10000, 7, 12).value), 124621);
+});
+
+test('Step-up SIP: 0% step-up equals a plain SIP', () => {
+  assert.strictEqual(r(F.stepUpSip(10000, 0, 12, 10).value), r(F.sip(10000, 12, 10).value));
+});
+
+test('Step-up SIP: ₹10,000, 10% step-up, 12%, 10 years (worked example)', () => {
+  const s = F.stepUpSip(10000, 10, 12, 10);
+  assert.strictEqual(r(s.invested), 1912491);
+  assert.strictEqual(r(s.value), 3374326);
+  assert.strictEqual(r(s.lastMonthly), 23579);
+});
+
+test('SSY: ₹1.5 lakh a year at 8.2% (worked example)', () => {
+  const s = F.ssy(150000, 8.2, 0, 2026);
+  assert.strictEqual(s.invested, 2250000);
+  assert.strictEqual(r(s.value), 7182119);
+  assert.strictEqual(s.maturityYear, 2047);
+  assert.strictEqual(s.yearly[15].deposit, 0);   // no deposits after year 15
+});
+
+test('NPS: ₹10,000 a month from 30 to 60 at 10%', () => {
+  const n = F.nps({ age: 30, retireAge: 60, monthly: 10000, ratePct: 10, stepPct: 0, lumpPct: 80, annuityPct: 6 });
+  assert.strictEqual(n.invested, 3600000);
+  assert.strictEqual(r(n.value), r(F.sip(10000, 10, 30).value));
+  assert.strictEqual(r(n.lump), r(n.value * 0.8));
+  assert.strictEqual(r(n.taxFreeLump), r(n.value * 0.6));
+  assert.strictEqual(r(n.pension), r(n.value * 0.2 * 0.06 / 12));
+});
+
+test('NPS: lump sum capped at 80%, but a corpus up to ₹8 lakh can be taken in full', () => {
+  assert.strictEqual(F.nps({ age: 30, retireAge: 60, monthly: 10000, ratePct: 10, lumpPct: 100, annuityPct: 6 }).lumpPct, 80);
+  assert.strictEqual(F.nps({ age: 55, retireAge: 60, monthly: 5000, ratePct: 8, lumpPct: 100, annuityPct: 6 }).lumpPct, 100);
+});
+
+test('HRA: least of the three limits (worked example)', () => {
+  const h = F.hra({ basic: 600000, da: 0, hraReceived: 300000, rent: 240000, metro: true });
+  assert.strictEqual(h.exempt, 180000);   // rent − 10% of salary
+  assert.strictEqual(h.taxable, 120000);
+  assert.strictEqual(h.limit, 'rent');
+  const n = F.hra({ basic: 600000, da: 0, hraReceived: 300000, rent: 400000, metro: false });
+  assert.strictEqual(n.exempt, 240000);   // 40% of salary
+  assert.strictEqual(n.limit, 'salary');
+});

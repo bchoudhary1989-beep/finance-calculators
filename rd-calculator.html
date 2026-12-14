@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)</title>
+<meta name="description" content="Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.">
+<link rel="canonical" href="https://niveshcalc.com/rd-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)">
+<meta property="og:description" content="Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.">
+<meta property="og:url" content="https://niveshcalc.com/rd-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)", "description": "Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.", "url": "https://niveshcalc.com/rd-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the post office RD interest rate now?", "acceptedAnswer": {"@type": "Answer", "text": "6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at."}}, {"@type": "Question", "name": "How is RD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use."}}, {"@type": "Question", "name": "Is RD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens."}}, {"@type": "Question", "name": "What if I miss an RD instalment?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months."}}, {"@type": "Question", "name": "Can I close an RD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "RD calculator", "item": "https://niveshcalc.com/rd-calculator.html"}]}</script>
+</head>
+<body data-calc="rd">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; RD</p>
+<h1>RD Calculator</h1>
+<p class="lead">See what a monthly recurring deposit at a bank or post office will be worth at maturity, and how much interest it earns.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Monthly deposit (&#8377;)</span><input type="number" id="amt" value="5000" min="100" max="200000" step="100" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="5000" min="100" max="200000" step="100" aria-label="Monthly deposit (&#8377;)">
+</div><div class="field">
+<label for="rate"><span>Interest rate (% a year)<span class="hint">Post office 5-year RD: 6.7% for October to December 2026</span></span><input type="number" id="rate" value="6.7" min="3" max="10" step="0.05" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="6.7" min="3" max="10" step="0.05" aria-label="Interest rate (% a year)">
+</div><div class="field">
+<label for="months"><span>Time period (months)<span class="hint">Post office RD runs for 60 months</span></span><input type="number" id="months" value="60" min="6" max="120" step="1" inputmode="decimal"></label>
+<input type="range" id="months-r" value="60" min="6" max="120" step="1" aria-label="Time period (months)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total deposited</dt><dd id="r-inv">&ndash;</dd><dt>Total interest</dt><dd id="r-gain">&ndash;</dd><dt>Maturity value</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Your RD balance each year</h2>
+<div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Invested</th><th>Returns</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Maturity value</strong> is what you get back at the end of the term. <strong>Total interest</strong> is the part the bank or post office adds. Interest on an RD is taxable at your slab rate, so the amount you keep after tax is a little lower.</p>
+<p>The table shows the balance at the end of each year. Interest grows faster in later years because more instalments are in the account and earlier interest earns interest too.</p>
+<p>Banks set their own RD rates, usually the same as their FD rate for that term. Change the rate box to compare banks.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Arjun opens a 5-year post office RD of &#8377;5,000 a month at 6.7%.</p>
+<div class="scroll"><table><tbody><tr><td>Quarterly rate</td><td>6.7% &divide; 4 = 1.675%</td></tr><tr><td>First instalment after 60 months (20 quarters)</td><td>5,000 &times; 1.01675<sup>20</sup> = &#8377;6,970</td></tr><tr><td>Last instalment after 1 month</td><td>5,000 &times; 1.01675<sup>1/3</sup> = &#8377;5,028</td></tr><tr><td>Total deposited</td><td>5,000 &times; 60 = &#8377;3,00,000</td></tr><tr><td><strong>Maturity value (all 60 added up)</strong></td><td><strong>&#8377;3,56,829</strong></td></tr></tbody></table></div>
+<p>Arjun earns &#8377;56,829 in interest. India Post's own table shows the same figure, rounded to &#8377;3,56,830.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>M = &Sigma; P &times; (1 + r/4)<sup>4 &times; t</sup></strong></p>
+<p>P is the monthly instalment, r is the yearly interest rate as a decimal, and t is the time in years that each instalment stays in the account. The first instalment stays for the full term, the last for one month. Interest is compounded every quarter, which is how Indian banks and India Post calculate RD maturity. The calculator adds up the grown value of every instalment.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How a recurring deposit works</h2>
+<p>A recurring deposit (RD) lets you save a fixed amount every month and earn a fixed interest rate on it, like a fixed deposit (FD) paid in instalments. It suits people who want a guaranteed return and the habit of saving from each month's salary. You choose the amount and term when you open it, and both stay fixed.</p>
+<h3>Post office RD</h3>
+<p>The India Post RD runs for 5 years, starts at &#8377;100 a month with no upper limit, and pays 6.7% for October to December 2026, compounded quarterly. The government reviews the rate every quarter, but your account keeps the rate it was opened at. You can extend it for another 5 years, and take a loan of up to half the balance after a year.</p>
+<h3>Bank RD</h3>
+<p>Bank RDs run from 6 months to 10 years. Rates are usually the same as the bank's FD rate for that term, and senior citizens often get about 0.5% more. Missing an instalment usually costs a small penalty, and breaking the RD early means a lower rate.</p>
+<h3>Tax on RD interest</h3>
+<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses &#8377;50,000 in a year (&#8377;1 lakh for senior citizens). You can submit Form 15G or 15H if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator.html">PPF calculator</a>.</p>
+<h3>RD or SIP?</h3>
+<p>An RD gives a fixed, guaranteed return. A <a href="sip-calculator.html">mutual fund SIP</a> can earn more over long periods, but returns go up and down. Many people use an RD for goals within 1 to 3 years and a SIP for longer goals.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is the post office RD interest rate now?</summary><p>6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at.</p></details><details><summary>How is RD interest calculated?</summary><p>Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use.</p></details><details><summary>Is RD interest taxable?</summary><p>Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens.</p></details><details><summary>What if I miss an RD instalment?</summary><p>Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months.</p></details><details><summary>Can I close an RD early?</summary><p>Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="ssy-calculator.html"><h3>Sukanya Samriddhi (SSY) calculator</h3><p>Maturity value of a Sukanya Samriddhi account for a girl child.</p></a></div>
+</section>
+<p class="disclaimer">Rates checked on 14 December 2026. Post office rates are set every quarter; we update them when they change. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a><a href="rd-calculator.html">RD calculator</a><a href="step-up-sip-calculator.html">Step-up SIP calculator</a><a href="ssy-calculator.html">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator.html">NPS calculator</a><a href="hra-calculator.html">HRA exemption calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

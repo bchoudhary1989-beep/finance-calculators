@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPS Calculator: National Pension System Corpus, Lump Sum and Pension</title>
+<meta name="description" content="Free NPS calculator for India. Find your NPS corpus at 60, the lump sum you can take (up to 80%), the tax-free part, and your monthly pension from the annuity.">
+<link rel="canonical" href="https://niveshcalc.com/nps-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="NPS Calculator: National Pension System Corpus, Lump Sum and Pension">
+<meta property="og:description" content="Free NPS calculator for India. Find your NPS corpus at 60, the lump sum you can take (up to 80%), the tax-free part, and your monthly pension from the annuity.">
+<meta property="og:url" content="https://niveshcalc.com/nps-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NPS Calculator: National Pension System Corpus, Lump Sum and Pension", "description": "Free NPS calculator for India. Find your NPS corpus at 60, the lump sum you can take (up to 80%), the tax-free part, and your monthly pension from the annuity.", "url": "https://niveshcalc.com/nps-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much NPS can I withdraw at 60?", "acceptedAnswer": {"@type": "Answer", "text": "Non-government subscribers can take up to 80% of the corpus as a lump sum and must buy an annuity with at least 20%. If the corpus is ₹8 lakh or less, you can withdraw all of it."}}, {"@type": "Question", "name": "Is the NPS lump sum tax-free?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 60% of the corpus is tax-free. If you take more, the amount above 60% is taxed at your slab rate in the year you receive it."}}, {"@type": "Question", "name": "How is NPS pension calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The part of your corpus that buys an annuity is multiplied by the annuity rate the insurer offers. For example, ₹50 lakh at 6% pays ₹3 lakh a year, or ₹25,000 a month, which is taxed as income."}}, {"@type": "Question", "name": "What return does NPS give?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how much you put in equity and on your fund manager. Over long periods, equity schemes have usually earned more than bond schemes, and a mixed portfolio is often estimated at 9% to 11% a year. Past returns are no guarantee."}}, {"@type": "Question", "name": "Can I continue NPS after 60?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can defer your exit and keep contributing or stay invested until 85, and take the lump sum in instalments."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "NPS calculator", "item": "https://niveshcalc.com/nps-calculator.html"}]}</script>
+</head>
+<body data-calc="nps">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; NPS</p>
+<h1>NPS Calculator</h1>
+<p class="lead">See what your National Pension System account could be worth at 60, how much you can take as a lump sum, and the monthly pension from the rest.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="age"><span>Your age now</span><input type="number" id="age" value="30" min="18" max="69" step="1" inputmode="decimal"></label>
+<input type="range" id="age-r" value="30" min="18" max="69" step="1" aria-label="Your age now">
+</div><div class="field">
+<label for="retage"><span>Age at exit<span class="hint">Normal exit is at 60; you can stay invested until 85</span></span><input type="number" id="retage" value="60" min="40" max="75" step="1" inputmode="decimal"></label>
+<input type="range" id="retage-r" value="60" min="40" max="75" step="1" aria-label="Age at exit">
+</div><div class="field">
+<label for="amt"><span>Monthly contribution (&#8377;)<span class="hint">Yours plus your employer's</span></span><input type="number" id="amt" value="10000" min="500" max="200000" step="500" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="10000" min="500" max="200000" step="500" aria-label="Monthly contribution (&#8377;)">
+</div><div class="field">
+<label for="step"><span>Yearly increase in contribution (%)</span><input type="number" id="step" value="0" min="0" max="20" step="1" inputmode="decimal"></label>
+<input type="range" id="step-r" value="0" min="0" max="20" step="1" aria-label="Yearly increase in contribution (%)">
+</div><div class="field">
+<label for="rate"><span>Expected return (% a year)<span class="hint">A mix of equity and bonds; 9% to 11% is a common estimate</span></span><input type="number" id="rate" value="10" min="5" max="14" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="10" min="5" max="14" step="0.1" aria-label="Expected return (% a year)">
+</div><div class="field">
+<label for="lump"><span>Lump sum at exit (% of corpus)<span class="hint">Up to 80%; 60% is tax-free</span></span><input type="number" id="lump" value="60" min="0" max="80" step="5" inputmode="decimal"></label>
+<input type="range" id="lump-r" value="60" min="0" max="80" step="5" aria-label="Lump sum at exit (% of corpus)">
+</div><div class="field">
+<label for="ann"><span>Annuity rate (% a year)<span class="hint">Pension rate from the insurer you buy the annuity from</span></span><input type="number" id="ann" value="6" min="4" max="9" step="0.1" inputmode="decimal"></label>
+<input type="range" id="ann-r" value="6" min="4" max="9" step="0.1" aria-label="Annuity rate (% a year)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total contributed</dt><dd id="r-inv">&ndash;</dd><dt>Corpus at exit</dt><dd id="r-total" class=big>&ndash;</dd><dt>Lump sum you take</dt><dd id="r-lump">&ndash;</dd><dt>Put into annuity</dt><dd id="r-annuity">&ndash;</dd><dt>Monthly pension</dt><dd id="r-pension" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Contributed</span><span><i class="k2"></i>Returns</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Your NPS corpus by age</h2>
+<div class="legend"><span><i class="k1"></i>Contributed</span><span><i class="k2"></i>Returns</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Age</th><th>Contributed</th><th>Returns</th><th>Corpus</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Corpus at exit</strong> is your estimated NPS balance when you leave. <strong>Lump sum you take</strong> is paid out at once; <strong>put into annuity</strong> buys a pension, and <strong>monthly pension</strong> is what that annuity pays. Pension is taxed as income each year.</p>
+<p>The line below the results says how much of the lump sum is tax-free. Up to 60% of the corpus is tax-free; anything you take above that is taxed at your slab rate.</p>
+<p>NPS returns depend on how your money is split between equity, corporate bonds and government bonds, and on your fund manager. Annuity rates change with interest rates. Treat the result as an estimate.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Sanjay is 30 and puts &#8377;10,000 a month into NPS until 60. He expects 10% a year, takes 60% as a lump sum, and buys an annuity at 6%.</p>
+<div class="scroll"><table><tbody><tr><td>Total contributed</td><td>10,000 &times; 360 = &#8377;36,00,000</td></tr><tr><td>Corpus at 60</td><td>&#8377;2,27,93,253</td></tr><tr><td>Lump sum (60%), all tax-free</td><td>&#8377;1,36,75,952</td></tr><tr><td>Annuity (40%)</td><td>&#8377;91,17,301</td></tr><tr><td><strong>Monthly pension</strong></td><td><strong>91,17,301 &times; 6% &divide; 12 = &#8377;45,587</strong></td></tr></tbody></table></div>
+<p>If Sanjay took the full 80% instead, he would get &#8377;1.82 crore as a lump sum, of which &#8377;45.6 lakh above the 60% tax-free limit is taxed at his slab rate, and a pension of about &#8377;22,793 a month.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Corpus = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
+<p class="formula"><strong>Monthly pension = Corpus &times; (100% &minus; lump sum %) &times; annuity rate &divide; 12</strong></p>
+<p>P is the monthly contribution, i is the monthly return (annual rate &divide; 12 &divide; 100) and n is the number of months to exit. If you add a yearly increase, each year's contributions are worked out the same way and added up. At exit, non-government subscribers can take up to 80% of the corpus as a lump sum; the rest buys an annuity, a pension plan from an insurance company, which pays a fixed rate for life.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How the National Pension System works</h2>
+<p>The National Pension System (NPS) is a retirement scheme regulated by the Pension Fund Regulatory and Development Authority (PFRDA). Any Indian citizen aged 18 to 70 can open an account and contribute until they exit. Your money is invested by a pension fund manager you choose, in equity, corporate bonds and government bonds, in a mix you pick or one that shifts towards safety as you age.</p>
+<h3>Exit rules from December 2025</h3>
+<p>PFRDA changed the exit rules for non-government subscribers in December 2025. At 60, or after 15 years in the scheme, you can take up to 80% of the corpus as a lump sum and must use at least 20% to buy an annuity. If the corpus is &#8377;8 lakh or less, you can take all of it. Between &#8377;8 lakh and &#8377;12 lakh, extra options let you take &#8377;6 lakh at once and the rest in instalments. Leaving before 60 and before 15 years still needs 80% to go into an annuity, unless the corpus is &#8377;5 lakh or less. Government employees follow different rules.</p>
+<h3>Tax</h3>
+<p>Up to 60% of the corpus taken as a lump sum is tax-free. Anything above 60% is added to your income in that year and taxed at your slab rate, so taking the full 80% can push you into a higher slab. The annuity pension is taxed each year as income. While you contribute, your employer's contribution of up to 14% of basic plus DA is deductible under the new regime (10% under the old regime), and under the old regime you can deduct up to &#8377;50,000 more of your own contribution on top of the &#8377;1.5 lakh limit.</p>
+<h3>NPS or other options?</h3>
+<p>NPS has very low costs and forces you to stay invested until retirement, which suits long-term saving. Its drawback is that part of the money must buy an annuity, whose income is taxable. Compare it with our <a href="retirement-calculator.html">retirement calculator</a>, <a href="ppf-calculator.html">PPF</a> or a <a href="step-up-sip-calculator.html">step-up SIP</a>.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>How much NPS can I withdraw at 60?</summary><p>Non-government subscribers can take up to 80% of the corpus as a lump sum and must buy an annuity with at least 20%. If the corpus is ₹8 lakh or less, you can withdraw all of it.</p></details><details><summary>Is the NPS lump sum tax-free?</summary><p>Up to 60% of the corpus is tax-free. If you take more, the amount above 60% is taxed at your slab rate in the year you receive it.</p></details><details><summary>How is NPS pension calculated?</summary><p>The part of your corpus that buys an annuity is multiplied by the annuity rate the insurer offers. For example, ₹50 lakh at 6% pays ₹3 lakh a year, or ₹25,000 a month, which is taxed as income.</p></details><details><summary>What return does NPS give?</summary><p>It depends on how much you put in equity and on your fund manager. Over long periods, equity schemes have usually earned more than bond schemes, and a mixed portfolio is often estimated at 9% to 11% a year. Past returns are no guarantee.</p></details><details><summary>Can I continue NPS after 60?</summary><p>Yes. You can defer your exit and keep contributing or stay invested until 85, and take the lump sum in instalments.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="step-up-sip-calculator.html"><h3>Step-up SIP calculator</h3><p>SIP that rises every year with your salary.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
+</section>
+<p class="disclaimer">Rules checked on 14 December 2026: 80% lump sum for non-government subscribers (PFRDA, December 2025), 60% tax-free. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a><a href="rd-calculator.html">RD calculator</a><a href="step-up-sip-calculator.html">Step-up SIP calculator</a><a href="ssy-calculator.html">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator.html">NPS calculator</a><a href="hra-calculator.html">HRA exemption calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
