@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No backend, no frameworks, no build step needed 
 ## Before you go live
 
 1. The site URL is set to `https://bchoudhary1989-beep.github.io/finance-calculators`. If you move to your own domain, change `DOMAIN` in `tools/build.py` and rebuild. (Search engines only read `robots.txt` at a domain root, so it takes effect once you use your own domain; submit `sitemap.xml` in Google Search Console meanwhile.)
-2. Replace the placeholder email `hello@example.com` on the Contact and Privacy pages.
+2. The contact email is set by `EMAIL` in `tools/build.py`.
 3. Optionally rename the site (`FinCalc India`).
 
 The easiest way is to change `DOMAIN`, `EMAIL` and `SITE_NAME` at the top of `tools/build.py` and run `python3 tools/build.py`. That regenerates every page, `sitemap.xml` and `robots.txt`. You can also edit the HTML files directly.
