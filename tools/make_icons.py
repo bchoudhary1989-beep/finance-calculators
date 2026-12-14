@@ -47,10 +47,10 @@ og = Image.new("RGB", (1200, 630), GREEN)
 d = ImageDraw.Draw(og)
 d.rounded_rectangle([80, 175, 280, 375], radius=44, fill=WHITE)
 d.text((180, 275), "\u20b9", font=font(150), fill=GREEN, anchor="mm")
-d.text((330, 230), "FinCalc India", font=font(84), fill=WHITE, anchor="lm")
-d.text((332, 320), "Free Indian finance calculators", font=font(42), fill=(220, 240, 234), anchor="lm")
+d.text((330, 230), "NiveshCalc", font=font(84), fill=WHITE, anchor="lm")
+d.text((332, 320), "Free Indian finance and trading calculators", font=font(42), fill=(220, 240, 234), anchor="lm")
 d.rectangle([80, 470, 1120, 478], fill=ACCENT)
-d.text((80, 530), "SIP  \u00b7  PPF  \u00b7  FD  \u00b7  EMI  \u00b7  Retirement  \u00b7  Income tax", font=font(36), fill=WHITE, anchor="lm")
+d.text((80, 530), "SIP  \u00b7  EMI  \u00b7  Tax  \u00b7  Capital gains  \u00b7  Options  \u00b7  Brokerage", font=font(36), fill=WHITE, anchor="lm")
 og.save(os.path.join(OUT, "og-image.png"), optimize=True)
 
 with open(os.path.join(OUT, "favicon.svg"), "w", encoding="utf-8") as f:

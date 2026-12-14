@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option Profit and Loss Calculator: Payoff at Expiry for Nifty and Stocks</title>
+<meta name="description" content="Free option P&amp;L calculator for Indian F&amp;O. Build up to 4 legs, see the payoff chart at expiry, maximum profit, maximum loss and breakeven points in rupees.">
+<link rel="canonical" href="https://niveshcalc.com/option-profit-loss-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Option Profit and Loss Calculator: Payoff at Expiry for Nifty and Stocks">
+<meta property="og:description" content="Free option P&amp;L calculator for Indian F&amp;O. Build up to 4 legs, see the payoff chart at expiry, maximum profit, maximum loss and breakeven points in rupees.">
+<meta property="og:url" content="https://niveshcalc.com/option-profit-loss-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Option Profit and Loss Calculator: Payoff at Expiry for Nifty and Stocks", "description": "Free option P&L calculator for Indian F&O. Build up to 4 legs, see the payoff chart at expiry, maximum profit, maximum loss and breakeven points in rupees.", "url": "https://niveshcalc.com/option-profit-loss-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the breakeven of a long call?", "acceptedAnswer": {"@type": "Answer", "text": "Strike plus the premium paid. A 25,000 call bought for ₹220 breaks even at 25,220 on expiry, before charges."}}, {"@type": "Question", "name": "Why does the calculator say unlimited loss?", "acceptedAnswer": {"@type": "Answer", "text": "If you are net short calls, your loss keeps growing as the price rises with no ceiling. Selling puts also carries a large loss if the price falls sharply, down to zero."}}, {"@type": "Question", "name": "What is the Nifty lot size now?", "acceptedAnswer": {"@type": "Answer", "text": "Nifty's lot size is 65 and Bank Nifty's is 30, from the January 2026 contracts. NSE reviews lot sizes twice a year, so check the current size on NSE's website."}}, {"@type": "Question", "name": "Does this include brokerage and STT?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows the payoff before costs. Use our brokerage and charges calculator to add brokerage, STT, exchange charges, GST and stamp duty."}}, {"@type": "Question", "name": "Can I see profit before expiry?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator shows the payoff at expiry. Before expiry, option prices also depend on time and volatility, which needs an option pricing model such as Black-Scholes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Option P&L calculator", "item": "https://niveshcalc.com/option-profit-loss-calculator.html"}]}</script>
+</head>
+<body data-calc="optpnl">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#trading">Trading</a> &rsaquo; Option P&amp;L</p>
+<h1>Option Profit and Loss Calculator</h1>
+<p class="lead">Build a strategy of up to four option legs and see what it makes or loses at expiry, at every price.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="spot"><span>Current price of the underlying<span class="hint">Nifty, Bank Nifty or a stock</span></span><input type="number" id="spot" value="25000" min="100" max="100000" step="50" inputmode="decimal"></label>
+<input type="range" id="spot-r" value="25000" min="100" max="100000" step="50" aria-label="Current price of the underlying">
+</div><div class="field">
+<label for="lot"><span>Lot size<span class="hint">Nifty 65, Bank Nifty 30 since January 2026</span></span><input type="number" id="lot" value="65" min="1" max="5000" step="1" inputmode="decimal"></label>
+<input type="range" id="lot-r" value="65" min="1" max="5000" step="1" aria-label="Lot size">
+</div><div class="legs"><div class="leg"><strong>Leg 1</strong>
+<label>Action<select id="a1"><option value="0">Off</option><option value="buy" selected>Buy</option><option value="sell">Sell</option></select></label>
+<label>Type<select id="t1"><option value="call" selected>Call (CE)</option><option value="put">Put (PE)</option></select></label>
+<label>Strike<input type="number" id="k1" value="25000" min="0" step="50" inputmode="decimal"></label>
+<label>Premium (&#8377;)<input type="number" id="p1" value="220" min="0" step="0.05" inputmode="decimal"></label>
+<label>Lots<input type="number" id="n1" value="1" min="1" step="1" inputmode="numeric"></label>
+</div><div class="leg"><strong>Leg 2</strong>
+<label>Action<select id="a2"><option value="0">Off</option><option value="buy">Buy</option><option value="sell" selected>Sell</option></select></label>
+<label>Type<select id="t2"><option value="call" selected>Call (CE)</option><option value="put">Put (PE)</option></select></label>
+<label>Strike<input type="number" id="k2" value="25300" min="0" step="50" inputmode="decimal"></label>
+<label>Premium (&#8377;)<input type="number" id="p2" value="100" min="0" step="0.05" inputmode="decimal"></label>
+<label>Lots<input type="number" id="n2" value="1" min="1" step="1" inputmode="numeric"></label>
+</div><div class="leg"><strong>Leg 3</strong>
+<label>Action<select id="a3"><option value="0" selected>Off</option><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+<label>Type<select id="t3"><option value="call">Call (CE)</option><option value="put" selected>Put (PE)</option></select></label>
+<label>Strike<input type="number" id="k3" value="24700" min="0" step="50" inputmode="decimal"></label>
+<label>Premium (&#8377;)<input type="number" id="p3" value="90" min="0" step="0.05" inputmode="decimal"></label>
+<label>Lots<input type="number" id="n3" value="1" min="1" step="1" inputmode="numeric"></label>
+</div><div class="leg"><strong>Leg 4</strong>
+<label>Action<select id="a4"><option value="0" selected>Off</option><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+<label>Type<select id="t4"><option value="call">Call (CE)</option><option value="put" selected>Put (PE)</option></select></label>
+<label>Strike<input type="number" id="k4" value="24500" min="0" step="50" inputmode="decimal"></label>
+<label>Premium (&#8377;)<input type="number" id="p4" value="60" min="0" step="0.05" inputmode="decimal"></label>
+<label>Lots<input type="number" id="n4" value="1" min="1" step="1" inputmode="numeric"></label>
+</div></div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Net premium</dt><dd id="r-net">&ndash;</dd><dt>Maximum profit</dt><dd id="r-maxp" class="big">&ndash;</dd>
+<dt>Maximum loss</dt><dd id="r-maxl">&ndash;</dd><dt>Breakeven at expiry</dt><dd id="r-be">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<p class="note">Before brokerage, STT and other charges. Use our <a href="brokerage-charges-calculator.html">brokerage calculator</a> for those.</p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Profit or loss at expiry</h2>
+<div class="legend"><span><i class="k1"></i>Your strategy</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Profit or loss at different expiry prices</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Price at expiry</th><th>Profit or loss</th><th>Change from today</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p>The chart shows your profit (above the line) or loss (below it) at every price at expiry. Where the line crosses zero is your <strong>breakeven</strong>. <strong>Maximum profit</strong> and <strong>maximum loss</strong> are the best and worst cases at expiry; "Unlimited" means the loss or profit keeps growing as the price moves.</p>
+<p><strong>Net premium</strong> tells you whether you pay to enter (debit) or receive money (credit). Credit strategies such as short straddles look attractive because you collect premium up front, but check the maximum loss before you trade.</p>
+<p>This is the payoff on expiry day only. Before expiry the option's price also depends on time left and volatility, so your actual profit or loss when you exit early will differ.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Sameer expects Nifty, now at 25,000, to rise a little. He buys a 25,000 call at &#8377;220 and sells a 25,300 call at &#8377;100 (a bull call spread), one lot of 65.</p>
+<div class="scroll"><table><tbody><tr><td>Net premium paid</td><td>(220 &minus; 100) &times; 65 = &#8377;7,800</td></tr><tr><td>Maximum loss (Nifty at or below 25,000)</td><td>&#8377;7,800</td></tr><tr><td>Maximum profit (Nifty at or above 25,300)</td><td>(300 &minus; 120) &times; 65 = &#8377;11,700</td></tr><tr><td><strong>Breakeven</strong></td><td><strong>25,000 + 120 = 25,120</strong></td></tr></tbody></table></div>
+<p>Selling the 25,300 call cuts his cost from &#8377;14,300 to &#8377;7,800, in exchange for capping his profit. He risks &#8377;7,800 to make up to &#8377;11,700.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Call payoff = max(S &minus; K, 0) &minus; premium &nbsp;&nbsp; Put payoff = max(K &minus; S, 0) &minus; premium</strong></p>
+<p>S is the price at expiry and K the strike. For a leg you sell, the sign flips: you keep the premium and pay the payoff. Each leg is multiplied by its lots and the lot size, and all legs are added. Because every leg is a straight line with one bend at its strike, the calculator finds the exact maximum profit, maximum loss and breakevens by checking each strike, and marks a side as unlimited when you are net short calls.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How the option P&amp;L calculator works</h2>
+<p>An option gives the buyer the right, but not the obligation, to buy (call) or sell (put) the underlying at the strike price on expiry. Index and stock options on NSE are European and cash-settled, so on expiry you simply receive or pay the difference between the settlement price and the strike. That makes the payoff at expiry easy to draw, which is exactly what this calculator does.</p>
+<h3>Common strategies to try</h3>
+<p><strong>Long call or put:</strong> one leg, limited loss, large possible profit. <strong>Bull call or bear put spread:</strong> buy one strike and sell another to cut the cost. <strong>Short straddle or strangle:</strong> sell a call and a put to collect premium when you expect little movement; the loss is unlimited. <strong>Iron condor:</strong> a short strangle with bought wings to cap the loss. Set Action to Off for legs you don't need.</p>
+<h3>Costs and tax</h3>
+<p>Since 1 April 2026, STT on options is 0.15% of the premium when you sell, and 0.15% of the intrinsic value if a bought option is exercised. Add brokerage, exchange charges, GST and stamp duty, and small trades lose a noticeable share to costs. F&amp;O profits are taxed as non-speculative business income at your slab rate, and you may need a tax audit at high turnover.</p>
+<h3>A word on risk</h3>
+<p>SEBI studies have found that most individual F&amp;O traders lose money. Know your maximum loss before every trade, size positions with our <a href="position-size-calculator.html">position size calculator</a>, and never sell options without understanding the margin and the unlimited risk.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is the breakeven of a long call?</summary><p>Strike plus the premium paid. A 25,000 call bought for ₹220 breaks even at 25,220 on expiry, before charges.</p></details><details><summary>Why does the calculator say unlimited loss?</summary><p>If you are net short calls, your loss keeps growing as the price rises with no ceiling. Selling puts also carries a large loss if the price falls sharply, down to zero.</p></details><details><summary>What is the Nifty lot size now?</summary><p>Nifty's lot size is 65 and Bank Nifty's is 30, from the January 2026 contracts. NSE reviews lot sizes twice a year, so check the current size on NSE's website.</p></details><details><summary>Does this include brokerage and STT?</summary><p>No. It shows the payoff before costs. Use our brokerage and charges calculator to add brokerage, STT, exchange charges, GST and stamp duty.</p></details><details><summary>Can I see profit before expiry?</summary><p>This calculator shows the payoff at expiry. Before expiry, option prices also depend on time and volatility, which needs an option pricing model such as Black-Scholes.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="brokerage-charges-calculator.html"><h3>Brokerage and charges calculator</h3><p>STT, exchange fees, SEBI fee, GST and stamp duty on a trade.</p></a><a class="card tile" href="fo-margin-calculator.html"><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a><a class="card tile" href="position-size-calculator.html"><h3>Position size calculator</h3><p>How many shares or lots to buy for a fixed risk.</p></a><a class="card tile" href="capital-gains-tax-calculator.html"><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

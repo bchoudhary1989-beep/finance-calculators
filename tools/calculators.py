@@ -557,3 +557,302 @@ CALCS.append(dict(
     ],
     related=["home-loan-emi-calculator.html", "ppf-calculator.html", "fd-calculator.html", "sip-calculator.html"],
 ))
+
+
+# ============================================================== Batch 3: trading and capital gains
+COMING_SOON.clear()
+RATES_DATE = "14 December 2026"
+
+
+def legs_html():
+    defaults = [("buy", "call", 25000, 220, 1), ("sell", "call", 25300, 100, 1), ("0", "put", 24700, 90, 1), ("0", "put", 24500, 60, 1)]
+    out = []
+    for k, (a, t, strike, prem, lots) in enumerate(defaults, 1):
+        act = "".join(f'<option value="{v}"{" selected" if v == a else ""}>{n}</option>' for v, n in (("0", "Off"), ("buy", "Buy"), ("sell", "Sell")))
+        typ = "".join(f'<option value="{v}"{" selected" if v == t else ""}>{n}</option>' for v, n in (("call", "Call (CE)"), ("put", "Put (PE)")))
+        out.append(f"""<div class="leg"><strong>Leg {k}</strong>
+<label>Action<select id="a{k}">{act}</select></label>
+<label>Type<select id="t{k}">{typ}</select></label>
+<label>Strike<input type="number" id="k{k}" value="{strike}" min="0" step="50" inputmode="decimal"></label>
+<label>Premium (&#8377;)<input type="number" id="p{k}" value="{prem}" min="0" step="0.05" inputmode="decimal"></label>
+<label>Lots<input type="number" id="n{k}" value="{lots}" min="1" step="1" inputmode="numeric"></label>
+</div>""")
+    return '<div class="legs">' + "".join(out) + "</div>"
+
+
+def status_results(rows, legend):
+    return results(rows, legend=legend, extra='\n<p class="verdict" id="r-status"></p>')
+
+
+CALCS.extend([
+# ============================================================== Option P&L
+dict(
+    slug="option-profit-loss-calculator.html", cat="trading", calc="optpnl", name="Option P&amp;L",
+    tile="Payoff, max profit, max loss and breakeven for up to 4 legs.",
+    title="Option Profit and Loss Calculator: Payoff at Expiry for Nifty and Stocks",
+    desc="Free option P&L calculator for Indian F&O. Build up to 4 legs, see the payoff chart at expiry, maximum profit, maximum loss and breakeven points in rupees.",
+    h1="Option Profit and Loss Calculator",
+    lead="Build a strategy of up to four option legs and see what it makes or loses at expiry, at every price.",
+    inputs=field("spot", "Current price of the underlying", 25000, 100, 100000, 50, "Nifty, Bank Nifty or a stock")
+         + field("lot", "Lot size", 65, 1, 5000, 1, "Nifty 65, Bank Nifty 30 since January 2026")
+         + legs_html(),
+    results="""<div class="card results" aria-live="polite">
+<dl><dt>Net premium</dt><dd id="r-net">&ndash;</dd><dt>Maximum profit</dt><dd id="r-maxp" class="big">&ndash;</dd>
+<dt>Maximum loss</dt><dd id="r-maxl">&ndash;</dd><dt>Breakeven at expiry</dt><dd id="r-be">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<p class="note">Before brokerage, STT and other charges. Use our <a href="brokerage-charges-calculator.html">brokerage calculator</a> for those.</p>
+</div>""",
+    chart="Profit or loss at expiry", legend=("Your strategy",), head=["Price at expiry", "Profit or loss", "Change from today"],
+    table_title="Profit or loss at different expiry prices",
+    formula="""<p class="formula"><strong>Call payoff = max(S &minus; K, 0) &minus; premium &nbsp;&nbsp; Put payoff = max(K &minus; S, 0) &minus; premium</strong></p>
+<p>S is the price at expiry and K the strike. For a leg you sell, the sign flips: you keep the premium and pay the payoff. Each leg is multiplied by its lots and the lot size, and all legs are added. Because every leg is a straight line with one bend at its strike, the calculator finds the exact maximum profit, maximum loss and breakevens by checking each strike, and marks a side as unlimited when you are net short calls.</p>""",
+    example=example("Sameer expects Nifty, now at 25,000, to rise a little. He buys a 25,000 call at &#8377;220 and sells a 25,300 call at &#8377;100 (a bull call spread), one lot of 65.", [
+        ("Net premium paid", "(220 &minus; 100) &times; 65 = &#8377;7,800"),
+        ("Maximum loss (Nifty at or below 25,000)", "&#8377;7,800"),
+        ("Maximum profit (Nifty at or above 25,300)", "(300 &minus; 120) &times; 65 = &#8377;11,700"),
+        ("<strong>Breakeven</strong>", "<strong>25,000 + 120 = 25,120</strong>")],
+        "Selling the 25,300 call cuts his cost from &#8377;14,300 to &#8377;7,800, in exchange for capping his profit. He risks &#8377;7,800 to make up to &#8377;11,700."),
+    read="""<p>The chart shows your profit (above the line) or loss (below it) at every price at expiry. Where the line crosses zero is your <strong>breakeven</strong>. <strong>Maximum profit</strong> and <strong>maximum loss</strong> are the best and worst cases at expiry; "Unlimited" means the loss or profit keeps growing as the price moves.</p>
+<p><strong>Net premium</strong> tells you whether you pay to enter (debit) or receive money (credit). Credit strategies such as short straddles look attractive because you collect premium up front, but check the maximum loss before you trade.</p>
+<p>This is the payoff on expiry day only. Before expiry the option's price also depends on time left and volatility, so your actual profit or loss when you exit early will differ.</p>""",
+    prose="""<h2>How the option P&amp;L calculator works</h2>
+<p>An option gives the buyer the right, but not the obligation, to buy (call) or sell (put) the underlying at the strike price on expiry. Index and stock options on NSE are European and cash-settled, so on expiry you simply receive or pay the difference between the settlement price and the strike. That makes the payoff at expiry easy to draw, which is exactly what this calculator does.</p>
+<h3>Common strategies to try</h3>
+<p><strong>Long call or put:</strong> one leg, limited loss, large possible profit. <strong>Bull call or bear put spread:</strong> buy one strike and sell another to cut the cost. <strong>Short straddle or strangle:</strong> sell a call and a put to collect premium when you expect little movement; the loss is unlimited. <strong>Iron condor:</strong> a short strangle with bought wings to cap the loss. Set Action to Off for legs you don't need.</p>
+<h3>Costs and tax</h3>
+<p>Since 1 April 2026, STT on options is 0.15% of the premium when you sell, and 0.15% of the intrinsic value if a bought option is exercised. Add brokerage, exchange charges, GST and stamp duty, and small trades lose a noticeable share to costs. F&amp;O profits are taxed as non-speculative business income at your slab rate, and you may need a tax audit at high turnover.</p>
+<h3>A word on risk</h3>
+<p>SEBI studies have found that most individual F&amp;O traders lose money. Know your maximum loss before every trade, size positions with our <a href="position-size-calculator.html">position size calculator</a>, and never sell options without understanding the margin and the unlimited risk.</p>""",
+    faqs=[
+        ("What is the breakeven of a long call?", "Strike plus the premium paid. A 25,000 call bought for ₹220 breaks even at 25,220 on expiry, before charges."),
+        ("Why does the calculator say unlimited loss?", "If you are net short calls, your loss keeps growing as the price rises with no ceiling. Selling puts also carries a large loss if the price falls sharply, down to zero."),
+        ("What is the Nifty lot size now?", "Nifty's lot size is 65 and Bank Nifty's is 30, from the January 2026 contracts. NSE reviews lot sizes twice a year, so check the current size on NSE's website."),
+        ("Does this include brokerage and STT?", "No. It shows the payoff before costs. Use our brokerage and charges calculator to add brokerage, STT, exchange charges, GST and stamp duty."),
+        ("Can I see profit before expiry?", "This calculator shows the payoff at expiry. Before expiry, option prices also depend on time and volatility, which needs an option pricing model such as Black-Scholes."),
+    ],
+    related=["brokerage-charges-calculator.html", "fo-margin-calculator.html", "position-size-calculator.html", "capital-gains-tax-calculator.html"],
+),
+# ============================================================== Brokerage and charges
+dict(
+    slug="brokerage-charges-calculator.html", cat="trading", calc="charges", name="Brokerage and charges",
+    tile="STT, exchange fees, SEBI fee, GST and stamp duty on a trade.",
+    reviewed=f"Rates checked on {RATES_DATE}: STT as revised from 1 April 2026, NSE transaction charges from 1 March 2026. We recheck after each Budget and exchange circular.",
+    title="Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades",
+    desc="Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.",
+    h1="Brokerage and Charges Calculator",
+    lead="See every charge on a trade, from brokerage to STT and stamp duty, and what you really keep.",
+    inputs=select("seg", "Segment", [("intraday", "Equity intraday", True), ("delivery", "Equity delivery", False), ("futures", "Futures", False), ("options", "Options (enter premiums)", False)])
+         + field("buy", "Buy price (&#8377;)", 1000, 0.05, 100000, 0.05)
+         + field("sell", "Sell price (&#8377;)", 1010, 0.05, 100000, 0.05)
+         + field("qty", "Quantity", 100, 1, 100000, 1, "For F&amp;O, lots &times; lot size")
+         + field("bmax", "Brokerage per order, at most (&#8377;)", 20, 0, 100, 1, "Many discount brokers charge &#8377;20; 0 for free delivery")
+         + field("bpct", "Or % of order value, if lower", 0.03, 0, 1, 0.01, "Ignored for options")
+         + field("dp", "DP charge per stock sold (&#8377;)", 15.34, 0, 50, 0.01, "Delivery sales only; varies by broker"),
+    results="""<div class="card results" aria-live="polite">
+<dl><dt>Turnover</dt><dd id="r-turn">&ndash;</dd><dt>Gross profit or loss</dt><dd id="r-gross">&ndash;</dd>
+<dt>Total charges</dt><dd id="r-total">&ndash;</dd><dt>Net profit or loss</dt><dd id="r-net" class="big">&ndash;</dd>
+<dt>Points to break even</dt><dd id="r-be">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Charges</span><span><i class="k2"></i>Gross profit</span></div>
+</div>""",
+    chart="Where the charges go", legend=("", "Charge"), head=["Charge", "Amount", "How it is worked out"], table_title="Charges breakdown",
+    formula="""<div class="scroll"><table>
+<thead><tr><th>Charge (NSE)</th><th>Delivery</th><th>Intraday</th><th>Futures</th><th>Options</th></tr></thead>
+<tbody>
+<tr><td>STT</td><td>0.1% buy and sell</td><td>0.025% sell</td><td>0.05% sell</td><td>0.15% of premium, sell</td></tr>
+<tr><td>Exchange charge</td><td>0.00307%</td><td>0.00307%</td><td>0.00183%</td><td>0.03553% of premium</td></tr>
+<tr><td>SEBI fee</td><td colspan="4">&#8377;10 per crore of turnover</td></tr>
+<tr><td>Stamp duty (buy side)</td><td>0.015%</td><td>0.003%</td><td>0.002%</td><td>0.003%</td></tr>
+<tr><td>GST</td><td colspan="4">18% of brokerage + exchange charge + SEBI fee</td></tr>
+</tbody></table></div>
+<p>Turnover is buy value plus sell value. Brokerage is charged per executed order, as the lower of the flat amount and the percentage you enter. Points to break even is total charges divided by quantity: how far the price must move in your favour just to cover costs.</p>""",
+    example=example("Ritu buys 100 shares at &#8377;1,000 and sells them the same day at &#8377;1,010, with a broker charging &#8377;20 or 0.03% per order, whichever is lower.", [
+        ("Turnover", "1,00,000 + 1,01,000 = &#8377;2,01,000"),
+        ("Brokerage", "&#8377;20 + &#8377;20 = &#8377;40"),
+        ("STT (0.025% of sell)", "&#8377;25.25"),
+        ("Exchange charge + SEBI fee", "&#8377;6.17 + &#8377;0.20"),
+        ("GST (18%)", "&#8377;8.35"),
+        ("Stamp duty (0.003% of buy)", "&#8377;3.00"),
+        ("<strong>Total charges</strong>", "<strong>&#8377;82.97</strong>"),
+        ("Net profit", "&#8377;1,000 &minus; &#8377;82.97 = &#8377;917.03")],
+        "Charges take about 8% of Ritu's profit. She needs the price to move 0.83 points just to break even."),
+    read="""<p><strong>Total charges</strong> is everything you pay besides the price of the shares. <strong>Net profit or loss</strong> is what actually reaches your account. <strong>Points to break even</strong> is how far the price must move in your favour before you make any money.</p>
+<p>The breakdown table shows which charge matters most for your trade. On intraday equity it is usually brokerage; on options selling it is often STT and the exchange charge; on delivery it is STT on both sides.</p>
+<p>If charges eat a large share of your expected profit, trade less often or in larger moves, since most charges are a percentage of turnover.</p>""",
+    prose="""<h2>The charges on every trade in India</h2>
+<p>Besides brokerage, every trade on an Indian exchange carries statutory charges set by the government, SEBI, the exchange and the states. Your contract note lists them all. This calculator uses the NSE rates in force today, so you can see the real cost of a trade before you place it.</p>
+<h3>What changed in 2026</h3>
+<p>Budget 2026 raised STT on derivatives from 1 April 2026: on futures from 0.02% to 0.05% of the sell value, on options from 0.1% to 0.15% of the premium sold, and on exercised options from 0.125% to 0.15% of the intrinsic value. NSE also revised its transaction charges from 1 March 2026. STT on equity delivery and intraday did not change.</p>
+<h3>Charges you can and can't reduce</h3>
+<p>STT, exchange charges, SEBI fees, stamp duty and GST are the same at every broker on the same exchange. Brokerage and DP charges vary, so they are worth comparing. BSE's exchange charges differ slightly from NSE's.</p>
+<h3>Tax</h3>
+<p>For F&amp;O and intraday traders, charges other than STT can be deducted as business expenses, and STT is also allowed as a deduction from business income. For delivery-based investors, brokerage reduces your capital gain, but STT does not.</p>""",
+    faqs=[
+        ("What is STT on options now?", "From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%."),
+        ("What is STT on futures?", "0.05% of the sell value, from 1 April 2026. It was 0.02% before."),
+        ("Is stamp duty charged on both buy and sell?", "No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures."),
+        ("Why is GST charged on a trade?", "GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty."),
+        ("What is a DP charge?", "Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O."),
+    ],
+    related=["option-profit-loss-calculator.html", "position-size-calculator.html", "capital-gains-tax-calculator.html", "fo-margin-calculator.html"],
+),
+# ============================================================== Position size
+dict(
+    slug="position-size-calculator.html", cat="trading", calc="possize", name="Position size",
+    tile="How many shares or lots to buy for a fixed risk.",
+    title="Position Size Calculator: Shares or Lots for Your Risk per Trade",
+    desc="Free position size calculator for Indian traders. Enter capital, risk per trade, entry and stop-loss to get the quantity or lots to trade and your risk-reward ratio.",
+    h1="Position Size Calculator",
+    lead="Work out how many shares or lots to trade so that a stop-loss costs you only what you planned.",
+    inputs=field("cap", "Trading capital (&#8377;)", 500000, 10000, 50000000, 10000, money=True)
+         + field("risk", "Risk per trade (% of capital)", 1, 0.1, 5, 0.1, "Many traders use 0.5% to 2%")
+         + field("entry", "Entry price (&#8377;)", 500, 1, 100000, 0.05)
+         + field("stop", "Stop-loss price (&#8377;)", 490, 1, 100000, 0.05, "Below entry for a long, above for a short")
+         + field("target", "Target price (&#8377;, optional)", 530, 0, 100000, 0.05)
+         + field("lot", "Lot size", 1, 1, 5000, 1, "1 for shares; the contract lot size for F&amp;O"),
+    results=status_results([("Amount at risk", "r-risk", False), ("Quantity to trade", "r-qty", True), ("Position value", "r-val", False),
+                            ("Risk-reward", "r-rr", False), ("Profit at target", "r-tp", False)], ("Risk used", "Risk budget")),
+    chart="Position value at different risk levels", legend=("Position value",), head=["Risk per trade", "Amount at risk", "Quantity", "Position value"],
+    table_title="Position size at different risk levels",
+    formula="""<p class="formula"><strong>Quantity = (Capital &times; Risk %) &divide; |Entry &minus; Stop-loss|</strong></p>
+<p>The top line is the most you are willing to lose on this trade. The bottom line is what you lose per share if the stop-loss is hit. The result is rounded down to whole shares, or whole lots if you enter a lot size, so you never risk more than planned. Risk-reward is the distance to your target divided by the distance to your stop-loss.</p>""",
+    example=example("Arvind has &#8377;5,00,000 of trading capital and risks 1% per trade. He wants to buy a stock at &#8377;500 with a stop-loss at &#8377;490 and a target of &#8377;530.", [
+        ("Amount at risk", "5,00,000 &times; 1% = &#8377;5,000"),
+        ("Risk per share", "500 &minus; 490 = &#8377;10"),
+        ("<strong>Quantity</strong>", "<strong>5,000 &divide; 10 = 500 shares</strong>"),
+        ("Position value", "500 &times; 500 = &#8377;2,50,000 (50% of capital)"),
+        ("Risk-reward", "(530 &minus; 500) &divide; 10 = 1 : 3")],
+        "If the stop is hit, Arvind loses &#8377;5,000; if the target is hit, he makes &#8377;15,000. With a 1 : 3 ratio he can be wrong on most trades and still come out ahead."),
+    read="""<p><strong>Quantity to trade</strong> is the number of shares, or lots, that keeps your loss at the stop-loss within your risk budget. <strong>Amount at risk</strong> is that budget, and <strong>position value</strong> is how much capital the trade ties up.</p>
+<p>The bar shows how much of your risk budget is actually used after rounding down to whole shares or lots. With F&amp;O lots, a wide stop can mean even one lot is too much; the message below the results tells you when.</p>
+<p><strong>Risk-reward</strong> compares what you can win with what you can lose. A ratio of 1 : 2 or better lets you be right less than half the time and still profit.</p>""",
+    prose="""<h2>Why position sizing matters</h2>
+<p>Most traders focus on where to enter. Professionals spend as much effort on how much to trade. If you risk a fixed, small share of capital on each trade, a run of losses hurts but doesn't end your trading. Risking 1% per trade, ten losses in a row cost about 10% of capital; risking 10% per trade, they cost about two-thirds.</p>
+<h3>Choosing your risk per trade</h3>
+<p>Many traders risk 0.5% to 2% of capital per trade. Lower is safer while you are learning or when markets are volatile. Keep the percentage fixed and let the stop-loss distance decide the quantity, rather than buying a round number of shares.</p>
+<h3>Placing the stop-loss</h3>
+<p>Set the stop where your trade idea is proven wrong, such as below a support level, not at a convenient rupee amount. A tighter stop gives a bigger quantity but gets hit more often. Remember gaps: a stock can open below your stop, so actual losses can be larger.</p>
+<h3>Using it for F&amp;O</h3>
+<p>Enter the futures price as entry and stop, and the contract's lot size. The calculator rounds down to whole lots. For options, enter the option premium as entry and your premium stop-loss. Add charges with our <a href="brokerage-charges-calculator.html">brokerage calculator</a>.</p>""",
+    faqs=[
+        ("How much should I risk per trade?", "Many traders risk 0.5% to 2% of their trading capital on each trade. Beginners often start at 0.5% to 1%."),
+        ("What is a good risk-reward ratio?", "1 : 2 or better is common. At 1 : 2 you break even if you are right on about one trade in three, before charges."),
+        ("Why does it say zero quantity?", "Your stop-loss is so far from the entry that even one share or one lot would risk more than your budget. Tighten the stop, raise the risk % or skip the trade."),
+        ("Does this work for short trades?", "Yes. Put the stop-loss above the entry price. The calculator detects a short trade and sizes it the same way."),
+        ("Does the risk include charges and slippage?", "No. Real losses can be a little higher because of brokerage, STT and the price gapping past your stop. Leave some margin in your risk %."),
+    ],
+    related=["option-profit-loss-calculator.html", "brokerage-charges-calculator.html", "fo-margin-calculator.html", "capital-gains-tax-calculator.html"],
+),
+# ============================================================== F&O margin
+dict(
+    slug="fo-margin-calculator.html", cat="trading", calc="margin", name="F&amp;O margin",
+    tile="Rough margin needed for futures and option selling.",
+    title="F&amp;O Margin Calculator: Estimate Futures and Option Selling Margin",
+    desc="Estimate the margin for Nifty, Bank Nifty and stock futures or option selling from contract value, SPAN and exposure margin. Check exact figures in your broker's SPAN calculator.",
+    h1="F&amp;O Margin Calculator (Estimate)",
+    lead="Get a quick estimate of the margin a futures or option-selling position needs, and the leverage it gives you.",
+    inputs=select("pos", "Position", [("futures", "Futures (buy or sell)", True), ("sell", "Option selling", False), ("buy", "Option buying", False)])
+         + field("price", "Price of the underlying (&#8377;)", 25000, 10, 100000, 10)
+         + field("lot", "Lot size", 65, 1, 5000, 1, "Nifty 65, Bank Nifty 30 since January 2026")
+         + field("lots", "Number of lots", 1, 1, 100, 1)
+         + field("span", "SPAN margin (% of contract value)", 8, 1, 40, 0.5, "Changes daily; stocks are usually much higher than indices")
+         + field("expo", "Exposure margin (%)", 2, 0, 20, 0.5, "2% for index derivatives; at least 3.5% for stocks")
+         + field("prem", "Option premium (&#8377;)", 150, 0.05, 5000, 0.05),
+    results="""<div class="card results" aria-live="polite">
+<dl><dt>Contract value</dt><dd id="r-cv">&ndash;</dd><dt>SPAN margin</dt><dd id="r-span">&ndash;</dd>
+<dt>Exposure margin</dt><dd id="r-expo">&ndash;</dd><dt>Estimated margin</dt><dd id="r-total" class="big">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>SPAN</span><span><i class="k2"></i>Exposure</span></div>
+<p class="note"><strong>This is an estimate.</strong> Exact margins change every day. Check your broker's SPAN calculator or the NSE margin files before you trade.</p>
+</div>""",
+    chart="Margin needed by number of lots", legend=("Estimated margin",), head=["Lots", "Quantity", "Contract value", "Margin"],
+    table_title="Margin by number of lots",
+    formula="""<p class="formula"><strong>Margin &asymp; Contract value &times; (SPAN % + Exposure %) &nbsp;&nbsp; Contract value = Price &times; Lot size &times; Lots</strong></p>
+<p>The clearing corporation sets SPAN margin each day from a risk model of how far the contract could move in a day. Exposure margin is an extra buffer: 2% of contract value for index derivatives and higher for stocks. Option buyers pay only the premium (premium &times; quantity). Option sellers pay a margin close to that of futures, which is lower for far out-of-the-money options and much lower when the position is hedged.</p>""",
+    example=example("Pooja wants to buy one lot of Nifty futures with Nifty at 25,000. She assumes SPAN of 8% and exposure of 2%.", [
+        ("Contract value", "25,000 &times; 65 = &#8377;16,25,000"),
+        ("SPAN margin (8%)", "&#8377;1,30,000"),
+        ("Exposure margin (2%)", "&#8377;32,500"),
+        ("<strong>Estimated margin</strong>", "<strong>&#8377;1,62,500</strong>"),
+        ("Leverage", "16,25,000 &divide; 1,62,500 = 10 times")],
+        "A 1% move in Nifty (250 points) changes her position by &#8377;16,250, which is 10% of the margin she put up. That is the double edge of leverage."),
+    read="""<p><strong>Contract value</strong> is the full size of your position. <strong>Estimated margin</strong> is roughly what your broker will block from your account to open it. <strong>Leverage</strong> is how many rupees of exposure you get for each rupee of margin.</p>
+<p>Treat the figure as a rough guide. SPAN margins change every day with volatility, so the real number can be noticeably higher or lower, and brokers may ask for more than the exchange minimum. Your broker's margin calculator gives the exact figure for a specific contract and strike.</p>
+<p>Keep extra cash in your account. If the market moves against you, losses are taken daily (mark-to-market) and a margin shortfall can lead to a penalty or your position being closed.</p>""",
+    prose="""<h2>How F&amp;O margin works</h2>
+<p>When you buy or sell futures, or sell options, you don't pay the full contract value. Instead, the exchange's clearing corporation asks for an initial margin: SPAN margin, which covers a large one-day move, plus exposure (extreme loss) margin as an extra buffer. Your broker collects it upfront, as SEBI's peak margin rules require.</p>
+<h3>Why the calculator asks for SPAN %</h3>
+<p>SPAN margins are published by NSE Clearing for every contract every day and depend on volatility, so no fixed formula can give the exact figure. Index futures usually need far less margin, as a share of contract value, than individual stock futures. The default of 8% plus 2% is only a starting point for an index future; look up today's numbers for your contract.</p>
+<h3>Option selling and hedges</h3>
+<p>Selling an option needs margin close to a future's, because the potential loss is large. Buying a protective option further out (a hedge) can cut the margin sharply, since the worst case is limited. Exchanges also charge an extra 2% exposure margin on short index options on expiry day. Brokers' SPAN calculators take all of this into account.</p>
+<h3>Lot sizes</h3>
+<p>From January 2026, Nifty's lot size is 65 and Bank Nifty's is 30. NSE reviews lot sizes regularly so that each contract stays within SEBI's minimum contract value, so confirm the current size before you trade.</p>""",
+    faqs=[
+        ("Is the margin shown exact?", "No. It is an estimate from the percentages you enter. Exact SPAN margins change daily. Use your broker's SPAN calculator or the NSE Clearing margin files for the real figure."),
+        ("How much margin does Nifty futures need?", "It depends on the day's SPAN, but index futures typically need around a tenth of the contract value. With Nifty at 25,000 and a lot of 65, that is roughly ₹1.5 to ₹2 lakh per lot."),
+        ("Why do option buyers not pay margin?", "A buyer's maximum loss is the premium, which is paid in full upfront. A seller's loss can be much larger, so the exchange asks sellers for margin."),
+        ("What is exposure margin?", "An extra buffer over SPAN margin to cover extreme moves: 2% of contract value for index derivatives and at least 3.5% for stock derivatives."),
+        ("What happens if my margin falls short?", "Your broker will ask you to add funds. Exchanges levy a penalty on margin shortfalls, and the broker may close your position."),
+    ],
+    related=["option-profit-loss-calculator.html", "position-size-calculator.html", "brokerage-charges-calculator.html", "capital-gains-tax-calculator.html"],
+),
+# ============================================================== Capital gains tax
+dict(
+    slug="capital-gains-tax-calculator.html", cat="tax", calc="cgt", name="Capital gains tax",
+    tile="STCG and LTCG tax on shares, mutual funds, property and gold.",
+    reviewed=f"Rates checked on {RATES_DATE} for FY 2025-26 and FY 2026-27 (unchanged by Budget 2026). We recheck after every Union Budget, each February.",
+    title="Capital Gains Tax Calculator FY 2026-27: STCG and LTCG on Shares, MF, Property",
+    desc="Free capital gains tax calculator for FY 2026-27. Find STCG and LTCG tax on shares, equity and debt mutual funds, property and gold, with the ₹1.25 lakh exemption.",
+    h1="Capital Gains Tax Calculator",
+    lead="Find the tax on a sale of shares, mutual funds, property or gold, and whether it is short-term or long-term.",
+    inputs=select("asset", "What you sold", [("equity", "Listed shares or equity mutual fund", True), ("goldetf", "Gold ETF or other listed security", False),
+                  ("debt", "Debt mutual fund (bought on or after 1 April 2023)", False), ("property", "House, flat or land", False),
+                  ("gold", "Physical gold or jewellery", False), ("unlisted", "Unlisted shares", False)])
+         + plain("buy", "Purchase cost (&#8377;)", 300000)
+         + plain("sell", "Sale value (&#8377;)", 500000)
+         + field("months", "Holding period (months)", 18, 1, 240, 1)
+         + plain("exp", "Transfer expenses (&#8377;)", 0, "Brokerage, registration or other selling costs; not STT")
+         + select("slab", "Your income tax slab rate", [("0", "0%", False), ("5", "5%", False), ("10", "10%", False), ("15", "15%", False), ("20", "20%", False), ("25", "25%", False), ("30", "30%", True)],
+                  "Used for gains taxed at slab rates")
+         + plain("used", "LTCG exemption already used this year (&#8377;)", 0, "Out of &#8377;1,25,000 on listed equity"),
+    results=status_results([("Capital gain", "r-gain", False), ("Type and rate", "r-type", False), ("Exemption used", "r-ex", False),
+                            ("Tax payable", "r-tax", True), ("Money you keep", "r-kept", False)], ("Tax", "Gain")),
+    chart="Tax if short-term vs long-term", legend=("Long-term", "Short-term"), head=["", "If short-term", "If long-term"],
+    table_title="Short-term vs long-term on this sale",
+    formula="""<div class="scroll"><table>
+<thead><tr><th>Asset</th><th>Long-term after</th><th>Short-term rate</th><th>Long-term rate</th></tr></thead>
+<tbody>
+<tr><td>Listed shares, equity mutual funds (STT paid)</td><td>12 months</td><td>20%</td><td>12.5% above &#8377;1.25 lakh a year</td></tr>
+<tr><td>Gold ETFs, other listed securities</td><td>12 months</td><td>Slab rate</td><td>12.5%</td></tr>
+<tr><td>Property, unlisted shares, physical gold</td><td>24 months</td><td>Slab rate</td><td>12.5%, no indexation</td></tr>
+<tr><td>Debt mutual funds bought from 1 April 2023</td><td>Never</td><td colspan="2">Always slab rate</td></tr>
+</tbody></table></div>
+<p class="formula"><strong>Tax = (Sale value &minus; Purchase cost &minus; Expenses &minus; Exemption) &times; Rate &times; 1.04</strong></p>
+<p>The 1.04 adds 4% health and education cess. "Long-term after 12 months" means held for more than 12 months. Surcharge, which applies above &#8377;50 lakh of income and is capped at 15% on these gains, is not included.</p>""",
+    example=example("Meena bought equity mutual fund units for &#8377;3,00,000 and sells them 18 months later for &#8377;5,00,000. She has no other equity gains this year.", [
+        ("Capital gain", "5,00,000 &minus; 3,00,000 = &#8377;2,00,000"),
+        ("Type", "Long-term (held more than 12 months)"),
+        ("Exemption", "&#8377;1,25,000"),
+        ("Taxable gain", "&#8377;75,000"),
+        ("Tax at 12.5% + 4% cess", "9,375 + 375 = <strong>&#8377;9,750</strong>")],
+        "Had she sold within 12 months, the whole &#8377;2 lakh would be taxed at 20%, about &#8377;41,600 with cess. Waiting past a year saves her &#8377;31,850."),
+    read="""<p><strong>Capital gain</strong> is your profit after selling costs. <strong>Type and rate</strong> shows whether it counts as short-term or long-term and the tax rate that applies. <strong>Tax payable</strong> includes 4% cess, and <strong>money you keep</strong> is the sale value minus expenses and tax.</p>
+<p>The chart and table compare the tax if this same sale were short-term or long-term. If you are close to the long-term line, waiting a few more weeks can cut the tax sharply.</p>
+<p>For listed equity, the &#8377;1.25 lakh exemption is per year across all your sales. If you have already used some of it, enter that amount so the calculator applies only what is left.</p>""",
+    prose="""<h2>How capital gains are taxed in India</h2>
+<p>A capital gain is the profit on selling a capital asset such as shares, mutual fund units, property or gold. How it is taxed depends on two things: the kind of asset and how long you held it. Short-term gains on most assets are added to your income and taxed at your slab rate, while listed equity has its own 20% rate. Long-term gains are taxed at a flat 12.5% on most assets, without indexation, since 23 July 2024.</p>
+<h3>Things that can lower your tax</h3>
+<p><strong>Harvesting the exemption:</strong> long-term gains on listed equity up to &#8377;1.25 lakh a year are tax-free, so some investors book gains each year to use it. <strong>Set-off:</strong> capital losses can be set off against gains, and carried forward for 8 years if you file on time; long-term losses can be set off only against long-term gains. <strong>Reinvestment:</strong> sections 54 and 54F let you save tax on long-term gains from property and other assets by buying a house, and 54EC by buying specified bonds.</p>
+<h3>Special cases</h3>
+<p>For land or a building bought before 23 July 2024, resident individuals can choose between 12.5% without indexation and 20% with indexation, whichever is lower. Shares bought before 1 February 2018 get grandfathering of their cost. From Budget 2026, buyback proceeds are taxed as capital gains. These cases are not modelled, so check with a tax professional.</p>
+<h3>Rebate and basic exemption</h3>
+<p>The Section 87A rebate does not apply to tax on special-rate capital gains. Residents whose other income is below the basic exemption limit can use the unused part against short-term and long-term gains.</p>""",
+    faqs=[
+        ("What is the LTCG tax on shares in 2026?", "12.5% on long-term gains above ₹1.25 lakh a year, for listed shares and equity mutual funds held more than 12 months. Budget 2026 left this unchanged for FY 2026-27."),
+        ("What is the STCG tax rate on shares?", "20% plus 4% cess on listed shares and equity mutual funds sold within 12 months, when STT is paid."),
+        ("How are debt mutual funds taxed?", "Units bought on or after 1 April 2023 are taxed at your slab rate however long you hold them. There is no long-term benefit."),
+        ("Is indexation still available on property?", "Not in general. Long-term gains on property are taxed at 12.5% without indexation. For property bought before 23 July 2024, resident individuals can choose 20% with indexation if that gives lower tax."),
+        ("Can I use the 87A rebate against capital gains?", "No. The Section 87A rebate does not cover tax on special-rate capital gains such as STCG under 111A or LTCG under 112A."),
+    ],
+    related=["income-tax-calculator.html", "brokerage-charges-calculator.html", "sip-calculator.html", "lumpsum-calculator.html"],
+),
+])

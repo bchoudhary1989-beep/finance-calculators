@@ -107,3 +107,112 @@ test('Income tax: marginal relief just above ₹12 lakh taxable', () => {
 test('Income tax: old regime rebate up to ₹5 lakh taxable', () => {
   assert.strictEqual(F.incomeTax({ salary: 550000 }).oldRegime.total, 0);
 });
+
+// ---------------------------------------------------------------- Trading and capital gains
+test('Option P&L: bull call spread, Nifty lot 65', () => {
+  const legs = [{ side: 1, type: 'call', strike: 25000, premium: 220, lots: 1 },
+                { side: -1, type: 'call', strike: 25300, premium: 100, lots: 1 }];
+  const r = F.optionPnl(legs, 65, [24800, 25120, 25500]);
+  assert.strictEqual(r.netPremium, -7800);
+  assert.strictEqual(r.maxLoss, -7800);
+  assert.strictEqual(r.maxProfit, 11700);
+  assert.deepStrictEqual(r.breakevens, [25120]);
+  assert.deepStrictEqual(r.points.map(p => p.pnl), [-7800, 0, 11700]);
+});
+
+test('Option P&L: short straddle has unlimited loss and two breakevens', () => {
+  const legs = [{ side: -1, type: 'call', strike: 25000, premium: 200, lots: 1 },
+                { side: -1, type: 'put', strike: 25000, premium: 180, lots: 1 }];
+  const r = F.optionPnl(legs, 65, [25000]);
+  assert.strictEqual(r.maxProfit, 380 * 65);
+  assert.strictEqual(r.maxLoss, -Infinity);
+  assert.deepStrictEqual(r.breakevens.map(Math.round), [24620, 25380]);
+});
+
+test('Option P&L: long put is bounded and loses only the premium', () => {
+  const r = F.optionPnl([{ side: 1, type: 'put', strike: 25000, premium: 150, lots: 2 }], 65, [26000]);
+  assert.strictEqual(r.maxLoss, -150 * 130);
+  assert.strictEqual(r.maxProfit, (25000 - 150) * 130);   // if the index went to zero
+});
+
+test('Charges: intraday ₹1,000 to ₹1,010, 100 shares', () => {
+  const c = F.tradeCharges({ segment: 'intraday', buy: 1000, sell: 1010, qty: 100, brokerageMax: 20, brokeragePct: 0.03 });
+  assert.strictEqual(c.turnover, 201000);
+  assert.strictEqual(c.brokerage, 40);
+  assert.strictEqual(+c.stt.toFixed(2), 25.25);
+  assert.strictEqual(+c.txn.toFixed(4), 6.1707);
+  assert.strictEqual(+c.sebi.toFixed(3), 0.201);
+  assert.strictEqual(+c.stamp.toFixed(2), 3);
+  assert.strictEqual(+c.gst.toFixed(2), 8.35);
+  assert.strictEqual(+c.total.toFixed(2), 82.97);
+  assert.strictEqual(+c.net.toFixed(2), 917.03);
+});
+
+test('Charges: options STT 0.15% on sell premium, stamp 0.003% on buy premium', () => {
+  const c = F.tradeCharges({ segment: 'options', buy: 100, sell: 120, qty: 65, brokerageMax: 20 });
+  assert.strictEqual(c.brokerage, 40);
+  assert.strictEqual(+c.stt.toFixed(2), 11.7);           // 7,800 × 0.15%
+  assert.strictEqual(+c.stamp.toFixed(3), 0.195);        // 6,500 × 0.003%
+  assert.strictEqual(+c.txn.toFixed(4), 5.0808);         // 14,300 × 0.03553%
+});
+
+test('Charges: delivery STT on both sides, DP charge on sale', () => {
+  const c = F.tradeCharges({ segment: 'delivery', buy: 500, sell: 550, qty: 100, brokerageMax: 0, dp: 15.34 });
+  assert.strictEqual(+c.stt.toFixed(2), 105);
+  assert.strictEqual(+c.stamp.toFixed(2), 7.5);
+  assert.strictEqual(c.dp, 15.34);
+  assert.strictEqual(c.brokerage, 0);
+});
+
+test('Position size: ₹5 lakh capital, 1% risk, entry 500, stop 490', () => {
+  const p = F.positionSize(500000, 1, 500, 490, 530, 1);
+  assert.strictEqual(p.qty, 500);
+  assert.strictEqual(p.value, 250000);
+  assert.strictEqual(p.rr, 3);
+  assert.strictEqual(p.side, 'long');
+});
+
+test('Position size rounds down to whole lots', () => {
+  const p = F.positionSize(1000000, 1, 25000, 24900, 0, 65);
+  assert.strictEqual(p.qty, 65);   // ₹10,000 ÷ 100 = 100 units, which is one lot of 65
+  assert.strictEqual(p.lots, 1);
+});
+
+test('F&O margin: futures and option buying', () => {
+  const f = F.foMargin({ price: 25000, lotSize: 65, lots: 1, position: 'futures', spanPct: 8, exposurePct: 2 });
+  assert.strictEqual(f.contractValue, 1625000);
+  assert.strictEqual(f.margin, 162500);
+  assert.strictEqual(f.leverage, 10);
+  const b = F.foMargin({ price: 25000, lotSize: 65, lots: 2, position: 'buy', premium: 150 });
+  assert.strictEqual(b.margin, 19500);
+});
+
+test('Capital gains: listed equity long term, ₹2 lakh gain', () => {
+  const g = F.capitalGains({ asset: 'equity', buy: 300000, sell: 500000, months: 18 });
+  assert.strictEqual(g.longTerm, true);
+  assert.strictEqual(g.exemption, 125000);
+  assert.strictEqual(g.tax, 9375);
+  assert.strictEqual(g.total, 9750);
+});
+
+test('Capital gains: listed equity short term at 20%', () => {
+  const g = F.capitalGains({ asset: 'equity', buy: 400000, sell: 500000, months: 6 });
+  assert.strictEqual(g.longTerm, false);
+  assert.strictEqual(g.total, 20800);
+});
+
+test('Capital gains: exactly 12 months is still short term', () => {
+  assert.strictEqual(F.capitalGains({ asset: 'equity', buy: 1, sell: 2, months: 12 }).longTerm, false);
+});
+
+test('Capital gains: property long term at 12.5% with expenses', () => {
+  const g = F.capitalGains({ asset: 'property', buy: 4000000, sell: 6000000, months: 60, expenses: 100000 });
+  assert.strictEqual(g.taxable, 1900000);
+  assert.strictEqual(g.total, 247000);
+});
+
+test('Capital gains: debt fund bought after April 2023 is always at slab rate', () => {
+  const g = F.capitalGains({ asset: 'debt', buy: 100000, sell: 150000, months: 60, slab: 30 });
+  assert.strictEqual(g.longTerm, false);
+  assert.strictEqual(g.total, 15600);
+});

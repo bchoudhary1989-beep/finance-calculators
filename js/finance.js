@@ -183,6 +183,106 @@
     };
   }
 
+  // ---------------------------------------------------------------- Trading
+  // Option strategy P&L at expiry. legs: [{ side: 1 buy | -1 sell, type: 'call'|'put', strike, premium, lots }]
+  function legPayoff(l, S) {
+    var intrinsic = l.type === 'call' ? Math.max(S - l.strike, 0) : Math.max(l.strike - S, 0);
+    return l.side * (intrinsic - l.premium);
+  }
+  function optionPnl(legs, lotSize, prices) {
+    legs = legs.filter(function (l) { return l.side && l.lots > 0; });
+    var pnlAt = function (S) {
+      return legs.reduce(function (t, l) { return t + legPayoff(l, S) * l.lots * lotSize; }, 0);
+    };
+    var points = prices.map(function (S) { return { price: S, pnl: pnlAt(S) }; });
+    // Exact extremes: payoff is piecewise linear, so check every strike, zero, and the slope above the top strike.
+    var strikes = legs.map(function (l) { return l.strike; });
+    var cands = [0].concat(strikes);
+    var vals = cands.map(pnlAt);
+    var upSlope = legs.reduce(function (t, l) { return t + (l.type === 'call' ? l.side * l.lots * lotSize : 0); }, 0);
+    var top = strikes.length ? Math.max.apply(null, strikes) : 0;
+    var maxProfit = upSlope > 0 ? Infinity : Math.max.apply(null, vals.concat([pnlAt(top)]));
+    var maxLoss = upSlope < 0 ? -Infinity : Math.min.apply(null, vals.concat([pnlAt(top)]));
+    // Breakevens: sign changes between sorted kink points, plus beyond the top strike.
+    var kinks = cands.slice().sort(function (a, b) { return a - b; }), be = [];
+    kinks.push(top + Math.max(top, 1));
+    for (var k = 0; k < kinks.length - 1; k++) {
+      var a = kinks[k], b = kinks[k + 1], fa = pnlAt(a), fb = pnlAt(b);
+      if (fa === 0 && (k === 0 || pnlAt(kinks[k - 1]) !== 0)) { if (be.indexOf(a) < 0) be.push(a); }
+      else if (fa * fb < 0) be.push(a + (b - a) * (-fa) / (fb - fa));
+    }
+    var net = legs.reduce(function (t, l) { return t - l.side * l.premium * l.lots * lotSize; }, 0);
+    return { points: points, maxProfit: maxProfit, maxLoss: maxLoss, breakevens: be, netPremium: net };
+  }
+
+  // Statutory rates on NSE. STT from 1 April 2026 (Budget 2026); NSE transaction charges from 1 March 2026.
+  var CHARGE_RATES = {
+    delivery: { sttBuy: .001, sttSell: .001, txn: .0000307, stamp: .00015 },
+    intraday: { sttBuy: 0, sttSell: .00025, txn: .0000307, stamp: .00003 },
+    futures:  { sttBuy: 0, sttSell: .0005, txn: .0000183, stamp: .00002 },
+    options:  { sttBuy: 0, sttSell: .0015, txn: .0003553, stamp: .00003 }
+  };
+  // o: { segment, buy, sell, qty, brokerageMax (₹ per order), brokeragePct (% per order), dp (₹ on delivery sale) }
+  // For options, buy and sell are premiums.
+  function tradeCharges(o) {
+    var R = CHARGE_RATES[o.segment], bv = o.buy * o.qty, sv = o.sell * o.qty, turnover = bv + sv;
+    var perOrder = function (v) {
+      var pct = o.brokeragePct ? v * o.brokeragePct / 100 : Infinity;
+      return Math.min(o.brokerageMax || 0, pct);
+    };
+    var brokerage = (bv ? perOrder(bv) : 0) + (sv ? perOrder(sv) : 0);
+    var stt = bv * R.sttBuy + sv * R.sttSell;
+    var txn = turnover * R.txn, sebi = turnover * 10 / 1e7, stamp = bv * R.stamp;
+    var gst = 0.18 * (brokerage + txn + sebi);
+    var dp = o.segment === 'delivery' && sv ? (o.dp || 0) : 0;
+    var total = brokerage + stt + txn + sebi + stamp + gst + dp, gross = sv - bv;
+    return { turnover: turnover, brokerage: brokerage, stt: stt, txn: txn, sebi: sebi, stamp: stamp, gst: gst, dp: dp,
+             total: total, gross: gross, net: gross - total, breakevenPoints: o.qty ? total / o.qty : 0 };
+  }
+
+  // Position size from the amount you are willing to lose if the stop-loss is hit.
+  function positionSize(capital, riskPct, entry, stop, target, lot) {
+    lot = lot || 1;
+    var riskAmt = capital * riskPct / 100, perUnit = Math.abs(entry - stop);
+    var qty = perUnit ? Math.floor(riskAmt / perUnit / lot) * lot : 0;
+    var reward = target ? Math.abs(target - entry) : 0;
+    return { riskAmount: riskAmt, riskPerUnit: perUnit, qty: qty, lots: qty / lot, value: qty * entry,
+             pctOfCapital: capital ? qty * entry / capital * 100 : 0, actualRisk: qty * perUnit,
+             rr: perUnit ? reward / perUnit : 0, profitAtTarget: qty * reward, side: stop < entry ? 'long' : 'short' };
+  }
+
+  // Rough F&O margin: (SPAN % + exposure %) of contract value for futures and option selling; premium for option buying.
+  function foMargin(o) {
+    var qty = o.lotSize * o.lots, value = o.price * qty;
+    if (o.position === 'buy') return { contractValue: value, span: 0, exposure: 0, margin: o.premium * qty, leverage: 0, qty: qty };
+    var span = value * o.spanPct / 100, exposure = value * o.exposurePct / 100, margin = span + exposure;
+    return { contractValue: value, span: span, exposure: exposure, margin: margin, leverage: margin ? value / margin : 0, qty: qty };
+  }
+
+  // Capital gains tax on a sale, for FY 2025-26 and FY 2026-27 (rates unchanged by Budget 2026).
+  var CG_RULES = {
+    equity:   { months: 12, st: .20, lt: .125, exempt: 125000 },  // listed shares, equity MF (STT paid)
+    goldetf:  { months: 12, st: 'slab', lt: .125, exempt: 0 },     // gold ETFs, other listed securities
+    unlisted: { months: 24, st: 'slab', lt: .125, exempt: 0 },
+    property: { months: 24, st: 'slab', lt: .125, exempt: 0 },
+    gold:     { months: 24, st: 'slab', lt: .125, exempt: 0 },     // physical gold, jewellery
+    debt:     { months: 0, st: 'slab', lt: 'slab', exempt: 0 }     // debt MF bought on or after 1 April 2023
+  };
+  // o: { asset, buy, sell, months, expenses, slab (%), exemptUsed }
+  function capitalGains(o) {
+    var r = CG_RULES[o.asset];
+    var gain = o.sell - o.buy - (o.expenses || 0);
+    var longTerm = r.months > 0 && o.months > r.months;
+    var rate = longTerm ? r.lt : r.st;
+    if (rate === 'slab') rate = (o.slab || 0) / 100;
+    var exemption = longTerm ? Math.min(Math.max(r.exempt - (o.exemptUsed || 0), 0), Math.max(gain, 0)) : 0;
+    var taxable = Math.max(gain - exemption, 0), tax = taxable * rate, cess = tax * .04;
+    return { gain: gain, longTerm: longTerm, rate: rate * 100, exemption: exemption, taxable: taxable,
+             tax: tax, cess: cess, total: tax + cess, kept: o.sell - (o.expenses || 0) - (tax + cess) };
+  }
+
   return { sip: sip, lumpsum: lumpsum, emiAmount: emiAmount, loan: loan, fd: fd, ppf: ppf, swp: swp,
-           retirement: retirement, incomeTax: incomeTax };
+           retirement: retirement, incomeTax: incomeTax, optionPnl: optionPnl, tradeCharges: tradeCharges,
+           CHARGE_RATES: CHARGE_RATES, positionSize: positionSize, foMargin: foMargin, capitalGains: capitalGains,
+           CG_RULES: CG_RULES };
 });

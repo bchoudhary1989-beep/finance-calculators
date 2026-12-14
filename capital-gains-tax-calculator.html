@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Gains Tax Calculator FY 2026-27: STCG and LTCG on Shares, MF, Property</title>
+<meta name="description" content="Free capital gains tax calculator for FY 2026-27. Find STCG and LTCG tax on shares, equity and debt mutual funds, property and gold, with the ₹1.25 lakh exemption.">
+<link rel="canonical" href="https://niveshcalc.com/capital-gains-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Capital Gains Tax Calculator FY 2026-27: STCG and LTCG on Shares, MF, Property">
+<meta property="og:description" content="Free capital gains tax calculator for FY 2026-27. Find STCG and LTCG tax on shares, equity and debt mutual funds, property and gold, with the ₹1.25 lakh exemption.">
+<meta property="og:url" content="https://niveshcalc.com/capital-gains-tax-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Capital Gains Tax Calculator FY 2026-27: STCG and LTCG on Shares, MF, Property", "description": "Free capital gains tax calculator for FY 2026-27. Find STCG and LTCG tax on shares, equity and debt mutual funds, property and gold, with the ₹1.25 lakh exemption.", "url": "https://niveshcalc.com/capital-gains-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the LTCG tax on shares in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "12.5% on long-term gains above ₹1.25 lakh a year, for listed shares and equity mutual funds held more than 12 months. Budget 2026 left this unchanged for FY 2026-27."}}, {"@type": "Question", "name": "What is the STCG tax rate on shares?", "acceptedAnswer": {"@type": "Answer", "text": "20% plus 4% cess on listed shares and equity mutual funds sold within 12 months, when STT is paid."}}, {"@type": "Question", "name": "How are debt mutual funds taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Units bought on or after 1 April 2023 are taxed at your slab rate however long you hold them. There is no long-term benefit."}}, {"@type": "Question", "name": "Is indexation still available on property?", "acceptedAnswer": {"@type": "Answer", "text": "Not in general. Long-term gains on property are taxed at 12.5% without indexation. For property bought before 23 July 2024, resident individuals can choose 20% with indexation if that gives lower tax."}}, {"@type": "Question", "name": "Can I use the 87A rebate against capital gains?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Section 87A rebate does not cover tax on special-rate capital gains such as STCG under 111A or LTCG under 112A."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://niveshcalc.com/#tax"}, {"@type": "ListItem", "position": 3, "name": "Capital gains tax calculator", "item": "https://niveshcalc.com/capital-gains-tax-calculator.html"}]}</script>
+</head>
+<body data-calc="cgt">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#tax">Tax</a> &rsaquo; Capital gains tax</p>
+<h1>Capital Gains Tax Calculator</h1>
+<p class="lead">Find the tax on a sale of shares, mutual funds, property or gold, and whether it is short-term or long-term.</p>
+<section class="calc">
+<div class="card">
+<div class="field"><label for="asset"><span>What you sold</span><select id="asset"><option value="equity" selected>Listed shares or equity mutual fund</option><option value="goldetf">Gold ETF or other listed security</option><option value="debt">Debt mutual fund (bought on or after 1 April 2023)</option><option value="property">House, flat or land</option><option value="gold">Physical gold or jewellery</option><option value="unlisted">Unlisted shares</option></select></label></div><div class="field"><label for="buy"><span>Purchase cost (&#8377;)</span><input type="number" id="buy" value="300000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="sell"><span>Sale value (&#8377;)</span><input type="number" id="sell" value="500000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field">
+<label for="months"><span>Holding period (months)</span><input type="number" id="months" value="18" min="1" max="240" step="1" inputmode="decimal"></label>
+<input type="range" id="months-r" value="18" min="1" max="240" step="1" aria-label="Holding period (months)">
+</div><div class="field"><label for="exp"><span>Transfer expenses (&#8377;)<span class="hint">Brokerage, registration or other selling costs; not STT</span></span><input type="number" id="exp" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="slab"><span>Your income tax slab rate<span class="hint">Used for gains taxed at slab rates</span></span><select id="slab"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30" selected>30%</option></select></label></div><div class="field"><label for="used"><span>LTCG exemption already used this year (&#8377;)<span class="hint">Out of &#8377;1,25,000 on listed equity</span></span><input type="number" id="used" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Capital gain</dt><dd id="r-gain">&ndash;</dd><dt>Type and rate</dt><dd id="r-type">&ndash;</dd><dt>Exemption used</dt><dd id="r-ex">&ndash;</dd><dt>Tax payable</dt><dd id="r-tax" class=big>&ndash;</dd><dt>Money you keep</dt><dd id="r-kept">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Tax</span><span><i class="k2"></i>Gain</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Tax if short-term vs long-term</h2>
+<div class="legend"><span><i class="k1"></i>Long-term</span><span><i class="k2"></i>Short-term</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Short-term vs long-term on this sale</h2>
+<div class="scroll tall"><table>
+<thead><tr><th></th><th>If short-term</th><th>If long-term</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Capital gain</strong> is your profit after selling costs. <strong>Type and rate</strong> shows whether it counts as short-term or long-term and the tax rate that applies. <strong>Tax payable</strong> includes 4% cess, and <strong>money you keep</strong> is the sale value minus expenses and tax.</p>
+<p>The chart and table compare the tax if this same sale were short-term or long-term. If you are close to the long-term line, waiting a few more weeks can cut the tax sharply.</p>
+<p>For listed equity, the &#8377;1.25 lakh exemption is per year across all your sales. If you have already used some of it, enter that amount so the calculator applies only what is left.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Meena bought equity mutual fund units for &#8377;3,00,000 and sells them 18 months later for &#8377;5,00,000. She has no other equity gains this year.</p>
+<div class="scroll"><table><tbody><tr><td>Capital gain</td><td>5,00,000 &minus; 3,00,000 = &#8377;2,00,000</td></tr><tr><td>Type</td><td>Long-term (held more than 12 months)</td></tr><tr><td>Exemption</td><td>&#8377;1,25,000</td></tr><tr><td>Taxable gain</td><td>&#8377;75,000</td></tr><tr><td>Tax at 12.5% + 4% cess</td><td>9,375 + 375 = <strong>&#8377;9,750</strong></td></tr></tbody></table></div>
+<p>Had she sold within 12 months, the whole &#8377;2 lakh would be taxed at 20%, about &#8377;41,600 with cess. Waiting past a year saves her &#8377;31,850.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<div class="scroll"><table>
+<thead><tr><th>Asset</th><th>Long-term after</th><th>Short-term rate</th><th>Long-term rate</th></tr></thead>
+<tbody>
+<tr><td>Listed shares, equity mutual funds (STT paid)</td><td>12 months</td><td>20%</td><td>12.5% above &#8377;1.25 lakh a year</td></tr>
+<tr><td>Gold ETFs, other listed securities</td><td>12 months</td><td>Slab rate</td><td>12.5%</td></tr>
+<tr><td>Property, unlisted shares, physical gold</td><td>24 months</td><td>Slab rate</td><td>12.5%, no indexation</td></tr>
+<tr><td>Debt mutual funds bought from 1 April 2023</td><td>Never</td><td colspan="2">Always slab rate</td></tr>
+</tbody></table></div>
+<p class="formula"><strong>Tax = (Sale value &minus; Purchase cost &minus; Expenses &minus; Exemption) &times; Rate &times; 1.04</strong></p>
+<p>The 1.04 adds 4% health and education cess. "Long-term after 12 months" means held for more than 12 months. Surcharge, which applies above &#8377;50 lakh of income and is capped at 15% on these gains, is not included.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How capital gains are taxed in India</h2>
+<p>A capital gain is the profit on selling a capital asset such as shares, mutual fund units, property or gold. How it is taxed depends on two things: the kind of asset and how long you held it. Short-term gains on most assets are added to your income and taxed at your slab rate, while listed equity has its own 20% rate. Long-term gains are taxed at a flat 12.5% on most assets, without indexation, since 23 July 2024.</p>
+<h3>Things that can lower your tax</h3>
+<p><strong>Harvesting the exemption:</strong> long-term gains on listed equity up to &#8377;1.25 lakh a year are tax-free, so some investors book gains each year to use it. <strong>Set-off:</strong> capital losses can be set off against gains, and carried forward for 8 years if you file on time; long-term losses can be set off only against long-term gains. <strong>Reinvestment:</strong> sections 54 and 54F let you save tax on long-term gains from property and other assets by buying a house, and 54EC by buying specified bonds.</p>
+<h3>Special cases</h3>
+<p>For land or a building bought before 23 July 2024, resident individuals can choose between 12.5% without indexation and 20% with indexation, whichever is lower. Shares bought before 1 February 2018 get grandfathering of their cost. From Budget 2026, buyback proceeds are taxed as capital gains. These cases are not modelled, so check with a tax professional.</p>
+<h3>Rebate and basic exemption</h3>
+<p>The Section 87A rebate does not apply to tax on special-rate capital gains. Residents whose other income is below the basic exemption limit can use the unused part against short-term and long-term gains.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is the LTCG tax on shares in 2026?</summary><p>12.5% on long-term gains above ₹1.25 lakh a year, for listed shares and equity mutual funds held more than 12 months. Budget 2026 left this unchanged for FY 2026-27.</p></details><details><summary>What is the STCG tax rate on shares?</summary><p>20% plus 4% cess on listed shares and equity mutual funds sold within 12 months, when STT is paid.</p></details><details><summary>How are debt mutual funds taxed?</summary><p>Units bought on or after 1 April 2023 are taxed at your slab rate however long you hold them. There is no long-term benefit.</p></details><details><summary>Is indexation still available on property?</summary><p>Not in general. Long-term gains on property are taxed at 12.5% without indexation. For property bought before 23 July 2024, resident individuals can choose 20% with indexation if that gives lower tax.</p></details><details><summary>Can I use the 87A rebate against capital gains?</summary><p>No. The Section 87A rebate does not cover tax on special-rate capital gains such as STCG under 111A or LTCG under 112A.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a><a class="card tile" href="brokerage-charges-calculator.html"><h3>Brokerage and charges calculator</h3><p>STT, exchange fees, SEBI fee, GST and stamp duty on a trade.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a></div>
+</section>
+<p class="disclaimer">Rates checked on 14 December 2026 for FY 2025-26 and FY 2026-27 (unchanged by Budget 2026). We recheck after every Union Budget, each February. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

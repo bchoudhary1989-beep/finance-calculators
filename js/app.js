@@ -39,25 +39,32 @@
     opts = opts || {};
     var W = 640, H = 300, L = 72, R = 10, T = 10, B = 30, n = labels.length;
     if (!n) { el.innerHTML = ''; return; }
-    var max = 0;
+    var max = 0, min = 0;
     for (var i = 0; i < n; i++) {
       var s = 0;
-      series.forEach(function (se) { s = opts.lines ? Math.max(s, se.values[i] || 0) : s + (se.values[i] || 0); });
-      max = Math.max(max, s);
+      series.forEach(function (se) {
+        var v = se.values[i] || 0;
+        if (opts.lines) { max = Math.max(max, v); min = Math.min(min, v); } else s += v;
+      });
+      if (!opts.lines) max = Math.max(max, s);
     }
-    if (max <= 0) max = 1;
-    var pw = W - L - R, ph = H - T - B, step = pw / n, svg = '<g class="grid">';
+    if (max - min <= 0) max = min + 1;
+    var pw = W - L - R, ph = H - T - B, step = pw / n, span = max - min;
+    var Y = function (v) { return T + ph - ph * (v - min) / span; };
+    var fmt = function (v) { return (v < 0 ? '−' : '') + short(Math.abs(v)); };
+    var svg = '<g class="grid">';
     for (var g = 0; g <= 4; g++) {
-      var y = T + ph - ph * g / 4;
+      var gv = min + span * g / 4, y = Y(gv);
       svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>';
-      svg += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + short(max * g / 4) + '</text>';
+      svg += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(gv) + '</text>';
     }
+    if (min < 0) svg += '<line class="zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
     svg += '</g>';
-    var every = Math.ceil(n / 12);
+    var every = Math.ceil(n / (opts.lines && n > 12 ? 6 : 12));
     if (opts.lines) {
       series.forEach(function (se) {
         var d = se.values.map(function (v, k) {
-          return (k ? 'L' : 'M') + (L + step * (k + .5)).toFixed(1) + ' ' + (T + ph - ph * (v || 0) / max).toFixed(1);
+          return (k ? 'L' : 'M') + (L + step * (k + .5)).toFixed(1) + ' ' + Y(v || 0).toFixed(1);
         }).join(' ');
         svg += '<path class="' + se.cls + '" d="' + d + '"/>';
       });
@@ -66,7 +73,7 @@
       for (i = 0; i < n; i++) {
         var base = 0;
         series.forEach(function (se) {
-          var v = se.values[i] || 0, h = ph * v / max, cls = se.clsAt ? se.clsAt(i) : se.cls;
+          var v = se.values[i] || 0, h = ph * v / span, cls = se.clsAt ? se.clsAt(i) : se.cls;
           svg += '<rect class="' + cls + '" x="' + (L + step * i + (step - bw) / 2).toFixed(1) + '" y="' + (T + ph - base - h).toFixed(1) +
             '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 0).toFixed(1) + '"><title>' + labels[i] + ': ' + inr(v) + '</title></rect>';
           base += h;
@@ -231,6 +238,107 @@
           { cls: 's1', values: res.path.map(function (p) { return p.value; }), clsAt: function (i) { return res.path[i].phase === 'Saving' ? 's1' : 's2'; } }
         ], { label: 'Corpus by age' });
         rows(res.path.map(function (p) { return [p.age, p.phase, p.spend ? inr(p.spend) : '–', inr(p.value)]; }));
+      });
+    },
+    optpnl: function () {
+      var ids = ['spot', 'lot'];
+      for (var k = 1; k <= 4; k++) ids.push('a' + k, 't' + k, 'k' + k, 'p' + k, 'n' + k);
+      bind(ids, function () {
+        var legs = [];
+        for (var k = 1; k <= 4; k++) {
+          var a = $('a' + k).value;
+          if (a === '0') continue;
+          legs.push({ side: a === 'buy' ? 1 : -1, type: $('t' + k).value, strike: num('k' + k), premium: num('p' + k), lots: num('n' + k) });
+        }
+        var spot = num('spot'), lot = num('lot') || 1, prices = [], stp = Math.max(Math.round(spot * .004 / 50) * 50, 1);
+        for (var x = spot - stp * 20; x <= spot + stp * 20; x += stp) if (x >= 0) prices.push(x);
+        var r = F.optionPnl(legs, lot, prices);
+        var money = function (v) { return v === Infinity ? 'Unlimited' : v === -Infinity ? 'Unlimited' : (v < 0 ? '−' : '') + inr(Math.abs(v)); };
+        set('r-net', (r.netPremium >= 0 ? 'Credit ' : 'Debit ') + inr(Math.abs(r.netPremium)));
+        set('r-maxp', money(r.maxProfit)); set('r-maxl', money(r.maxLoss));
+        set('r-be', r.breakevens.length ? r.breakevens.map(function (b) { return Math.round(b).toLocaleString('en-IN'); }).join(' and ') : 'None');
+        set('r-words', legs.length ? '' : 'Choose Buy or Sell on at least one leg.');
+        chart(r.points.map(function (p) { return p.price; }), [{ cls: 'l1', values: r.points.map(function (p) { return p.pnl; }) }],
+          { lines: true, label: 'Profit or loss at expiry' });
+        rows(r.points.filter(function (p, i) { return i % 2 === 0; }).map(function (p) {
+          return [p.price.toLocaleString('en-IN'), '<span class="' + (p.pnl < 0 ? 'neg' : 'pos') + '">' + money(p.pnl) + '</span>', ((p.price / spot - 1) * 100).toFixed(1) + '%'];
+        }));
+      });
+    },
+    charges: function () {
+      bind(['seg', 'buy', 'sell', 'qty', 'bmax', 'bpct', 'dp'], function () {
+        var seg = $('seg').value;
+        var c = F.tradeCharges({ segment: seg, buy: num('buy'), sell: num('sell'), qty: num('qty'),
+          brokerageMax: num('bmax'), brokeragePct: seg === 'options' ? 0 : num('bpct'), dp: num('dp') });
+        var two = function (v) { return '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+        set('r-turn', inr(c.turnover)); set('r-gross', (c.gross < 0 ? '−' : '') + two(Math.abs(c.gross)));
+        set('r-total', two(c.total)); set('r-net', (c.net < 0 ? '−' : '') + two(Math.abs(c.net)));
+        set('r-be', c.breakevenPoints.toFixed(2));
+        set('r-words', c.gross > 0 ? 'Charges take ' + (c.total / c.gross * 100).toFixed(1) + '% of your gross profit.' : '');
+        bar(c.total, Math.max(Math.abs(c.gross), c.total));
+        var R = F.CHARGE_RATES[seg], pct = function (x) { return +(x * 100).toFixed(5) + '%'; };
+        var list = [['Brokerage', c.brokerage, 'Your broker'], ['STT', c.stt, (R.sttBuy ? pct(R.sttBuy) + ' buy, ' : '') + pct(R.sttSell) + ' sell'],
+          ['Exchange transaction charge', c.txn, pct(R.txn) + ' of turnover (NSE)'], ['SEBI fee', c.sebi, '₹10 a crore'],
+          ['GST', c.gst, '18% of brokerage, exchange and SEBI charges'], ['Stamp duty', c.stamp, pct(R.stamp) + ' of buy value']];
+        if (seg === 'delivery') list.push(['DP charge', c.dp, 'Per stock sold, set by your broker']);
+        chart(list.map(function (x) { return x[0].split(' ')[0]; }), [{ cls: 's2', values: list.map(function (x) { return x[1]; }) }], { label: 'Charges by type' });
+        rows(list.map(function (x) { return [x[0], two(x[1]), x[2]]; }).concat([['<strong>Total</strong>', '<strong>' + two(c.total) + '</strong>', '']]));
+      });
+    },
+    possize: function () {
+      bind(['cap', 'risk', 'entry', 'stop', 'target', 'lot'], function () {
+        var cap = num('cap'), e = num('entry'), s = num('stop'), t = num('target'), lot = num('lot') || 1;
+        var p = F.positionSize(cap, num('risk'), e, s, t, lot);
+        set('r-risk', inr(p.riskAmount)); set('r-qty', p.qty.toLocaleString('en-IN') + (lot > 1 ? ' (' + p.lots + ' lots)' : ''));
+        set('r-val', inr(p.value)); set('r-words', p.pctOfCapital.toFixed(1) + '% of your capital');
+        set('r-rr', t ? '1 : ' + p.rr.toFixed(2) : '–'); set('r-tp', t ? inr(p.profitAtTarget) : '–');
+        var st = $('r-status');
+        if (st) st.textContent = !p.riskPerUnit ? 'Stop-loss must differ from the entry price.'
+          : p.qty === 0 ? 'Your risk budget is smaller than one ' + (lot > 1 ? 'lot' : 'share') + ' at this stop-loss. Widen your risk or tighten the stop.'
+          : p.pctOfCapital > 100 ? 'This position is larger than your capital, so it needs leverage. Consider a smaller risk %.'
+          : 'This is a ' + p.side + ' trade. If the stop-loss is hit you lose about ' + inr(p.actualRisk) + '.';
+        bar(p.actualRisk, p.riskAmount || 1);
+        var levels = [0.25, 0.5, 1, 1.5, 2, 3], res = levels.map(function (r) { return F.positionSize(cap, r, e, s, t, lot); });
+        chart(levels.map(function (r) { return r + '%'; }), [{ cls: 's1', values: res.map(function (x) { return x.value; }) }], { label: 'Position value by risk per trade' });
+        rows(levels.map(function (r, i) { return [r + '%', inr(res[i].riskAmount), res[i].qty.toLocaleString('en-IN'), inr(res[i].value)]; }));
+      });
+    },
+    margin: function () {
+      bind(['pos', 'price', 'lot', 'lots', 'span', 'expo', 'prem'], function () {
+        var pos = $('pos').value, buy = pos === 'buy';
+        ['span', 'expo'].forEach(function (id) { $(id).closest('.field').style.display = buy ? 'none' : ''; });
+        $('prem').closest('.field').style.display = buy ? '' : 'none';
+        var o = { position: pos, price: num('price'), lotSize: num('lot'), lots: num('lots'), spanPct: num('span'), exposurePct: num('expo'), premium: num('prem') };
+        var m = F.foMargin(o);
+        set('r-cv', inr(m.contractValue)); set('r-span', buy ? '–' : inr(m.span)); set('r-expo', buy ? '–' : inr(m.exposure));
+        set('r-total', inr(m.margin)); set('r-words', buy ? 'Option buyers pay only the premium.' : 'Leverage about ' + m.leverage.toFixed(1) + ' times');
+        bar(m.span || m.margin, m.margin);
+        var ns = [1, 2, 3, 4, 5, 10], res = ns.map(function (n) { o.lots = n; return F.foMargin(o); });
+        chart(ns.map(function (n) { return n + (n > 1 ? ' lots' : ' lot'); }), [{ cls: 's1', values: res.map(function (x) { return x.margin; }) }], { label: 'Margin by number of lots' });
+        rows(ns.map(function (n, i) { return [n, (n * o.lotSize).toLocaleString('en-IN'), inr(res[i].contractValue), inr(res[i].margin)]; }));
+      });
+    },
+    cgt: function () {
+      bind(['asset', 'buy', 'sell', 'months', 'exp', 'slab', 'used'], function () {
+        var asset = $('asset').value, rule = F.CG_RULES[asset];
+        $('used').closest('.field').style.display = asset === 'equity' ? '' : 'none';
+        var o = { asset: asset, buy: num('buy'), sell: num('sell'), months: num('months'), expenses: num('exp'), slab: num('slab'), exemptUsed: num('used') };
+        var g = F.capitalGains(o);
+        set('r-gain', (g.gain < 0 ? '−' : '') + inr(Math.abs(g.gain)));
+        set('r-type', g.gain <= 0 ? 'Loss, no tax' : (g.longTerm ? 'Long-term' : 'Short-term') + ' at ' + +g.rate.toFixed(2) + '%');
+        set('r-ex', inr(g.exemption)); set('r-tax', inr(g.total)); set('r-words', 'Includes 4% cess of ' + inr(g.cess));
+        set('r-kept', inr(g.kept));
+        var st = $('r-status');
+        if (st) st.textContent = g.gain <= 0 ? 'You made a loss. It can be set off against other gains and carried forward for 8 years if you file your return on time.'
+          : !rule.months ? 'Gains on debt funds bought on or after 1 April 2023 are always taxed at your slab rate.'
+          : g.longTerm ? 'Held more than ' + rule.months + ' months, so this is a long-term gain.'
+          : 'Hold for more than ' + rule.months + ' months to make this a long-term gain.';
+        bar(g.total, Math.max(g.gain, 1));
+        // Compare the tax if sold short term vs long term
+        var st0 = F.capitalGains(Object.assign({}, o, { months: 1 })), lt0 = F.capitalGains(Object.assign({}, o, { months: 999 }));
+        chart(['Short-term', 'Long-term'], [{ cls: 's2', values: [st0.total, lt0.total], clsAt: function (i) { return i ? 's1' : 's2'; } }], { label: 'Tax if short-term or long-term' });
+        rows([['Gain', inr(st0.gain), inr(lt0.gain)], ['Exemption', inr(st0.exemption), inr(lt0.exemption)], ['Taxable gain', inr(st0.taxable), inr(lt0.taxable)],
+          ['Rate', +st0.rate.toFixed(2) + '%', +lt0.rate.toFixed(2) + '%'], ['Tax + cess', inr(st0.total), inr(lt0.total)]]);
       });
     },
     tax: function () {
