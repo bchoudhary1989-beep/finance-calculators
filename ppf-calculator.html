@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPF Calculator: Public Provident Fund Maturity and Interest</title>
+<meta name="description" content="Free PPF calculator at the current 7.1% rate. Find your PPF maturity value, total interest and a year-by-year balance for 15 years or more, with a worked example.">
+<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/ppf-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="PPF Calculator: Public Provident Fund Maturity and Interest">
+<meta property="og:description" content="Free PPF calculator at the current 7.1% rate. Find your PPF maturity value, total interest and a year-by-year balance for 15 years or more, with a worked example.">
+<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/ppf-calculator.html">
+<meta property="og:image" content="https://bchoudhary1989-beep.github.io/finance-calculators/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PPF Calculator: Public Provident Fund Maturity and Interest", "description": "Free PPF calculator at the current 7.1% rate. Find your PPF maturity value, total interest and a year-by-year balance for 15 years or more, with a worked example.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/ppf-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the current PPF interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "The PPF rate is 7.1% a year for October to December 2026. The government reviews it every quarter; it has stayed at 7.1% since April 2020."}}, {"@type": "Question", "name": "How much can I deposit in PPF?", "acceptedAnswer": {"@type": "Answer", "text": "At least ₹500 and at most ₹1,50,000 in a financial year, in one go or in parts. Deposits above ₹1.5 lakh earn no interest."}}, {"@type": "Question", "name": "Is PPF maturity amount taxable?", "acceptedAnswer": {"@type": "Answer", "text": "No. PPF is exempt at all three stages: deposits qualify for 80C under the old regime, and the interest and maturity amount are tax-free under both regimes."}}, {"@type": "Question", "name": "Can I withdraw from PPF before 15 years?", "acceptedAnswer": {"@type": "Answer", "text": "You can make one partial withdrawal a year from the seventh financial year, up to a set share of your balance. Full early closure is allowed only after five years for specific reasons, with a 1% interest penalty."}}, {"@type": "Question", "name": "What happens after 15 years?", "acceptedAnswer": {"@type": "Answer", "text": "You can close the account and take the money, or extend it in blocks of five years, either with or without fresh deposits. Interest continues at the current rate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/#investment"}, {"@type": "ListItem", "position": 3, "name": "PPF calculator", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/ppf-calculator.html"}]}</script>
+</head>
+<body data-calc="ppf">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; PPF</p>
+<h1>PPF Calculator</h1>
+<p class="lead">See what your Public Provident Fund account will be worth at maturity, and how much tax-free interest it earns.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Yearly deposit (&#8377;)<span class="hint">Between &#8377;500 and &#8377;1,50,000 a year</span></span><input type="number" id="amt" value="150000" min="500" max="150000" step="500" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="150000" min="500" max="150000" step="500" aria-label="Yearly deposit (&#8377;)">
+</div><div class="field">
+<label for="rate"><span>Interest rate (% a year)<span class="hint">7.1% for October to December 2026</span></span><input type="number" id="rate" value="7.1" min="5" max="10" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="7.1" min="5" max="10" step="0.1" aria-label="Interest rate (% a year)">
+</div><div class="field">
+<label for="years"><span>Time period (years)<span class="hint">15 years, then extend in blocks of 5</span></span><input type="number" id="years" value="15" min="15" max="50" step="5" inputmode="decimal"></label>
+<input type="range" id="years-r" value="15" min="15" max="50" step="5" aria-label="Time period (years)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total deposited</dt><dd id="r-inv">&ndash;</dd><dt>Total interest</dt><dd id="r-gain">&ndash;</dd><dt>Maturity value</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Your PPF balance each year</h2>
+<div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Deposit</th><th>Interest earned</th><th>Balance</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Maturity value</strong> is your balance when the account matures, and in PPF it is completely tax-free. <strong>Total interest</strong> is what the government adds over the years.</p>
+<p>The table shows that interest grows each year as the balance builds up. In the last few years, interest alone is more than your yearly deposit. That is why extending a PPF account beyond 15 years, if you don't need the money, can be worth it.</p>
+<p>The rate is reviewed every quarter, so treat the result as an estimate. If the rate changes, change the rate box to see the new figure.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Neha deposits the maximum &#8377;1,50,000 at the start of every year for 15 years, at 7.1%.</p>
+<div class="scroll"><table><tbody><tr><td>Balance after year 1</td><td>1,50,000 &times; 1.071 = &#8377;1,60,650</td></tr><tr><td>Balance after year 2</td><td>(1,60,650 + 1,50,000) &times; 1.071 = &#8377;3,32,706</td></tr><tr><td>Total deposited</td><td>1,50,000 &times; 15 = &#8377;22,50,000</td></tr><tr><td>Total interest</td><td>&#8377;18,18,209</td></tr><tr><td><strong>Maturity value</strong></td><td><strong>&#8377;40,68,209</strong></td></tr></tbody></table></div>
+<p>All of it is tax-free. If Neha extends the account for two more 5-year blocks and keeps depositing, it grows to about &#8377;1.03 crore after 25 years.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>F = P &times; [((1 + r)<sup>n</sup> &minus; 1) &divide; r] &times; (1 + r)</strong></p>
+<p>P is the yearly deposit, r is the yearly interest rate as a decimal and n is the number of years. The calculator assumes you deposit once a year, before 5 April, so the full amount earns interest for the whole year. Interest is credited once a year, at the end of March, and then earns interest itself.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How the PPF calculator works</h2>
+<p>The Public Provident Fund (PPF) is a government-backed savings scheme you can open at a post office or bank. It runs for 15 financial years, accepts &#8377;500 to &#8377;1,50,000 a year, and pays a rate set by the Ministry of Finance every quarter. It is one of the few investments that is tax-free at all three stages: what you put in, the interest, and the maturity amount.</p>
+<h3>When to deposit</h3>
+<p>PPF interest is worked out each month on the lowest balance between the 5th and the end of the month. A deposit made by 5 April earns interest for the whole year; a deposit made on 6 April misses April's interest. If you can, deposit the full year's amount by 5 April, or monthly by the 5th.</p>
+<h3>Tax benefits</h3>
+<p>Under the old tax regime, deposits up to &#8377;1.5 lakh a year count towards the Section 80C limit. Under the new regime there is no deduction, but the interest and the maturity amount stay tax-free. Our <a href="income-tax-calculator.html">income tax calculator</a> compares the two regimes.</p>
+<h3>Getting money out early</h3>
+<p>PPF is meant to be locked in. You can take a loan against the balance from the third to the sixth year, and make one partial withdrawal a year from the seventh year. Closing the account before 15 years is allowed only after five years and only for reasons such as serious illness or higher education, with a 1% interest cut.</p>
+<h3>Extending after 15 years</h3>
+<p>When the account matures you can withdraw everything, or extend it in blocks of five years, with or without new deposits. An extended account keeps earning tax-free interest, which makes PPF a useful part of a retirement plan.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is the current PPF interest rate?</summary><p>The PPF rate is 7.1% a year for October to December 2026. The government reviews it every quarter; it has stayed at 7.1% since April 2020.</p></details><details><summary>How much can I deposit in PPF?</summary><p>At least ₹500 and at most ₹1,50,000 in a financial year, in one go or in parts. Deposits above ₹1.5 lakh earn no interest.</p></details><details><summary>Is PPF maturity amount taxable?</summary><p>No. PPF is exempt at all three stages: deposits qualify for 80C under the old regime, and the interest and maturity amount are tax-free under both regimes.</p></details><details><summary>Can I withdraw from PPF before 15 years?</summary><p>You can make one partial withdrawal a year from the seventh financial year, up to a set share of your balance. Full early closure is allowed only after five years for specific reasons, with a 1% interest penalty.</p></details><details><summary>What happens after 15 years?</summary><p>You can close the account and take the money, or extend it in blocks of five years, either with or without fresh deposits. Interest continues at the current rate.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

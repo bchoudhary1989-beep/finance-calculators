@@ -4,37 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumpsum Calculator: One-Time Investment Returns in Rupees</title>
-<meta name="description" content="Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a worked example in rupees.">
+<meta name="description" content="Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a yearly table and worked example.">
 <link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/lumpsum-calculator.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Lumpsum Calculator: One-Time Investment Returns in Rupees">
-<meta property="og:description" content="Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a worked example in rupees.">
+<meta property="og:description" content="Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a yearly table and worked example.">
 <meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/lumpsum-calculator.html">
+<meta property="og:image" content="https://bchoudhary1989-beep.github.io/finance-calculators/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6e56">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lumpsum Calculator: One-Time Investment Returns in Rupees", "description": "Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a worked example in rupees.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/lumpsum-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lumpsum Calculator: One-Time Investment Returns in Rupees", "description": "Free lumpsum calculator for India. Estimate how a one-time mutual fund investment grows with compound interest, with a yearly table and worked example.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/lumpsum-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a lumpsum investment?", "acceptedAnswer": {"@type": "Answer", "text": "It is a single, one-time investment of a large amount, such as a bonus or the money from a maturing FD, instead of smaller monthly instalments."}}, {"@type": "Question", "name": "How long does it take to double my money?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 72 by the yearly return. At 12% your money doubles in about 6 years; at 8%, in about 9 years. The calculator gives the exact figure."}}, {"@type": "Question", "name": "Is it safe to invest a large amount in equity at once?", "acceptedAnswer": {"@type": "Answer", "text": "Equity can fall sharply in the short term. If you are worried about timing, park the money in a liquid fund and move it into equity in monthly parts through an STP over 6 to 12 months."}}, {"@type": "Question", "name": "Does the calculator include tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows pre-tax values. Equity fund gains held over 12 months are taxed at 12.5% above ₹1.25 lakh a year, and gains on shorter holdings at 20%."}}, {"@type": "Question", "name": "Can I use this for an FD or bond?", "acceptedAnswer": {"@type": "Answer", "text": "For a bank FD, use our FD calculator, because banks usually compound quarterly. This page compounds once a year, which suits mutual funds and other market investments."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/#investment"}, {"@type": "ListItem", "position": 3, "name": "Lumpsum calculator", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/lumpsum-calculator.html"}]}</script>
 </head>
 <body data-calc="lumpsum">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
-<nav class="main" aria-label="Calculators"><a href="sip-calculator.html">SIP</a><a href="lumpsum-calculator.html" aria-current="page">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Lumpsum</p>
 <h1>Lumpsum Calculator</h1>
 <p class="lead">Estimate how a one-time investment grows over time with compounding.</p>
 <section class="calc">
 <div class="card">
 <div class="field">
-<label for="amt"><span>Investment amount (&#8377;)</span><input type="number" id="amt" value="100000" min="1000" max="10000000" step="1000" inputmode="decimal"></label>
+<label for="amt"><span>Investment amount (&#8377;)</span><input type="number" id="amt" value="100000" min="1000" max="10000000" step="1000" inputmode="decimal" data-money></label>
 <input type="range" id="amt-r" value="100000" min="1000" max="10000000" step="1000" aria-label="Investment amount (&#8377;)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="12" min="1" max="30" step="0.1" inputmode="decimal"></label>
 <input type="range" id="rate-r" value="12" min="1" max="30" step="0.1" aria-label="Expected return (% a year)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="years"><span>Time period (years)</span><input type="number" id="years" value="10" min="1" max="40" step="1" inputmode="decimal"></label>
 <input type="range" id="years-r" value="10" min="1" max="40" step="1" aria-label="Time period (years)">
 </div>
@@ -45,42 +57,64 @@
 <div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
 </div>
 </section>
-
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>How your investment grows each year</h2>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Invested</th><th>Returns</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Future value</strong> is what your money could be worth at the end, before tax. <strong>Estimated returns</strong> is the growth on top of what you put in.</p>
+<p>The yearly table shows the value at the end of each year. Notice that the yearly gain keeps getting bigger even though the rate stays the same: in later years you earn returns on your earlier returns. A quick check is the rule of 72: 72 divided by the rate gives roughly the years it takes to double.</p>
+<p>Remember that the result is in future rupees. With inflation of 5% to 6%, it will buy less than the same amount does today.</p>
+</section>
 <section class="card example">
 <h2>Worked example</h2>
 <p>Rahul receives a bonus of &#8377;1,00,000 and puts it all into a mutual fund for 10 years, expecting 12% a year.</p>
-<div class="scroll"><table>
-<tbody>
-<tr><td>Growth factor</td><td>(1 + 0.12)<sup>10</sup> = 3.1058</td></tr>
-<tr><td>Future value</td><td>1,00,000 &times; 3.1058</td></tr>
-<tr><td>Amount invested</td><td>&#8377;1,00,000</td></tr>
-<tr><td>Estimated returns</td><td>&#8377;2,10,585</td></tr>
-<tr><td><strong>Maturity value</strong></td><td><strong>&#8377;3,10,585</strong></td></tr>
-</tbody></table></div>
+<div class="scroll"><table><tbody><tr><td>Growth factor</td><td>(1 + 0.12)<sup>10</sup> = 3.1058</td></tr><tr><td>Future value</td><td>1,00,000 &times; 3.1058</td></tr><tr><td>Amount invested</td><td>&#8377;1,00,000</td></tr><tr><td>Estimated returns</td><td>&#8377;2,10,585</td></tr><tr><td><strong>Maturity value</strong></td><td><strong>&#8377;3,10,585</strong></td></tr></tbody></table></div>
 <p>Rahul's money roughly triples. At the same 12%, leaving it for 20 years would make it about &#8377;9.65 lakh.</p>
 </section>
-
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>FV = P &times; (1 + r)<sup>t</sup></strong></p>
+<p>P is the amount you invest, r is the expected annual return as a decimal (12% becomes 0.12) and t is the number of years. Each year's return is added to the balance, and the next year's return is earned on that larger balance.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>How the lumpsum calculator works</h2>
 <p>A lumpsum investment is a single amount you invest at one time, rather than in instalments. Common examples are putting an annual bonus, the proceeds of a property sale or a maturing fixed deposit into a mutual fund. The whole amount starts working on day one, so it benefits from compounding for the full period.</p>
-<h3>The formula</h3>
-<p>The calculator uses annual compound growth:</p>
-<p><strong>FV = P &times; (1 + r)<sup>t</sup></strong></p>
-<p>P is the amount you invest, r is the expected annual return written as a decimal (12% becomes 0.12) and t is the number of years. Each year's return is added to the balance, and the next year's return is earned on that larger balance. That is the effect people call compounding, and it is why the growth curve gets steeper the longer you stay invested.</p>
-<h3>The rule of 72</h3>
-<p>A quick mental check: divide 72 by the annual return to estimate how many years it takes to double your money. At 12% that is about six years; at 8% about nine years. The calculator gives the exact figure, but the rule of 72 is handy when you are comparing options on the go.</p>
 <h3>Lumpsum or SIP?</h3>
 <p>If you already have the money, a lumpsum has more time in the market and, when markets rise steadily, ends with more than spreading the same amount over a SIP. The trade-off is timing risk: investing everything just before a fall hurts more. Many investors split the difference by parking a large sum in a liquid or arbitrage fund and moving it into equity through a systematic transfer plan (STP) over 6 to 12 months.</p>
 <h3>Choosing a return rate</h3>
 <p>Use a realistic, slightly cautious rate. Long-term equity mutual fund returns in India have often been in the 10% to 14% range, while debt funds and bank deposits are typically 6% to 8%. The calculator assumes the same return each year, which never happens in practice, so try a range of rates to see the best and worst cases.</p>
 <h3>Inflation and tax</h3>
-<p>The future value is in tomorrow's rupees. With inflation of around 5% to 6%, &#8377;3 lakh in ten years will buy much less than it does today. Capital gains tax on redemption will also reduce what you take home. Equity fund gains held over a year are taxed at 12.5% above &#8377;1.25 lakh a year. Treat the result as a pre-tax estimate.</p>
+<p>Capital gains tax on redemption will reduce what you take home. Equity fund gains held over a year are taxed at 12.5% above &#8377;1.25 lakh a year; shorter holdings at 20%. Treat the result as a pre-tax estimate.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is a lumpsum investment?</summary><p>It is a single, one-time investment of a large amount, such as a bonus or the money from a maturing FD, instead of smaller monthly instalments.</p></details><details><summary>How long does it take to double my money?</summary><p>Divide 72 by the yearly return. At 12% your money doubles in about 6 years; at 8%, in about 9 years. The calculator gives the exact figure.</p></details><details><summary>Is it safe to invest a large amount in equity at once?</summary><p>Equity can fall sharply in the short term. If you are worried about timing, park the money in a liquid fund and move it into equity in monthly parts through an STP over 6 to 12 months.</p></details><details><summary>Does the calculator include tax?</summary><p>No. It shows pre-tax values. Equity fund gains held over 12 months are taxed at 12.5% above ₹1.25 lakh a year, and gains on shorter holdings at 20%.</p></details><details><summary>Can I use this for an FD or bond?</summary><p>For a bank FD, use our FD calculator, because banks usually compound quarterly. This page compounds once a year, which suits mutual funds and other market investments.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
 <p>&copy; 2026 FinCalc India</p>
 </div></footer>
-<script src="js/calc.js" defer></script>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

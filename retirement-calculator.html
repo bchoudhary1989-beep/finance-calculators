@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Calculator India: Corpus Needed and Monthly SIP</title>
+<meta name="description" content="Free retirement calculator for India. Find the corpus you need to retire, adjusted for inflation, and the monthly SIP that gets you there, with a year-by-year plan.">
+<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/retirement-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Retirement Calculator India: Corpus Needed and Monthly SIP">
+<meta property="og:description" content="Free retirement calculator for India. Find the corpus you need to retire, adjusted for inflation, and the monthly SIP that gets you there, with a year-by-year plan.">
+<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/retirement-calculator.html">
+<meta property="og:image" content="https://bchoudhary1989-beep.github.io/finance-calculators/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retirement Calculator India: Corpus Needed and Monthly SIP", "description": "Free retirement calculator for India. Find the corpus you need to retire, adjusted for inflation, and the monthly SIP that gets you there, with a year-by-year plan.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/retirement-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money do I need to retire in India?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your expenses, age and assumptions. As a rough guide, many planners aim for 25 to 35 times your yearly expenses at the time you retire. This calculator gives a figure based on your own numbers."}}, {"@type": "Question", "name": "What inflation rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "6% is a common long-term assumption for India. If you expect high medical or lifestyle costs, use 7%. A higher figure gives a safer plan."}}, {"@type": "Question", "name": "Why is the corpus so large?", "acceptedAnswer": {"@type": "Answer", "text": "Inflation. At 6%, prices roughly double every 12 years, so ₹50,000 a month today becomes almost ₹2.9 lakh a month in 30 years. The corpus must pay that, rising every year, for your whole retirement."}}, {"@type": "Question", "name": "Should I count EPF and PPF in my savings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you will keep them for retirement. Enter their current balance as savings already invested. The calculator grows them at your pre-retirement return, so lower that rate if most of your savings are in EPF or PPF."}}, {"@type": "Question", "name": "What if I can't afford the SIP it shows?", "acceptedAnswer": {"@type": "Answer", "text": "Start with what you can and raise it by 10% every year as your income grows. Retiring a few years later or planning for lower expenses also cuts the SIP sharply."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/#investment"}, {"@type": "ListItem", "position": 3, "name": "Retirement calculator", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/retirement-calculator.html"}]}</script>
+</head>
+<body data-calc="retire">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Retirement</p>
+<h1>Retirement Corpus Calculator</h1>
+<p class="lead">Find out how much money you need on the day you retire, and how much to invest every month to get there.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="age"><span>Your age today</span><input type="number" id="age" value="30" min="18" max="65" step="1" inputmode="decimal"></label>
+<input type="range" id="age-r" value="30" min="18" max="65" step="1" aria-label="Your age today">
+</div><div class="field">
+<label for="retage"><span>Retirement age</span><input type="number" id="retage" value="60" min="40" max="75" step="1" inputmode="decimal"></label>
+<input type="range" id="retage-r" value="60" min="40" max="75" step="1" aria-label="Retirement age">
+</div><div class="field">
+<label for="life"><span>Plan until age<span class="hint">Life expectancy, with a margin</span></span><input type="number" id="life" value="85" min="60" max="100" step="1" inputmode="decimal"></label>
+<input type="range" id="life-r" value="85" min="60" max="100" step="1" aria-label="Plan until age">
+</div><div class="field">
+<label for="exp"><span>Monthly expenses today (&#8377;)</span><input type="number" id="exp" value="50000" min="5000" max="500000" step="1000" inputmode="decimal" data-money></label>
+<input type="range" id="exp-r" value="50000" min="5000" max="500000" step="1000" aria-label="Monthly expenses today (&#8377;)">
+</div><div class="field">
+<label for="inf"><span>Inflation (% a year)</span><input type="number" id="inf" value="6" min="2" max="12" step="0.5" inputmode="decimal"></label>
+<input type="range" id="inf-r" value="6" min="2" max="12" step="0.5" aria-label="Inflation (% a year)">
+</div><div class="field">
+<label for="pre"><span>Return before retirement (% a year)</span><input type="number" id="pre" value="12" min="4" max="18" step="0.5" inputmode="decimal"></label>
+<input type="range" id="pre-r" value="12" min="4" max="18" step="0.5" aria-label="Return before retirement (% a year)">
+</div><div class="field">
+<label for="post"><span>Return after retirement (% a year)</span><input type="number" id="post" value="7" min="3" max="12" step="0.5" inputmode="decimal"></label>
+<input type="range" id="post-r" value="7" min="3" max="12" step="0.5" aria-label="Return after retirement (% a year)">
+</div><div class="field">
+<label for="sav"><span>Savings already invested (&#8377;)<span class="hint">EPF, PPF, NPS and funds you will keep for retirement</span></span><input type="number" id="sav" value="500000" min="0" max="50000000" step="10000" inputmode="decimal" data-money></label>
+<input type="range" id="sav-r" value="500000" min="0" max="50000000" step="10000" aria-label="Savings already invested (&#8377;)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Monthly expenses at retirement</dt><dd id="r-exp">&ndash;</dd><dt>Corpus needed</dt><dd id="r-corpus" class=big>&ndash;</dd><dt>Your savings will grow to</dt><dd id="r-sav">&ndash;</dd><dt>Monthly SIP needed</dt><dd id="r-sip" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>From existing savings</span><span><i class="k2"></i>From new SIP</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Your retirement corpus by age</h2>
+<div class="legend"><span><i class="k1"></i>Saving years</span><span><i class="k2"></i>Retired years</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Age</th><th>Phase</th><th>Yearly spend</th><th>Corpus</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Monthly expenses at retirement</strong> is your current lifestyle priced in future rupees. <strong>Corpus needed</strong> is the amount you should have on your retirement day. <strong>Monthly SIP needed</strong> is what to invest from now on, on top of your existing savings.</p>
+<p>In the chart, the green bars are your saving years and the orange bars your retired years, when the corpus is drawn down to zero by the age you plan until. If the SIP looks too high, try retiring a few years later, planning for lower expenses, or raising the SIP by 10% each year.</p>
+<p>Small changes in inflation and returns change the result a lot over 30 years. Run a cautious case too, for example 7% inflation and 10% returns.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Arjun is 30, spends &#8377;50,000 a month and wants to retire at 60 and plan until 85. He assumes 6% inflation, 12% returns while working, 7% after retiring, and already has &#8377;5 lakh invested.</p>
+<div class="scroll"><table><tbody><tr><td>Monthly expenses at 60</td><td>50,000 &times; 1.06<sup>30</sup> = &#8377;2,87,175</td></tr><tr><td>Corpus needed at 60</td><td>&#8377;7,71,48,478 (about &#8377;7.7 crore)</td></tr><tr><td>&#8377;5 lakh grows to</td><td>5,00,000 &times; 1.12<sup>30</sup> = &#8377;1,49,79,961</td></tr><tr><td>Gap to fill</td><td>&#8377;6,21,68,517</td></tr><tr><td><strong>Monthly SIP needed</strong></td><td><strong>&#8377;17,612</strong></td></tr></tbody></table></div>
+<p>The corpus looks huge because &#8377;50,000 today will cost almost &#8377;2.9 lakh a month in 30 years. Starting at 40 instead of 30 would need roughly three times the monthly SIP.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Corpus = E &times; [1 &minus; ((1 + g) &divide; (1 + r))<sup>n</sup>] &divide; (r &minus; g) &times; (1 + r)</strong></p>
+<p>E is your yearly expense in the first year of retirement (today's expenses grown by inflation until then), g is inflation, r is the return on your corpus after retirement and n is the number of years in retirement. This is the amount that, invested at r, pays an expense that rises with inflation every year and runs out exactly at the age you plan until. The monthly SIP is then the amount that grows to whatever your existing savings won't cover.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How the retirement calculator works</h2>
+<p>The calculator works in three steps. First, it grows your current monthly expenses by inflation until your retirement age. Second, it works out the corpus that can pay those expenses, rising with inflation each year, from retirement until the age you plan until, while the corpus itself earns the post-retirement return. Third, it subtracts what your existing savings will grow to and works out the monthly SIP that fills the gap.</p>
+<h3>Choosing your assumptions</h3>
+<p>Retail inflation in India has averaged around 5% to 6% over the long run, and many people's own costs, such as healthcare and education, rise faster. A pre-retirement return of 10% to 12% suits a mainly equity portfolio held for decades. After retiring, most people shift to safer, lower-return investments, so 6% to 8% is a common assumption.</p>
+<h3>Where the money can come from</h3>
+<p>EPF, PPF and NPS build retirement savings with tax benefits, and equity mutual fund SIPs add long-term growth. Include in "savings already invested" only the money you will genuinely keep for retirement. Leave out your emergency fund and money set aside for a house or children's education.</p>
+<h3>What this leaves out</h3>
+<p>Large one-time costs such as medical emergencies, a pension or rental income you may have, and taxes are not modelled. Add a margin for health costs, and review your plan every few years as your income and expenses change.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>How much money do I need to retire in India?</summary><p>It depends on your expenses, age and assumptions. As a rough guide, many planners aim for 25 to 35 times your yearly expenses at the time you retire. This calculator gives a figure based on your own numbers.</p></details><details><summary>What inflation rate should I use?</summary><p>6% is a common long-term assumption for India. If you expect high medical or lifestyle costs, use 7%. A higher figure gives a safer plan.</p></details><details><summary>Why is the corpus so large?</summary><p>Inflation. At 6%, prices roughly double every 12 years, so ₹50,000 a month today becomes almost ₹2.9 lakh a month in 30 years. The corpus must pay that, rising every year, for your whole retirement.</p></details><details><summary>Should I count EPF and PPF in my savings?</summary><p>Yes, if you will keep them for retirement. Enter their current balance as savings already invested. The calculator grows them at your pre-retirement return, so lower that rate if most of your savings are in EPF or PPF.</p></details><details><summary>What if I can't afford the SIP it shows?</summary><p>Start with what you can and raise it by 10% every year as your income grows. Retiring a few years later or planning for lower expenses also cuts the SIP sharply.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

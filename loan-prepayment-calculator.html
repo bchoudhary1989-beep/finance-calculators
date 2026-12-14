@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Prepayment Calculator: Interest Saved and Tenure Reduced</title>
+<meta name="description" content="Free loan prepayment calculator for India. See how much interest you save with a lump-sum or extra monthly payment on a home loan, and how much earlier it ends.">
+<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/loan-prepayment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Loan Prepayment Calculator: Interest Saved and Tenure Reduced">
+<meta property="og:description" content="Free loan prepayment calculator for India. See how much interest you save with a lump-sum or extra monthly payment on a home loan, and how much earlier it ends.">
+<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/loan-prepayment-calculator.html">
+<meta property="og:image" content="https://bchoudhary1989-beep.github.io/finance-calculators/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan Prepayment Calculator: Interest Saved and Tenure Reduced", "description": "Free loan prepayment calculator for India. See how much interest you save with a lump-sum or extra monthly payment on a home loan, and how much earlier it ends.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/loan-prepayment-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it better to reduce EMI or tenure after a prepayment?", "acceptedAnswer": {"@type": "Answer", "text": "Reducing the tenure saves much more interest, because you keep paying the same EMI and clear the loan sooner. Reduce the EMI only if you need the extra monthly cash."}}, {"@type": "Question", "name": "When is the best time to prepay a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "As early as possible. In the first years most of your EMI goes to interest, so a prepayment then cuts the most future interest."}}, {"@type": "Question", "name": "Do banks charge for prepaying a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "Not on floating-rate home loans taken by individuals. Fixed-rate loans, and many car and personal loans, may have a prepayment or foreclosure fee."}}, {"@type": "Question", "name": "Should I prepay my loan or invest the money?", "acceptedAnswer": {"@type": "Answer", "text": "Prepaying gives a guaranteed return equal to your loan rate. Investing in equity may earn more but carries risk. Many people do both, and keep an emergency fund first."}}, {"@type": "Question", "name": "How small can a prepayment be?", "acceptedAnswer": {"@type": "Answer", "text": "Banks often set a minimum, such as one or a few EMIs. Even regular small extra payments add up: ₹5,000 a month extra on a ₹50 lakh, 20-year loan at 8.5% saves about ₹13.9 lakh."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/#loans"}, {"@type": "ListItem", "position": 3, "name": "Loan prepayment calculator", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/loan-prepayment-calculator.html"}]}</script>
+</head>
+<body data-calc="prepay">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#loans">Loans</a> &rsaquo; Loan prepayment</p>
+<h1>Loan Prepayment Calculator</h1>
+<p class="lead">See how much interest you save, and how much sooner your loan ends, by paying extra.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Loan amount (&#8377;)</span><input type="number" id="amt" value="5000000" min="100000" max="50000000" step="100000" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="5000000" min="100000" max="50000000" step="100000" aria-label="Loan amount (&#8377;)">
+</div><div class="field">
+<label for="rate"><span>Interest rate (% a year)</span><input type="number" id="rate" value="8.5" min="5" max="20" step="0.05" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="8.5" min="5" max="20" step="0.05" aria-label="Interest rate (% a year)">
+</div><div class="field">
+<label for="years"><span>Loan tenure (years)</span><input type="number" id="years" value="20" min="1" max="30" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="20" min="1" max="30" step="1" aria-label="Loan tenure (years)">
+</div><div class="field">
+<label for="lump"><span>One-time prepayment (&#8377;)</span><input type="number" id="lump" value="500000" min="0" max="10000000" step="10000" inputmode="decimal" data-money></label>
+<input type="range" id="lump-r" value="500000" min="0" max="10000000" step="10000" aria-label="One-time prepayment (&#8377;)">
+</div><div class="field">
+<label for="lumpyr"><span>Paid at the end of year</span><input type="number" id="lumpyr" value="1" min="1" max="29" step="1" inputmode="decimal"></label>
+<input type="range" id="lumpyr-r" value="1" min="1" max="29" step="1" aria-label="Paid at the end of year">
+</div><div class="field">
+<label for="extra"><span>Extra every month (&#8377;)<span class="hint">Paid on top of the EMI</span></span><input type="number" id="extra" value="0" min="0" max="100000" step="500" inputmode="decimal" data-money></label>
+<input type="range" id="extra-r" value="0" min="0" max="100000" step="500" aria-label="Extra every month (&#8377;)">
+</div><div class="field"><label for="mode"><span>After prepaying, reduce</span><select id="mode"><option value="tenure" selected>Tenure (keep EMI)</option><option value="emi">EMI (keep end date)</option></select></label></div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Original EMI</dt><dd id="r-emi">&ndash;</dd><dt>Interest without prepaying</dt><dd id="r-int-old">&ndash;</dd><dt>Interest with prepaying</dt><dd id="r-int-new">&ndash;</dd><dt>Interest saved</dt><dd id="r-saved" class=big>&ndash;</dd><dt id="r-time-l">Loan ends earlier by</dt><dd id="r-time">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Interest you still pay</span><span><i class="k2"></i>Interest saved</span></div>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Loan balance with and without prepayment</h2>
+<div class="legend"><span><i class="k1"></i>With prepayment</span><span><i class="k2"></i>Without prepayment</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Balance without</th><th>Balance with</th><th>Prepaid that year</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Interest saved</strong> is the difference between the interest you would pay on the original schedule and the interest you pay with your prepayments. <strong>Loan ends earlier by</strong> shows how much sooner you become debt-free, or, if you chose to reduce the EMI, your new EMI.</p>
+<p>The chart compares the two balances: the solid line is with prepayment, the dashed line without. The gap between them is the principal you have cleared early.</p>
+<p>Reducing the tenure almost always saves far more interest than reducing the EMI. Choose a lower EMI only if you need the monthly cash flow.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Anil and Meera have a &#8377;50,00,000 home loan at 8.5% for 20 years (EMI &#8377;43,391). After one year they prepay &#8377;5,00,000.</p>
+<div class="scroll"><table><tbody><tr><td>Balance after 12 EMIs</td><td>&#8377;49,00,489</td></tr><tr><td>Balance after prepayment</td><td>&#8377;44,00,489</td></tr><tr><td>Interest without prepaying</td><td>&#8377;54,13,879</td></tr><tr><td><strong>Keep EMI, cut tenure</strong></td><td>Loan ends 4 years early; interest saved <strong>&#8377;16,03,691</strong></td></tr><tr><td>Keep tenure, cut EMI</td><td>EMI falls to &#8377;38,964; interest saved &#8377;5,09,408</td></tr></tbody></table></div>
+<p>One payment of &#8377;5 lakh saves &#8377;16 lakh of interest if they keep paying the same EMI. Paying just &#8377;5,000 extra every month instead would save about &#8377;13.9 lakh and end the loan 4 years and 5 months early.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p>The calculator runs your loan month by month. Each month, interest is charged on the balance (balance &times; annual rate &divide; 12), the EMI pays that interest and reduces the principal, and any prepayment comes straight off the principal.</p>
+<p class="formula"><strong>New EMI = B &times; r &times; (1 + r)<sup>m</sup> &divide; [(1 + r)<sup>m</sup> &minus; 1]</strong></p>
+<p>If you choose to reduce the EMI, it is recalculated with this formula, where B is the balance after the prepayment and m is the number of months left. If you choose to reduce the tenure, the EMI stays the same and the loan simply ends sooner.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How loan prepayment saves money</h2>
+<p>Every rupee you prepay goes straight to reducing the principal. Since interest is charged each month on the principal still outstanding, a lower balance means less interest every month for the rest of the loan. The earlier you prepay, the more months benefit, which is why prepayments in the first third of a loan save the most.</p>
+<h3>Reduce tenure or reduce EMI?</h3>
+<p>Most banks let you choose. Keeping the EMI the same and shortening the tenure saves the most interest, because you keep paying down principal at the same pace. Lowering the EMI eases your monthly budget but saves less. If you are unsure, keep the EMI and enjoy being debt-free sooner.</p>
+<h3>Prepay or invest?</h3>
+<p>Prepaying a loan gives a guaranteed return equal to the loan's interest rate. If your home loan costs 8.5%, prepaying is like a risk-free 8.5% return, better than most FDs after tax. Equity investments may earn more over the long run but are not guaranteed. Many people split spare money between the two. Keep an emergency fund before you prepay.</p>
+<h3>Charges and tax</h3>
+<p>Banks cannot charge prepayment penalties on floating-rate home loans taken by individuals. Fixed-rate loans, car loans and personal loans may carry a fee, so check your agreement. Under the old tax regime, home loan interest up to &#8377;2 lakh a year is deductible, so prepaying reduces that deduction slightly; the interest saved usually far outweighs it.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>Is it better to reduce EMI or tenure after a prepayment?</summary><p>Reducing the tenure saves much more interest, because you keep paying the same EMI and clear the loan sooner. Reduce the EMI only if you need the extra monthly cash.</p></details><details><summary>When is the best time to prepay a home loan?</summary><p>As early as possible. In the first years most of your EMI goes to interest, so a prepayment then cuts the most future interest.</p></details><details><summary>Do banks charge for prepaying a home loan?</summary><p>Not on floating-rate home loans taken by individuals. Fixed-rate loans, and many car and personal loans, may have a prepayment or foreclosure fee.</p></details><details><summary>Should I prepay my loan or invest the money?</summary><p>Prepaying gives a guaranteed return equal to your loan rate. Investing in equity may earn more but carries risk. Many people do both, and keep an emergency fund first.</p></details><details><summary>How small can a prepayment be?</summary><p>Banks often set a minimum, such as one or a few EMIs. Even regular small extra payments add up: ₹5,000 a month extra on a ₹50 lakh, 20-year loan at 8.5% saves about ₹13.9 lakh.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="car-personal-loan-emi-calculator.html"><h3>Car and personal loan EMI calculator</h3><p>EMI and total interest for car and personal loans.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

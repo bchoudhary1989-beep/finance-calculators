@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Loan and Personal Loan EMI Calculator (Monthly EMI)</title>
+<meta name="description" content="Free car loan and personal loan EMI calculator for India. Find your monthly EMI, total interest and a yearly repayment schedule for loans of 1 to 7 years.">
+<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/car-personal-loan-emi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Car Loan and Personal Loan EMI Calculator (Monthly EMI)">
+<meta property="og:description" content="Free car loan and personal loan EMI calculator for India. Find your monthly EMI, total interest and a yearly repayment schedule for loans of 1 to 7 years.">
+<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/car-personal-loan-emi-calculator.html">
+<meta property="og:image" content="https://bchoudhary1989-beep.github.io/finance-calculators/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Car Loan and Personal Loan EMI Calculator (Monthly EMI)", "description": "Free car loan and personal loan EMI calculator for India. Find your monthly EMI, total interest and a yearly repayment schedule for loans of 1 to 7 years.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/car-personal-loan-emi-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the EMI the same for car and personal loans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both use the same reducing-balance formula. The EMI differs only because personal loans usually carry a higher rate."}}, {"@type": "Question", "name": "What is a good interest rate for a car loan?", "acceptedAnswer": {"@type": "Answer", "text": "For a new car, banks commonly charge around 8.5% to 11% a year, depending on your credit score and the lender. Used-car loans cost more."}}, {"@type": "Question", "name": "Why is my personal loan rate higher?", "acceptedAnswer": {"@type": "Answer", "text": "A personal loan is unsecured, so the lender takes more risk. Rates commonly range from about 10.5% to 24% a year depending on your credit score, income and employer."}}, {"@type": "Question", "name": "Can I prepay a car or personal loan?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, but many lenders charge a foreclosure fee of around 2% to 5% on fixed-rate loans. Check your loan agreement before you prepay."}}, {"@type": "Question", "name": "Does a longer tenure save money?", "acceptedAnswer": {"@type": "Answer", "text": "No. A longer tenure lowers the monthly EMI but increases the total interest you pay. Pick the shortest tenure you can comfortably afford."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/#loans"}, {"@type": "ListItem", "position": 3, "name": "Car and personal loan EMI calculator", "item": "https://bchoudhary1989-beep.github.io/finance-calculators/car-personal-loan-emi-calculator.html"}]}</script>
+</head>
+<body data-calc="emi">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#loans">Loans</a> &rsaquo; Car and personal loan EMI</p>
+<h1>Car Loan and Personal Loan EMI Calculator</h1>
+<p class="lead">Find the monthly EMI and total interest on a car loan or personal loan, with tenure in months.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Loan amount (&#8377;)</span><input type="number" id="amt" value="800000" min="50000" max="5000000" step="10000" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="800000" min="50000" max="5000000" step="10000" aria-label="Loan amount (&#8377;)">
+</div><div class="field">
+<label for="rate"><span>Interest rate (% a year)<span class="hint">Car loans often 8.5% to 11%, personal loans 10.5% to 24%</span></span><input type="number" id="rate" value="9" min="6" max="30" step="0.05" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="9" min="6" max="30" step="0.05" aria-label="Interest rate (% a year)">
+</div><div class="field">
+<label for="months"><span>Tenure (months)</span><input type="number" id="months" value="60" min="6" max="84" step="6" inputmode="decimal"></label>
+<input type="range" id="months-r" value="60" min="6" max="84" step="6" aria-label="Tenure (months)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Monthly EMI</dt><dd id="r-emi" class=big>&ndash;</dd><dt>Total interest</dt><dd id="r-int">&ndash;</dd><dt>Total amount paid</dt><dd id="r-total">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Principal</span><span><i class="k2"></i>Interest</span></div>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Principal and interest paid each year</h2>
+<div class="legend"><span><i class="k1"></i>Principal</span><span><i class="k2"></i>Interest</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Monthly EMI</strong> is what you pay each month. <strong>Total interest</strong> is the real cost of the loan. Add the processing fee your lender charges to it to see the full cost.</p>
+<p>Use the tenure slider to compare options. A longer tenure lowers the EMI but raises the interest; on short loans the difference is smaller than on a home loan, so choose the shortest tenure whose EMI you can comfortably pay.</p>
+<p>Beware of "flat rate" offers, sometimes used by dealers. A flat rate of 6% charges interest on the full loan for the whole period and works out to roughly 11% on a reducing balance. Always ask for the reducing-balance rate.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Kavya buys a car with a loan of &#8377;8,00,000 at 9% a year for 5 years (60 months).</p>
+<div class="scroll"><table><tbody><tr><td>Monthly rate (r)</td><td>9% &divide; 12 = 0.75% = 0.0075</td></tr><tr><td>Number of EMIs (n)</td><td>60</td></tr><tr><td><strong>Monthly EMI</strong></td><td><strong>&#8377;16,607</strong></td></tr><tr><td>Total paid</td><td>&#8377;9,96,401</td></tr><tr><td>Total interest</td><td>&#8377;1,96,401</td></tr></tbody></table></div>
+<p>In the first year Kavya pays &#8377;66,616 of interest and &#8377;1,32,664 of principal. A personal loan of &#8377;5,00,000 at 12% for 3 years happens to have the same EMI of &#8377;16,607, with &#8377;97,858 of interest.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; [(1 + r)<sup>n</sup> &minus; 1]</strong></p>
+<p>P is the loan amount, r is the monthly rate (annual rate &divide; 12 &divide; 100) and n is the tenure in months. Banks in India charge car and personal loan interest on the reducing balance, so this is the same formula as a home loan, only over a shorter period.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How car and personal loans work</h2>
+<p>A car loan is secured by the car itself, so it usually carries a lower rate than a personal loan, which is unsecured. Both are repaid in fixed monthly EMIs over one to seven years. Your rate depends on your credit score, income, employer and the lender.</p>
+<h3>Flat rate versus reducing balance</h3>
+<p>Banks quote reducing-balance rates, where interest is charged only on the amount you still owe. Some dealers and lenders quote a flat rate, where interest is charged on the original amount for the full tenure. A flat rate looks much lower than it really is. This calculator uses the reducing-balance method, which is how the effective cost should be compared.</p>
+<h3>Prepaying and closing early</h3>
+<p>Car and personal loans are often fixed-rate, and lenders may charge a foreclosure or part-payment fee, commonly 2% to 5% of the amount prepaid, sometimes only after a minimum number of EMIs. Check your loan agreement before you prepay. Our <a href="loan-prepayment-calculator.html">loan prepayment calculator</a> shows how much interest an early payment saves, so you can compare it with the fee.</p>
+<h3>Before you borrow</h3>
+<p>A personal loan is one of the more expensive ways to borrow. If you have savings, an FD or gold, a loan against them is often cheaper. For a car, a larger down payment cuts both the EMI and the interest.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>Is the EMI the same for car and personal loans?</summary><p>Yes, both use the same reducing-balance formula. The EMI differs only because personal loans usually carry a higher rate.</p></details><details><summary>What is a good interest rate for a car loan?</summary><p>For a new car, banks commonly charge around 8.5% to 11% a year, depending on your credit score and the lender. Used-car loans cost more.</p></details><details><summary>Why is my personal loan rate higher?</summary><p>A personal loan is unsecured, so the lender takes more risk. Rates commonly range from about 10.5% to 24% a year depending on your credit score, income and employer.</p></details><details><summary>Can I prepay a car or personal loan?</summary><p>Usually yes, but many lenders charge a foreclosure fee of around 2% to 5% on fixed-rate loans. Check your loan agreement before you prepay.</p></details><details><summary>Does a longer tenure save money?</summary><p>No. A longer tenure lowers the monthly EMI but increases the total interest you pay. Pick the shortest tenure you can comfortably afford.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="loan-prepayment-calculator.html"><h3>Loan prepayment calculator</h3><p>Interest and time you save by prepaying a loan.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

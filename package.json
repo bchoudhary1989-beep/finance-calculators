@@ -1,0 +1,9 @@
+{
+  "name": "fincalc-india",
+  "private": true,
+  "description": "Indian finance calculators. Plain static site; this file only runs the tests.",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "python3 tools/build.py"
+  }
+}
