@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWP Calculator: Systematic Withdrawal Plan for Monthly Income</title>
+<meta name="description" content="Free SWP calculator for India. See how long your mutual fund corpus lasts with a fixed monthly withdrawal, what you take out in total and what is left.">
+<link rel="canonical" href="https://niveshcalc.com/swp-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="SWP Calculator: Systematic Withdrawal Plan for Monthly Income">
+<meta property="og:description" content="Free SWP calculator for India. See how long your mutual fund corpus lasts with a fixed monthly withdrawal, what you take out in total and what is left.">
+<meta property="og:url" content="https://niveshcalc.com/swp-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SWP Calculator: Systematic Withdrawal Plan for Monthly Income", "description": "Free SWP calculator for India. See how long your mutual fund corpus lasts with a fixed monthly withdrawal, what you take out in total and what is left.", "url": "https://niveshcalc.com/swp-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a safe withdrawal rate for an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single safe figure. Many planners suggest starting with 4% to 5% of your corpus a year, and raising it gradually with inflation, so the corpus can last 25 to 30 years."}}, {"@type": "Question", "name": "Is SWP better than a monthly FD payout?", "acceptedAnswer": {"@type": "Answer", "text": "It can be more tax-efficient, because only the gain part of each withdrawal is taxed. But an FD's return is fixed while an SWP depends on the market, so it carries more risk."}}, {"@type": "Question", "name": "How is SWP taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Each withdrawal is treated as a sale of units. Only the gain is taxed: for equity funds, 12.5% on long-term gains above ₹1.25 lakh a year and 20% on short-term gains; for most debt funds, at your slab rate."}}, {"@type": "Question", "name": "Can I change or stop an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can change the amount, date or frequency, or stop it, by giving the fund house a few days' notice."}}, {"@type": "Question", "name": "What happens if the market falls?", "acceptedAnswer": {"@type": "Answer", "text": "The fund sells more units to pay the same amount, so your corpus falls faster. Keeping one to three years of withdrawals in a low-risk fund helps you avoid selling equity at a low."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "SWP calculator", "item": "https://niveshcalc.com/swp-calculator.html"}]}</script>
+</head>
+<body data-calc="swp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; SWP</p>
+<h1>SWP Calculator</h1>
+<p class="lead">Plan a regular monthly income from a mutual fund and see how long your money lasts.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Total investment (&#8377;)</span><input type="number" id="amt" value="5000000" min="100000" max="50000000" step="100000" inputmode="decimal" data-money></label>
+<input type="range" id="amt-r" value="5000000" min="100000" max="50000000" step="100000" aria-label="Total investment (&#8377;)">
+</div><div class="field">
+<label for="wd"><span>Monthly withdrawal (&#8377;)</span><input type="number" id="wd" value="30000" min="1000" max="500000" step="1000" inputmode="decimal" data-money></label>
+<input type="range" id="wd-r" value="30000" min="1000" max="500000" step="1000" aria-label="Monthly withdrawal (&#8377;)">
+</div><div class="field">
+<label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="8" min="1" max="20" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="8" min="1" max="20" step="0.1" aria-label="Expected return (% a year)">
+</div><div class="field">
+<label for="years"><span>Time period (years)</span><input type="number" id="years" value="20" min="1" max="40" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="20" min="1" max="40" step="1" aria-label="Time period (years)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total investment</dt><dd id="r-inv">&ndash;</dd><dt>Total withdrawn</dt><dd id="r-wd">&ndash;</dd><dt>Value left at the end</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Withdrawn</span><span><i class="k2"></i>Left</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Withdrawn so far and balance left</h2>
+<div class="legend"><span><i class="k1"></i>Withdrawn so far</span><span><i class="k2"></i>Balance left</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Withdrawn</th><th>Returns earned</th><th>Balance left</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Total withdrawn</strong> is the income you receive. <strong>Value left at the end</strong> is what stays invested after the last withdrawal. If the line below the results says your money runs out, the withdrawal is too high for that return and period.</p>
+<p>A simple rule: if your yearly withdrawal is less than your expected return, the corpus can last indefinitely; above it, the corpus shrinks every year. Remember that your expenses rise with inflation, so a flat withdrawal that feels comfortable today will buy less in 10 years.</p>
+<p>Markets don't pay a steady return. A fall in the early years of withdrawals hurts more than one later, so many retirees keep two or three years of withdrawals in a liquid or debt fund.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Ramesh retires with &#8377;50,00,000 in a balanced fund and withdraws &#8377;30,000 a month for 20 years, expecting 8% a year.</p>
+<div class="scroll"><table><tbody><tr><td>Monthly return (i)</td><td>8% &divide; 12 = 0.667%</td></tr><tr><td>Withdrawals</td><td>30,000 &times; 240 months = &#8377;72,00,000</td></tr><tr><td><strong>Balance left after 20 years</strong></td><td><strong>&#8377;69,63,401</strong></td></tr></tbody></table></div>
+<p>He takes out &#8377;72 lakh and still has about &#8377;69.6 lakh left, because his withdrawals of 7.2% a year are below the 8% his money earns. At &#8377;50,000 a month the same corpus runs out in under 14 years.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Balance after n months = C &times; (1 + i)<sup>n</sup> &minus; W &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i]</strong></p>
+<p>C is the amount you start with, W is the monthly withdrawal, i is the monthly return (annual rate divided by 12 and by 100) and n is the number of months. Each month the balance earns a return and then the withdrawal is paid out. If the balance hits zero, the calculator tells you when.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>How the SWP calculator works</h2>
+<p>A Systematic Withdrawal Plan (SWP) is the reverse of a SIP. You invest a lump sum in a mutual fund and instruct the fund house to redeem a fixed amount every month and pay it into your bank account. The rest stays invested and keeps earning returns. Retirees often use an SWP for monthly income instead of a pension.</p>
+<h3>SWP or FD interest?</h3>
+<p>With a payout FD, all the interest is taxed at your slab rate. With an SWP, each withdrawal is partly your own money coming back and partly gain, and only the gain is taxed. For equity funds held over a year, long-term gains above &#8377;1.25 lakh a year are taxed at 12.5%. This can make an SWP more tax-efficient, though the return isn't guaranteed.</p>
+<h3>Choosing a fund</h3>
+<p>Pure equity funds can fall 30% or more in a bad year, which is risky when you are withdrawing. Many retirees use hybrid or balanced advantage funds, or keep a few years of withdrawals in a debt fund and the rest in equity. Pick a return rate that fits the fund you plan to use, not the best year on record.</p>
+<h3>Limitations</h3>
+<p>The calculator assumes the same return every month and a fixed withdrawal. It ignores exit loads, which usually apply only in the first year, and tax. It is a planning tool, not a forecast.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is a safe withdrawal rate for an SWP?</summary><p>There is no single safe figure. Many planners suggest starting with 4% to 5% of your corpus a year, and raising it gradually with inflation, so the corpus can last 25 to 30 years.</p></details><details><summary>Is SWP better than a monthly FD payout?</summary><p>It can be more tax-efficient, because only the gain part of each withdrawal is taxed. But an FD's return is fixed while an SWP depends on the market, so it carries more risk.</p></details><details><summary>How is SWP taxed?</summary><p>Each withdrawal is treated as a sale of units. Only the gain is taxed: for equity funds, 12.5% on long-term gains above ₹1.25 lakh a year and 20% on short-term gains; for most debt funds, at your slab rate.</p></details><details><summary>Can I change or stop an SWP?</summary><p>Yes. You can change the amount, date or frequency, or stop it, by giving the fund house a few days' notice.</p></details><details><summary>What happens if the market falls?</summary><p>The fund sells more units to pay the same amount, so your corpus falls faster. Keeping one to three years of withdrawals in a low-risk fund helps you avoid selling equity at a low.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

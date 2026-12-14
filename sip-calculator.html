@@ -4,37 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIP Calculator: Mutual Fund SIP Returns in Rupees</title>
-<meta name="description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.">
-<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/sip-calculator.html">
+<meta name="description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a yearly table and worked example.">
+<link rel="canonical" href="https://niveshcalc.com/sip-calculator.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="SIP Calculator: Mutual Fund SIP Returns in Rupees">
-<meta property="og:description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.">
-<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/sip-calculator.html">
+<meta property="og:description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a yearly table and worked example.">
+<meta property="og:url" content="https://niveshcalc.com/sip-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6e56">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP Calculator: Mutual Fund SIP Returns in Rupees", "description": "Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/sip-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP Calculator: Mutual Fund SIP Returns in Rupees", "description": "Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a yearly table and worked example.", "url": "https://niveshcalc.com/sip-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the SIP return guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mutual fund returns depend on the market and change every year. The calculator assumes a steady return so you can plan, but the real value of your investment can be higher or lower, and can fall in some years."}}, {"@type": "Question", "name": "What return should I use for an equity SIP?", "acceptedAnswer": {"@type": "Answer", "text": "Many people use 10% to 12% a year for a diversified equity fund held for 10 years or more. Use a lower figure, such as 8%, for a cautious plan, and 6% to 7% for debt funds."}}, {"@type": "Question", "name": "Why does my fund's app show a different value?", "acceptedAnswer": {"@type": "Answer", "text": "Your app uses the actual NAV on each SIP date, so returns vary month to month. This calculator uses one fixed rate. Over long periods the two are usually close if you enter your fund's actual annualised return (XIRR)."}}, {"@type": "Question", "name": "Can I change or stop my SIP later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most funds let you pause, stop, increase or decrease a SIP at any time without a penalty, though an exit load may apply if you redeem units within a year. ELSS units have a three-year lock-in."}}, {"@type": "Question", "name": "Which is better, SIP or lumpsum?", "acceptedAnswer": {"@type": "Answer", "text": "If you earn monthly, a SIP fits your cash flow and spreads your buying across market ups and downs. If you already have a large sum, a lumpsum stays invested longer. Our lumpsum calculator lets you compare the two."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "SIP calculator", "item": "https://niveshcalc.com/sip-calculator.html"}]}</script>
 </head>
 <body data-calc="sip">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
-<nav class="main" aria-label="Calculators"><a href="sip-calculator.html" aria-current="page">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; SIP</p>
 <h1>SIP Calculator</h1>
 <p class="lead">See what a monthly SIP in a mutual fund could grow to, how much you put in, and how much comes from returns.</p>
 <section class="calc">
 <div class="card">
 <div class="field">
-<label for="amt"><span>Monthly investment (&#8377;)</span><input type="number" id="amt" value="10000" min="500" max="200000" step="500" inputmode="decimal"></label>
+<label for="amt"><span>Monthly investment (&#8377;)</span><input type="number" id="amt" value="10000" min="500" max="200000" step="500" inputmode="decimal" data-money></label>
 <input type="range" id="amt-r" value="10000" min="500" max="200000" step="500" aria-label="Monthly investment (&#8377;)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="12" min="1" max="30" step="0.1" inputmode="decimal"></label>
 <input type="range" id="rate-r" value="12" min="1" max="30" step="0.1" aria-label="Expected return (% a year)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="years"><span>Time period (years)</span><input type="number" id="years" value="10" min="1" max="40" step="1" inputmode="decimal"></label>
 <input type="range" id="years-r" value="10" min="1" max="40" step="1" aria-label="Time period (years)">
 </div>
@@ -45,29 +57,40 @@
 <div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
 </div>
 </section>
-
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>How your SIP grows each year</h2>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Invested</th><th>Returns</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Total invested</strong> is simply your instalment times the number of months: the money that leaves your bank account. <strong>Estimated returns</strong> is what the market adds on top, and <strong>future value</strong> is the two together, before tax.</p>
+<p>Look at the chart: the orange part (returns) stays small for the first few years and then grows faster than the green part. That is compounding at work, and it is why stopping a SIP early costs far more than it seems. If the future value looks short of your goal, try raising the amount by a little or adding a few years; the extra years usually help more.</p>
+<p>Treat the result as a middle estimate. Run it again at 2% to 3% lower to see a cautious case.</p>
+</section>
 <section class="card example">
 <h2>Worked example</h2>
 <p>Priya invests &#8377;10,000 every month in an equity mutual fund for 10 years and expects 12% a year.</p>
-<div class="scroll"><table>
-<tbody>
-<tr><td>Monthly rate (i)</td><td>12% &divide; 12 = 1% = 0.01</td></tr>
-<tr><td>Number of instalments (n)</td><td>10 &times; 12 = 120</td></tr>
-<tr><td>Future value</td><td>10,000 &times; [(1.01<sup>120</sup> &minus; 1) &divide; 0.01] &times; 1.01</td></tr>
-<tr><td>Total invested</td><td>&#8377;12,00,000</td></tr>
-<tr><td>Estimated returns</td><td>&#8377;11,23,391</td></tr>
-<tr><td><strong>Maturity value</strong></td><td><strong>&#8377;23,23,391</strong></td></tr>
-</tbody></table></div>
-<p>Almost half of Priya's final corpus comes from compounding rather than from her own money.</p>
+<div class="scroll"><table><tbody><tr><td>Monthly rate (i)</td><td>12% &divide; 12 = 1% = 0.01</td></tr><tr><td>Number of instalments (n)</td><td>10 &times; 12 = 120</td></tr><tr><td>Future value</td><td>10,000 &times; [(1.01<sup>120</sup> &minus; 1) &divide; 0.01] &times; 1.01</td></tr><tr><td>Total invested</td><td>&#8377;12,00,000</td></tr><tr><td>Estimated returns</td><td>&#8377;11,23,391</td></tr><tr><td><strong>Maturity value</strong></td><td><strong>&#8377;23,23,391</strong></td></tr></tbody></table></div>
+<p>Almost half of Priya's final corpus comes from compounding rather than from her own money. If she kept going for 20 years, the same SIP would grow to about &#8377;99.9 lakh.</p>
 </section>
-
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
+<p>P is your monthly instalment, i is the monthly rate of return (the annual rate divided by 12 and by 100) and n is the number of instalments. The final &times; (1 + i) assumes you invest at the start of each month, so every instalment earns at least one month of return. That is how most Indian mutual fund SIP calculators work, so your figure should match the ones fund houses show.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>How the SIP calculator works</h2>
 <p>A Systematic Investment Plan (SIP) lets you invest a fixed amount in a mutual fund at regular intervals, usually every month. Each instalment buys units at that day's net asset value (NAV). Over time you build up units, and their value rises or falls with the market. This calculator estimates what those instalments could be worth at the end of your chosen period if the fund earns a steady annual return.</p>
-<h3>The formula</h3>
-<p>The calculator uses the standard future value of an annuity due:</p>
-<p><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
-<p>Here P is your monthly instalment, i is the monthly rate of return (the annual rate divided by 12 and by 100) and n is the total number of instalments. The final &times; (1 + i) term assumes you invest at the start of each month, so every instalment earns at least one month of return. That is how most Indian mutual fund SIP calculators work, so your figure should match the ones shown by fund houses.</p>
 <h3>Why small SIPs grow large</h3>
 <p>The money you invest in the first month compounds for the full period, while the last instalment barely grows. Because of this, the length of time matters more than the size of each instalment. Doubling your period from 10 to 20 years at 12% does not double your corpus; it more than quadruples it. Starting early is the single biggest lever you control.</p>
 <h3>Choosing an expected return</h3>
@@ -77,12 +100,23 @@
 <h3>Limitations</h3>
 <p>The result assumes the same return every year and the same instalment every month. Actual returns vary, and a step-up SIP, where you raise the instalment each year, will end with a larger corpus. Use the figure to plan, then review your progress at least once a year.</p>
 </section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>Is the SIP return guaranteed?</summary><p>No. Mutual fund returns depend on the market and change every year. The calculator assumes a steady return so you can plan, but the real value of your investment can be higher or lower, and can fall in some years.</p></details><details><summary>What return should I use for an equity SIP?</summary><p>Many people use 10% to 12% a year for a diversified equity fund held for 10 years or more. Use a lower figure, such as 8%, for a cautious plan, and 6% to 7% for debt funds.</p></details><details><summary>Why does my fund's app show a different value?</summary><p>Your app uses the actual NAV on each SIP date, so returns vary month to month. This calculator uses one fixed rate. Over long periods the two are usually close if you enter your fund's actual annualised return (XIRR).</p></details><details><summary>Can I change or stop my SIP later?</summary><p>Yes. Most funds let you pause, stop, increase or decrease a SIP at any time without a penalty, though an exit load may apply if you redeem units within a year. ELSS units have a three-year lock-in.</p></details><details><summary>Which is better, SIP or lumpsum?</summary><p>If you earn monthly, a SIP fits your cash flow and spreads your buying across market ups and downs. If you already have a large sum, a lumpsum stays invested longer. Our lumpsum calculator lets you compare the two.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
 <p>&copy; 2026 FinCalc India</p>
 </div></footer>
-<script src="js/calc.js" defer></script>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

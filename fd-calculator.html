@@ -4,43 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FD Calculator: Fixed Deposit Maturity and Interest in Rupees</title>
-<meta name="description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.">
-<link rel="canonical" href="https://bchoudhary1989-beep.github.io/finance-calculators/fd-calculator.html">
+<meta name="description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a yearly table and worked example.">
+<link rel="canonical" href="https://niveshcalc.com/fd-calculator.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCalc India">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="FD Calculator: Fixed Deposit Maturity and Interest in Rupees">
-<meta property="og:description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.">
-<meta property="og:url" content="https://bchoudhary1989-beep.github.io/finance-calculators/fd-calculator.html">
+<meta property="og:description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a yearly table and worked example.">
+<meta property="og:url" content="https://niveshcalc.com/fd-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6e56">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FD Calculator: Fixed Deposit Maturity and Interest in Rupees", "description": "Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.", "url": "https://bchoudhary1989-beep.github.io/finance-calculators/fd-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FD Calculator: Fixed Deposit Maturity and Interest in Rupees", "description": "Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a yearly table and worked example.", "url": "https://niveshcalc.com/fd-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often do banks compound FD interest?", "acceptedAnswer": {"@type": "Answer", "text": "Most Indian banks compound FD interest every quarter. Some small finance banks and NBFCs compound monthly or yearly, so check your bank's terms and change the compounding option to match."}}, {"@type": "Question", "name": "Is FD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FD interest is added to your income and taxed at your slab rate every year, even in a cumulative FD where you receive it only at maturity."}}, {"@type": "Question", "name": "When does the bank deduct TDS on an FD?", "acceptedAnswer": {"@type": "Answer", "text": "Banks deduct 10% TDS when your FD interest from that bank crosses ₹50,000 in a financial year, or ₹1,00,000 for senior citizens. If your income is below the taxable limit, submit Form 15G or 15H."}}, {"@type": "Question", "name": "Is my FD safe if the bank fails?", "acceptedAnswer": {"@type": "Answer", "text": "DICGC insures deposits up to ₹5 lakh per depositor in each bank, including interest. Amounts above that are not insured, so spread large sums across banks."}}, {"@type": "Question", "name": "What happens if I break my FD early?", "acceptedAnswer": {"@type": "Answer", "text": "You usually get the rate for the period the money actually stayed, minus a penalty of around 0.5% to 1%. Tax-saving five-year FDs cannot be broken early."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "FD calculator", "item": "https://niveshcalc.com/fd-calculator.html"}]}</script>
 </head>
 <body data-calc="fd">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
-<nav class="main" aria-label="Calculators"><a href="sip-calculator.html">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html" aria-current="page">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; FD</p>
 <h1>FD Calculator</h1>
 <p class="lead">Find out what your fixed deposit will be worth on maturity, and how much interest it earns.</p>
 <section class="calc">
 <div class="card">
 <div class="field">
-<label for="amt"><span>Deposit amount (&#8377;)</span><input type="number" id="amt" value="100000" min="1000" max="10000000" step="1000" inputmode="decimal"></label>
+<label for="amt"><span>Deposit amount (&#8377;)</span><input type="number" id="amt" value="100000" min="1000" max="10000000" step="1000" inputmode="decimal" data-money></label>
 <input type="range" id="amt-r" value="100000" min="1000" max="10000000" step="1000" aria-label="Deposit amount (&#8377;)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="rate"><span>Interest rate (% a year)</span><input type="number" id="rate" value="7" min="1" max="12" step="0.05" inputmode="decimal"></label>
 <input type="range" id="rate-r" value="7" min="1" max="12" step="0.05" aria-label="Interest rate (% a year)">
-</div>
-<div class="field">
+</div><div class="field">
 <label for="years"><span>Tenure (years)</span><input type="number" id="years" value="5" min="0.25" max="10" step="0.25" inputmode="decimal"></label>
 <input type="range" id="years-r" value="5" min="0.25" max="10" step="0.25" aria-label="Tenure (years)">
-</div>
-<div class="field"><label for="freq"><span>Compounding</span><select id="freq">
-<option value="12">Monthly</option><option value="4" selected>Quarterly</option><option value="2">Half-yearly</option><option value="1">Yearly</option>
-</select></label></div>
+</div><div class="field"><label for="freq"><span>Compounding</span><select id="freq"><option value="12">Monthly</option><option value="4" selected>Quarterly</option><option value="2">Half-yearly</option><option value="1">Yearly</option></select></label></div>
 </div>
 <div class="card results" aria-live="polite">
 <dl><dt>Amount deposited</dt><dd id="r-inv">&ndash;</dd><dt>Interest earned</dt><dd id="r-gain">&ndash;</dd>
@@ -49,42 +58,64 @@
 <div class="legend"><span><i class="k1"></i>Deposit</span><span><i class="k2"></i>Interest</span></div>
 </div>
 </section>
-
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>How your FD grows each year</h2>
+<div class="legend"><span><i class="k1"></i>Deposit</span><span><i class="k2"></i>Interest</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>Deposit</th><th>Interest so far</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Maturity value</strong> is what the bank pays you at the end of a cumulative FD, before tax. <strong>Interest earned</strong> is the part you will pay income tax on.</p>
+<p><strong>Effective annual yield</strong> is the true one-year return after compounding. Use it, not the headline rate, when you compare two deposits that compound differently, or an FD with a debt fund or bond.</p>
+<p>If you are in the 20% or 30% tax slab, your take-home return is roughly the rate times 0.8 or 0.7. Compare that with inflation to see whether your money is really growing.</p>
+</section>
 <section class="card example">
 <h2>Worked example</h2>
 <p>Sunita puts &#8377;1,00,000 in a 5-year bank FD at 7% a year, compounded quarterly.</p>
-<div class="scroll"><table>
-<tbody>
-<tr><td>Rate per quarter</td><td>7% &divide; 4 = 1.75% = 0.0175</td></tr>
-<tr><td>Number of quarters</td><td>5 &times; 4 = 20</td></tr>
-<tr><td>Maturity value</td><td>1,00,000 &times; (1.0175)<sup>20</sup></td></tr>
-<tr><td>Interest earned</td><td>&#8377;41,478</td></tr>
-<tr><td><strong>Maturity value</strong></td><td><strong>&#8377;1,41,478</strong></td></tr>
-</tbody></table></div>
+<div class="scroll"><table><tbody><tr><td>Rate per quarter</td><td>7% &divide; 4 = 1.75% = 0.0175</td></tr><tr><td>Number of quarters</td><td>5 &times; 4 = 20</td></tr><tr><td>Maturity value</td><td>1,00,000 &times; (1.0175)<sup>20</sup></td></tr><tr><td>Interest earned</td><td>&#8377;41,478</td></tr><tr><td><strong>Maturity value</strong></td><td><strong>&#8377;1,41,478</strong></td></tr></tbody></table></div>
 <p>Because interest compounds every quarter, Sunita's effective yield is 7.19% a year, a little more than the 7% headline rate.</p>
 </section>
-
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>A = P &times; (1 + r &divide; k)<sup>k &times; t</sup></strong></p>
+<p>P is the amount deposited, r is the annual rate as a decimal, k is the number of times interest is compounded a year, and t is the tenure in years. Most Indian banks compound FD interest quarterly, so that is the default. Switch to monthly, half-yearly or yearly to match your bank's terms.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>How the FD calculator works</h2>
 <p>A fixed deposit (FD) lets you lend a lump sum to a bank, small finance bank or NBFC for a fixed period at a rate agreed on the day you invest. The rate does not change for the life of the deposit, which makes FDs one of the most predictable places to keep savings in India. This calculator shows the maturity value of a cumulative FD, where interest is added back to the deposit instead of being paid out.</p>
-<h3>The formula</h3>
-<p>The calculator uses compound interest:</p>
-<p><strong>A = P &times; (1 + r &divide; k)<sup>k &times; t</sup></strong></p>
-<p>P is the amount deposited, r is the annual rate as a decimal, k is the number of times interest is compounded a year, and t is the tenure in years. Most Indian banks compound FD interest quarterly, so the calculator uses quarterly compounding by default. You can switch to monthly, half-yearly or yearly to match your bank's terms.</p>
-<h3>Effective yield</h3>
-<p>The more often interest compounds, the more you earn, because each interest credit starts earning interest itself. The effective annual yield shows the true one-year return after compounding. Use it when you compare deposits that compound at different frequencies.</p>
 <h3>Cumulative and payout FDs</h3>
 <p>In a non-cumulative FD, interest is paid out monthly or quarterly instead of being reinvested, so there is no compounding. Your total interest is then roughly principal &times; rate &times; years. That suits retirees who need regular income, but it ends with less money than a cumulative FD at the same rate.</p>
 <h3>Tax on FD interest</h3>
-<p>FD interest is fully taxable at your income tax slab rate in the year it accrues, even if you only receive it at maturity. Banks deduct TDS of 10% once your interest from that bank crosses &#8377;50,000 in a year, or &#8377;1,00,000 for senior citizens. If your total income is below the taxable limit, you can submit Form 15G, or Form 15H if you are a senior citizen, to avoid TDS. The amount this calculator shows is before tax.</p>
+<p>FD interest is fully taxable at your income tax slab rate in the year it accrues, even if you only receive it at maturity. Banks deduct TDS of 10% once your interest from that bank crosses &#8377;50,000 in a year, or &#8377;1,00,000 for senior citizens. If your total income is below the taxable limit, you can submit Form 15G, or Form 15H if you are a senior citizen, to avoid TDS.</p>
 <h3>Things to keep in mind</h3>
-<p>Senior citizens usually get an extra 0.25% to 0.50%. Breaking an FD early typically costs a penalty of around 0.5% to 1% on the rate. Deposits in each bank are insured by DICGC up to &#8377;5 lakh per depositor, including interest, so consider spreading large sums across banks. Small finance banks may offer higher rates for the same reason they carry slightly more risk.</p>
+<p>Senior citizens usually get an extra 0.25% to 0.50%. Breaking an FD early typically costs a penalty of around 0.5% to 1% on the rate. Deposits in each bank are insured by DICGC up to &#8377;5 lakh per depositor, including interest, so consider spreading large sums across banks.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>How often do banks compound FD interest?</summary><p>Most Indian banks compound FD interest every quarter. Some small finance banks and NBFCs compound monthly or yearly, so check your bank's terms and change the compounding option to match.</p></details><details><summary>Is FD interest taxable?</summary><p>Yes. FD interest is added to your income and taxed at your slab rate every year, even in a cumulative FD where you receive it only at maturity.</p></details><details><summary>When does the bank deduct TDS on an FD?</summary><p>Banks deduct 10% TDS when your FD interest from that bank crosses ₹50,000 in a financial year, or ₹1,00,000 for senior citizens. If your income is below the taxable limit, submit Form 15G or 15H.</p></details><details><summary>Is my FD safe if the bank fails?</summary><p>DICGC insures deposits up to ₹5 lakh per depositor in each bank, including interest. Amounts above that are not insured, so spread large sums across banks.</p></details><details><summary>What happens if I break my FD early?</summary><p>You usually get the rate for the period the money actually stayed, minus a penalty of around 0.5% to 1%. Tax-saving five-year FDs cannot be broken early.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
 <p>&copy; 2026 FinCalc India</p>
 </div></footer>
-<script src="js/calc.js" defer></script>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
