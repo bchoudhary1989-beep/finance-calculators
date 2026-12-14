@@ -82,3 +82,13 @@ thead th{background:var(--head);font-weight:600;position:sticky;top:0}
 footer.site{border-top:1px solid var(--line);background:var(--card);padding:24px 0;font-size:.9rem;color:var(--muted)}
 footer.site nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 footer.site a{color:var(--muted)}
+.chart .zero{stroke:var(--muted);stroke-width:1.5}
+.neg{color:#c2410c}.pos{color:var(--brand-ink)}
+:root[data-theme=dark] .neg{color:#fb923c}
+.legs{display:grid;gap:8px;margin-bottom:18px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:10px;border:1px solid var(--line);border-radius:8px}
+@media(min-width:560px){.leg{grid-template-columns:repeat(5,1fr)}}
+.leg label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.leg input,.leg select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:600;background:var(--field);color:var(--ink);min-height:38px}
+.leg strong{grid-column:1/-1;font-size:.85rem}
+.calc>*{min-width:0}.field select{min-width:0;max-width:60%;text-overflow:ellipsis}

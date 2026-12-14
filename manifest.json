@@ -1,7 +1,7 @@
 {
-  "name": "FinCalc India Finance Calculators",
-  "short_name": "FinCalc",
-  "description": "Free Indian finance calculators: SIP, PPF, FD, EMI, retirement and income tax.",
+  "name": "NiveshCalc: Indian Finance Calculators",
+  "short_name": "NiveshCalc",
+  "description": "Free Indian finance and trading calculators: SIP, PPF, EMI, income tax, capital gains, option P&L and brokerage.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

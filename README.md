@@ -1,4 +1,4 @@
-# FinCalc India
+# NiveshCalc
 
 Fast static website of Indian finance calculators. Plain HTML, CSS and JavaScript: no framework, no backend, no build step needed to run it.
 
@@ -10,8 +10,8 @@ Live at https://niveshcalc.com/ (Cloudflare Pages, deployed from the `main` bran
 | --- | --- |
 | Investment | SIP, Lumpsum, FD, PPF, SWP, Retirement corpus |
 | Loans | Home loan EMI, Car and personal loan EMI, Loan prepayment |
-| Tax | Income tax, old vs new regime (FY 2025-26 and FY 2026-27) |
-| Trading | Coming next: option P&L, brokerage and charges, position size, F&O margin, capital gains tax |
+| Tax | Income tax, old vs new regime (FY 2025-26 and FY 2026-27); Capital gains tax |
+| Trading | Option P&L, Brokerage and charges, Position size, F&O margin (estimate) |
 
 Every calculator page has sliders and number boxes, instant results in Indian number format, a chart, a year-by-year table, a "how to read the result" section, a worked example, the formula, 5 FAQs with FAQ schema, Open Graph tags, light and dark mode, and two empty ad slots.
 
@@ -53,6 +53,10 @@ Each calculator page has two empty slots: `<div class="ad-slot" data-slot="below
 The site address is set by `DOMAIN` at the top of `tools/build.py` (now `https://niveshcalc.com`). Changing it and rebuilding updates canonical links, Open Graph URLs, the sitemap and robots.txt. `contact.html` is not rebuilt without `SITE_EMAIL`, so update its URLs by hand if the domain changes again.
 
 ## Rates used
+
+- Trading charges (NSE), checked 14 Dec 2026: STT delivery 0.1% both sides, intraday 0.025% sell, futures 0.05% sell, options 0.15% of premium sold (Budget 2026, from 1 April 2026). NSE transaction charges from 1 March 2026: 0.00307% equity, 0.00183% futures, 0.03553% options premium. SEBI ₹10/crore. Stamp duty on buy: 0.015% delivery, 0.003% intraday and options, 0.002% futures. GST 18% on brokerage + exchange + SEBI. Rates live in `CHARGE_RATES` in `js/finance.js`.
+- Capital gains (`CG_RULES` in `js/finance.js`): listed equity STCG 20%, LTCG 12.5% above ₹1.25 lakh after 12 months; property, unlisted shares, physical gold 12.5% after 24 months; debt MF bought from 1 April 2023 at slab. Unchanged by Budget 2026.
+- Lot sizes in defaults: Nifty 65, Bank Nifty 30 (from January 2026).
 
 - PPF: 7.1% (October to December 2026). Reviewed by the government every quarter.
 - Income tax, new regime: nil to ₹4L, 5% to ₹8L, 10% to ₹12L, 15% to ₹16L, 20% to ₹20L, 25% to ₹24L, 30% above. ₹75,000 standard deduction, 87A rebate up to ₹60,000 for taxable income up to ₹12L with marginal relief. Old regime: nil to ₹2.5L (₹3L at 60+, ₹5L at 80+), 5% to ₹5L, 20% to ₹10L, 30% above, ₹50,000 standard deduction, 87A rebate up to ₹12,500 to ₹5L. Surcharge 10/15/25/37% (new regime capped at 25%) with marginal relief, 4% cess. Unchanged by Budget 2026. Recheck after each Union Budget, every February.

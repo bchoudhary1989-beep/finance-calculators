@@ -23,7 +23,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from calculators import CALCS, CATEGORIES, COMING_SOON  # noqa: E402
 
-SITE_NAME = "FinCalc India"
+SITE_NAME = "NiveshCalc"
 DOMAIN = "https://niveshcalc.com"   # no trailing slash
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +38,7 @@ THEME_INIT = ("<script>try{var t=localStorage.getItem('theme');"
 
 
 def esc(s):
-    return html.escape(s, quote=True)
+    return html.escape(html.unescape(s), quote=True)
 
 
 def strip_tags(s):
@@ -122,11 +122,11 @@ def tile(slug):
 
 def calc_page(c):
     url = f'{DOMAIN}/{c["slug"]}'
-    legend = "".join(f'<span><i class="k{n}"></i>{l}</span>' for n, l in enumerate(c["legend"], 1))
+    legend = "".join(f'<span><i class="k{n}"></i>{l}</span>' for n, l in enumerate(c["legend"], 1) if l)
     if c.get("head"):
         th = "".join(f"<th>{h}</th>" for h in c["head"])
         table = f"""<section class="card">
-<h2>Year-by-year table</h2>
+<h2>{c.get("table_title", "Year-by-year table")}</h2>
 <div class="scroll tall"><table>
 <thead><tr>{th}</tr></thead>
 <tbody id="tbl"></tbody>
@@ -181,7 +181,7 @@ def calc_page(c):
 <p class="disclaimer">{reviewed} This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 """
     schemas = [
-        {"@context": "https://schema.org", "@type": "WebApplication", "name": c["title"], "description": c["desc"],
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": html.unescape(c["title"]), "description": html.unescape(c["desc"]),
          "url": url, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -190,7 +190,7 @@ def calc_page(c):
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": CAT_NAME[c["cat"]], "item": f"{DOMAIN}/#{c['cat']}"},
-            {"@type": "ListItem", "position": 3, "name": c["name"] + " calculator", "item": url}]},
+            {"@type": "ListItem", "position": 3, "name": html.unescape(c["name"]) + " calculator", "item": url}]},
     ]
     assert len(c["faqs"]) == 5, c["slug"] + " needs 5 FAQs"
     page(c["slug"], c["title"], c["desc"], body, calc=c["calc"], schemas=schemas, scripts=True)
@@ -211,12 +211,12 @@ def home_sections():
 
 
 page("index.html",
-     f"{SITE_NAME}: Free SIP, EMI, PPF, FD and Income Tax Calculators",
-     "Free, fast Indian finance calculators: SIP, lumpsum, PPF, FD, SWP, retirement, home and car loan EMI, prepayment and income tax. Results in rupees with worked examples.",
+     f"{SITE_NAME}: Free SIP, EMI, Tax and Trading Calculators for India",
+     "Free Indian finance and trading calculators: SIP, PPF, FD, SWP, retirement, EMI, prepayment, income tax, capital gains, option P&L, brokerage, position size and F&O margin.",
      schemas=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": DOMAIN + "/",
                "inLanguage": "en-IN", "description": "Free Indian finance calculators."}], body=f"""
 <h1>Free Indian finance calculators</h1>
-<p class="lead">Quick, accurate calculators for investing, loans and tax, with every result in rupees. Nothing to sign up for, and your numbers never leave your device.</p>
+<p class="lead">Quick, accurate calculators for investing, loans, tax and trading, with every result in rupees. Nothing to sign up for, and your numbers never leave your device.</p>
 {home_sections()}
 <section class="prose">
 <h2>Why use these calculators?</h2>
@@ -230,7 +230,7 @@ page("about.html", f"About {SITE_NAME}",
      f"About {SITE_NAME}: free, simple finance calculators for Indian savers, borrowers and taxpayers.", body=f"""
 <div class="prose">
 <h1>About {SITE_NAME}</h1>
-<p>{SITE_NAME} is a set of free calculators for everyday money decisions in India: how much a SIP, lumpsum or PPF account could grow to, how long a retirement corpus will last, what a home or car loan will really cost and how much a prepayment saves, and which income tax regime leaves you with more.</p>
+<p>{SITE_NAME} is a set of free calculators for everyday money decisions in India: how much a SIP, lumpsum or PPF account could grow to, how long a retirement corpus will last, what a home or car loan will really cost and how much a prepayment saves, which income tax regime leaves you with more, and, for traders, what an option strategy pays at expiry, what a trade really costs and how much to trade.</p>
 <p>It is built by an independent developer and trader who wanted calculators that show their working instead of a single number. Every page explains the formula and walks through an example, so you can check the result yourself.</p>
 <h2>What we aim for</h2>
 <p><strong>Clear.</strong> Every calculator shows the formula it uses, a chart, a year-by-year table and a worked example in rupees.</p>
@@ -335,8 +335,8 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 manifest = {
-    "name": SITE_NAME + " Finance Calculators", "short_name": "FinCalc",
-    "description": "Free Indian finance calculators: SIP, PPF, FD, EMI, retirement and income tax.",
+    "name": SITE_NAME + ": Indian Finance Calculators", "short_name": "NiveshCalc",
+    "description": "Free Indian finance and trading calculators: SIP, PPF, EMI, income tax, capital gains, option P&L and brokerage.",
     "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
     "background_color": "#f7f8fa", "theme_color": THEME_COLOR, "lang": "en-IN", "categories": ["finance", "utilities"],
     "icons": [

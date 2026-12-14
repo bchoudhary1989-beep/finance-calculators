@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades</title>
+<meta name="description" content="Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.">
+<link rel="canonical" href="https://niveshcalc.com/brokerage-charges-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades">
+<meta property="og:description" content="Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.">
+<meta property="og:url" content="https://niveshcalc.com/brokerage-charges-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades", "description": "Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.", "url": "https://niveshcalc.com/brokerage-charges-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is STT on options now?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%."}}, {"@type": "Question", "name": "What is STT on futures?", "acceptedAnswer": {"@type": "Answer", "text": "0.05% of the sell value, from 1 April 2026. It was 0.02% before."}}, {"@type": "Question", "name": "Is stamp duty charged on both buy and sell?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures."}}, {"@type": "Question", "name": "Why is GST charged on a trade?", "acceptedAnswer": {"@type": "Answer", "text": "GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty."}}, {"@type": "Question", "name": "What is a DP charge?", "acceptedAnswer": {"@type": "Answer", "text": "Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Brokerage and charges calculator", "item": "https://niveshcalc.com/brokerage-charges-calculator.html"}]}</script>
+</head>
+<body data-calc="charges">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#trading">Trading</a> &rsaquo; Brokerage and charges</p>
+<h1>Brokerage and Charges Calculator</h1>
+<p class="lead">See every charge on a trade, from brokerage to STT and stamp duty, and what you really keep.</p>
+<section class="calc">
+<div class="card">
+<div class="field"><label for="seg"><span>Segment</span><select id="seg"><option value="intraday" selected>Equity intraday</option><option value="delivery">Equity delivery</option><option value="futures">Futures</option><option value="options">Options (enter premiums)</option></select></label></div><div class="field">
+<label for="buy"><span>Buy price (&#8377;)</span><input type="number" id="buy" value="1000" min="0.05" max="100000" step="0.05" inputmode="decimal"></label>
+<input type="range" id="buy-r" value="1000" min="0.05" max="100000" step="0.05" aria-label="Buy price (&#8377;)">
+</div><div class="field">
+<label for="sell"><span>Sell price (&#8377;)</span><input type="number" id="sell" value="1010" min="0.05" max="100000" step="0.05" inputmode="decimal"></label>
+<input type="range" id="sell-r" value="1010" min="0.05" max="100000" step="0.05" aria-label="Sell price (&#8377;)">
+</div><div class="field">
+<label for="qty"><span>Quantity<span class="hint">For F&amp;O, lots &times; lot size</span></span><input type="number" id="qty" value="100" min="1" max="100000" step="1" inputmode="decimal"></label>
+<input type="range" id="qty-r" value="100" min="1" max="100000" step="1" aria-label="Quantity">
+</div><div class="field">
+<label for="bmax"><span>Brokerage per order, at most (&#8377;)<span class="hint">Many discount brokers charge &#8377;20; 0 for free delivery</span></span><input type="number" id="bmax" value="20" min="0" max="100" step="1" inputmode="decimal"></label>
+<input type="range" id="bmax-r" value="20" min="0" max="100" step="1" aria-label="Brokerage per order, at most (&#8377;)">
+</div><div class="field">
+<label for="bpct"><span>Or % of order value, if lower<span class="hint">Ignored for options</span></span><input type="number" id="bpct" value="0.03" min="0" max="1" step="0.01" inputmode="decimal"></label>
+<input type="range" id="bpct-r" value="0.03" min="0" max="1" step="0.01" aria-label="Or % of order value, if lower">
+</div><div class="field">
+<label for="dp"><span>DP charge per stock sold (&#8377;)<span class="hint">Delivery sales only; varies by broker</span></span><input type="number" id="dp" value="15.34" min="0" max="50" step="0.01" inputmode="decimal"></label>
+<input type="range" id="dp-r" value="15.34" min="0" max="50" step="0.01" aria-label="DP charge per stock sold (&#8377;)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Turnover</dt><dd id="r-turn">&ndash;</dd><dt>Gross profit or loss</dt><dd id="r-gross">&ndash;</dd>
+<dt>Total charges</dt><dd id="r-total">&ndash;</dd><dt>Net profit or loss</dt><dd id="r-net" class="big">&ndash;</dd>
+<dt>Points to break even</dt><dd id="r-be">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Charges</span><span><i class="k2"></i>Gross profit</span></div>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Where the charges go</h2>
+<div class="legend"><span><i class="k2"></i>Charge</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Charges breakdown</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Charge</th><th>Amount</th><th>How it is worked out</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Total charges</strong> is everything you pay besides the price of the shares. <strong>Net profit or loss</strong> is what actually reaches your account. <strong>Points to break even</strong> is how far the price must move in your favour before you make any money.</p>
+<p>The breakdown table shows which charge matters most for your trade. On intraday equity it is usually brokerage; on options selling it is often STT and the exchange charge; on delivery it is STT on both sides.</p>
+<p>If charges eat a large share of your expected profit, trade less often or in larger moves, since most charges are a percentage of turnover.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Ritu buys 100 shares at &#8377;1,000 and sells them the same day at &#8377;1,010, with a broker charging &#8377;20 or 0.03% per order, whichever is lower.</p>
+<div class="scroll"><table><tbody><tr><td>Turnover</td><td>1,00,000 + 1,01,000 = &#8377;2,01,000</td></tr><tr><td>Brokerage</td><td>&#8377;20 + &#8377;20 = &#8377;40</td></tr><tr><td>STT (0.025% of sell)</td><td>&#8377;25.25</td></tr><tr><td>Exchange charge + SEBI fee</td><td>&#8377;6.17 + &#8377;0.20</td></tr><tr><td>GST (18%)</td><td>&#8377;8.35</td></tr><tr><td>Stamp duty (0.003% of buy)</td><td>&#8377;3.00</td></tr><tr><td><strong>Total charges</strong></td><td><strong>&#8377;82.97</strong></td></tr><tr><td>Net profit</td><td>&#8377;1,000 &minus; &#8377;82.97 = &#8377;917.03</td></tr></tbody></table></div>
+<p>Charges take about 8% of Ritu's profit. She needs the price to move 0.83 points just to break even.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<div class="scroll"><table>
+<thead><tr><th>Charge (NSE)</th><th>Delivery</th><th>Intraday</th><th>Futures</th><th>Options</th></tr></thead>
+<tbody>
+<tr><td>STT</td><td>0.1% buy and sell</td><td>0.025% sell</td><td>0.05% sell</td><td>0.15% of premium, sell</td></tr>
+<tr><td>Exchange charge</td><td>0.00307%</td><td>0.00307%</td><td>0.00183%</td><td>0.03553% of premium</td></tr>
+<tr><td>SEBI fee</td><td colspan="4">&#8377;10 per crore of turnover</td></tr>
+<tr><td>Stamp duty (buy side)</td><td>0.015%</td><td>0.003%</td><td>0.002%</td><td>0.003%</td></tr>
+<tr><td>GST</td><td colspan="4">18% of brokerage + exchange charge + SEBI fee</td></tr>
+</tbody></table></div>
+<p>Turnover is buy value plus sell value. Brokerage is charged per executed order, as the lower of the flat amount and the percentage you enter. Points to break even is total charges divided by quantity: how far the price must move in your favour just to cover costs.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>The charges on every trade in India</h2>
+<p>Besides brokerage, every trade on an Indian exchange carries statutory charges set by the government, SEBI, the exchange and the states. Your contract note lists them all. This calculator uses the NSE rates in force today, so you can see the real cost of a trade before you place it.</p>
+<h3>What changed in 2026</h3>
+<p>Budget 2026 raised STT on derivatives from 1 April 2026: on futures from 0.02% to 0.05% of the sell value, on options from 0.1% to 0.15% of the premium sold, and on exercised options from 0.125% to 0.15% of the intrinsic value. NSE also revised its transaction charges from 1 March 2026. STT on equity delivery and intraday did not change.</p>
+<h3>Charges you can and can't reduce</h3>
+<p>STT, exchange charges, SEBI fees, stamp duty and GST are the same at every broker on the same exchange. Brokerage and DP charges vary, so they are worth comparing. BSE's exchange charges differ slightly from NSE's.</p>
+<h3>Tax</h3>
+<p>For F&amp;O and intraday traders, charges other than STT can be deducted as business expenses, and STT is also allowed as a deduction from business income. For delivery-based investors, brokerage reduces your capital gain, but STT does not.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>What is STT on options now?</summary><p>From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%.</p></details><details><summary>What is STT on futures?</summary><p>0.05% of the sell value, from 1 April 2026. It was 0.02% before.</p></details><details><summary>Is stamp duty charged on both buy and sell?</summary><p>No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures.</p></details><details><summary>Why is GST charged on a trade?</summary><p>GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty.</p></details><details><summary>What is a DP charge?</summary><p>Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="option-profit-loss-calculator.html"><h3>Option P&amp;L calculator</h3><p>Payoff, max profit, max loss and breakeven for up to 4 legs.</p></a><a class="card tile" href="position-size-calculator.html"><h3>Position size calculator</h3><p>How many shares or lots to buy for a fixed risk.</p></a><a class="card tile" href="capital-gains-tax-calculator.html"><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a><a class="card tile" href="fo-margin-calculator.html"><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a></div>
+</section>
+<p class="disclaimer">Rates checked on 14 December 2026: STT as revised from 1 April 2026, NSE transaction charges from 1 March 2026. We recheck after each Budget and exchange circular. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

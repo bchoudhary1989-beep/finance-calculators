@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Size Calculator: Shares or Lots for Your Risk per Trade</title>
+<meta name="description" content="Free position size calculator for Indian traders. Enter capital, risk per trade, entry and stop-loss to get the quantity or lots to trade and your risk-reward ratio.">
+<link rel="canonical" href="https://niveshcalc.com/position-size-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Position Size Calculator: Shares or Lots for Your Risk per Trade">
+<meta property="og:description" content="Free position size calculator for Indian traders. Enter capital, risk per trade, entry and stop-loss to get the quantity or lots to trade and your risk-reward ratio.">
+<meta property="og:url" content="https://niveshcalc.com/position-size-calculator.html">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Position Size Calculator: Shares or Lots for Your Risk per Trade", "description": "Free position size calculator for Indian traders. Enter capital, risk per trade, entry and stop-loss to get the quantity or lots to trade and your risk-reward ratio.", "url": "https://niveshcalc.com/position-size-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I risk per trade?", "acceptedAnswer": {"@type": "Answer", "text": "Many traders risk 0.5% to 2% of their trading capital on each trade. Beginners often start at 0.5% to 1%."}}, {"@type": "Question", "name": "What is a good risk-reward ratio?", "acceptedAnswer": {"@type": "Answer", "text": "1 : 2 or better is common. At 1 : 2 you break even if you are right on about one trade in three, before charges."}}, {"@type": "Question", "name": "Why does it say zero quantity?", "acceptedAnswer": {"@type": "Answer", "text": "Your stop-loss is so far from the entry that even one share or one lot would risk more than your budget. Tighten the stop, raise the risk % or skip the trade."}}, {"@type": "Question", "name": "Does this work for short trades?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put the stop-loss above the entry price. The calculator detects a short trade and sizes it the same way."}}, {"@type": "Question", "name": "Does the risk include charges and slippage?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real losses can be a little higher because of brokerage, STT and the price gapping past your stop. Leave some margin in your risk %."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Position size calculator", "item": "https://niveshcalc.com/position-size-calculator.html"}]}</script>
+</head>
+<body data-calc="possize">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#trading">Trading</a> &rsaquo; Position size</p>
+<h1>Position Size Calculator</h1>
+<p class="lead">Work out how many shares or lots to trade so that a stop-loss costs you only what you planned.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="cap"><span>Trading capital (&#8377;)</span><input type="number" id="cap" value="500000" min="10000" max="50000000" step="10000" inputmode="decimal" data-money></label>
+<input type="range" id="cap-r" value="500000" min="10000" max="50000000" step="10000" aria-label="Trading capital (&#8377;)">
+</div><div class="field">
+<label for="risk"><span>Risk per trade (% of capital)<span class="hint">Many traders use 0.5% to 2%</span></span><input type="number" id="risk" value="1" min="0.1" max="5" step="0.1" inputmode="decimal"></label>
+<input type="range" id="risk-r" value="1" min="0.1" max="5" step="0.1" aria-label="Risk per trade (% of capital)">
+</div><div class="field">
+<label for="entry"><span>Entry price (&#8377;)</span><input type="number" id="entry" value="500" min="1" max="100000" step="0.05" inputmode="decimal"></label>
+<input type="range" id="entry-r" value="500" min="1" max="100000" step="0.05" aria-label="Entry price (&#8377;)">
+</div><div class="field">
+<label for="stop"><span>Stop-loss price (&#8377;)<span class="hint">Below entry for a long, above for a short</span></span><input type="number" id="stop" value="490" min="1" max="100000" step="0.05" inputmode="decimal"></label>
+<input type="range" id="stop-r" value="490" min="1" max="100000" step="0.05" aria-label="Stop-loss price (&#8377;)">
+</div><div class="field">
+<label for="target"><span>Target price (&#8377;, optional)</span><input type="number" id="target" value="530" min="0" max="100000" step="0.05" inputmode="decimal"></label>
+<input type="range" id="target-r" value="530" min="0" max="100000" step="0.05" aria-label="Target price (&#8377;, optional)">
+</div><div class="field">
+<label for="lot"><span>Lot size<span class="hint">1 for shares; the contract lot size for F&amp;O</span></span><input type="number" id="lot" value="1" min="1" max="5000" step="1" inputmode="decimal"></label>
+<input type="range" id="lot-r" value="1" min="1" max="5000" step="1" aria-label="Lot size">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Amount at risk</dt><dd id="r-risk">&ndash;</dd><dt>Quantity to trade</dt><dd id="r-qty" class=big>&ndash;</dd><dt>Position value</dt><dd id="r-val">&ndash;</dd><dt>Risk-reward</dt><dd id="r-rr">&ndash;</dd><dt>Profit at target</dt><dd id="r-tp">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Risk used</span><span><i class="k2"></i>Risk budget</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<section class="card chart">
+<h2>Position value at different risk levels</h2>
+<div class="legend"><span><i class="k1"></i>Position value</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Position size at different risk levels</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Risk per trade</th><th>Amount at risk</th><th>Quantity</th><th>Position value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Quantity to trade</strong> is the number of shares, or lots, that keeps your loss at the stop-loss within your risk budget. <strong>Amount at risk</strong> is that budget, and <strong>position value</strong> is how much capital the trade ties up.</p>
+<p>The bar shows how much of your risk budget is actually used after rounding down to whole shares or lots. With F&amp;O lots, a wide stop can mean even one lot is too much; the message below the results tells you when.</p>
+<p><strong>Risk-reward</strong> compares what you can win with what you can lose. A ratio of 1 : 2 or better lets you be right less than half the time and still profit.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Arvind has &#8377;5,00,000 of trading capital and risks 1% per trade. He wants to buy a stock at &#8377;500 with a stop-loss at &#8377;490 and a target of &#8377;530.</p>
+<div class="scroll"><table><tbody><tr><td>Amount at risk</td><td>5,00,000 &times; 1% = &#8377;5,000</td></tr><tr><td>Risk per share</td><td>500 &minus; 490 = &#8377;10</td></tr><tr><td><strong>Quantity</strong></td><td><strong>5,000 &divide; 10 = 500 shares</strong></td></tr><tr><td>Position value</td><td>500 &times; 500 = &#8377;2,50,000 (50% of capital)</td></tr><tr><td>Risk-reward</td><td>(530 &minus; 500) &divide; 10 = 1 : 3</td></tr></tbody></table></div>
+<p>If the stop is hit, Arvind loses &#8377;5,000; if the target is hit, he makes &#8377;15,000. With a 1 : 3 ratio he can be wrong on most trades and still come out ahead.</p>
+</section>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Quantity = (Capital &times; Risk %) &divide; |Entry &minus; Stop-loss|</strong></p>
+<p>The top line is the most you are willing to lose on this trade. The bottom line is what you lose per share if the stop-loss is hit. The result is rounded down to whole shares, or whole lots if you enter a lot size, so you never risk more than planned. Risk-reward is the distance to your target divided by the distance to your stop-loss.</p>
+</section>
+<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
+<section class="prose">
+<h2>Why position sizing matters</h2>
+<p>Most traders focus on where to enter. Professionals spend as much effort on how much to trade. If you risk a fixed, small share of capital on each trade, a run of losses hurts but doesn't end your trading. Risking 1% per trade, ten losses in a row cost about 10% of capital; risking 10% per trade, they cost about two-thirds.</p>
+<h3>Choosing your risk per trade</h3>
+<p>Many traders risk 0.5% to 2% of capital per trade. Lower is safer while you are learning or when markets are volatile. Keep the percentage fixed and let the stop-loss distance decide the quantity, rather than buying a round number of shares.</p>
+<h3>Placing the stop-loss</h3>
+<p>Set the stop where your trade idea is proven wrong, such as below a support level, not at a convenient rupee amount. A tighter stop gives a bigger quantity but gets hit more often. Remember gaps: a stock can open below your stop, so actual losses can be larger.</p>
+<h3>Using it for F&amp;O</h3>
+<p>Enter the futures price as entry and stop, and the contract's lot size. The calculator rounds down to whole lots. For options, enter the option premium as entry and your premium stop-loss. Add charges with our <a href="brokerage-charges-calculator.html">brokerage calculator</a>.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>How much should I risk per trade?</summary><p>Many traders risk 0.5% to 2% of their trading capital on each trade. Beginners often start at 0.5% to 1%.</p></details><details><summary>What is a good risk-reward ratio?</summary><p>1 : 2 or better is common. At 1 : 2 you break even if you are right on about one trade in three, before charges.</p></details><details><summary>Why does it say zero quantity?</summary><p>Your stop-loss is so far from the entry that even one share or one lot would risk more than your budget. Tighten the stop, raise the risk % or skip the trade.</p></details><details><summary>Does this work for short trades?</summary><p>Yes. Put the stop-loss above the entry price. The calculator detects a short trade and sizes it the same way.</p></details><details><summary>Does the risk include charges and slippage?</summary><p>No. Real losses can be a little higher because of brokerage, STT and the price gapping past your stop. Leave some margin in your risk %.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" href="option-profit-loss-calculator.html"><h3>Option P&amp;L calculator</h3><p>Payoff, max profit, max loss and breakeven for up to 4 legs.</p></a><a class="card tile" href="brokerage-charges-calculator.html"><h3>Brokerage and charges calculator</h3><p>STT, exchange fees, SEBI fee, GST and stamp duty on a trade.</p></a><a class="card tile" href="fo-margin-calculator.html"><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a><a class="card tile" href="capital-gains-tax-calculator.html"><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a></div>
+</section>
+<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="fd-calculator.html">FD calculator</a><a href="ppf-calculator.html">PPF calculator</a><a href="swp-calculator.html">SWP calculator</a><a href="retirement-calculator.html">Retirement calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator.html">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator.html">Loan prepayment calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="option-profit-loss-calculator.html">Option P&amp;L calculator</a><a href="brokerage-charges-calculator.html">Brokerage and charges calculator</a><a href="position-size-calculator.html">Position size calculator</a><a href="fo-margin-calculator.html">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator.html">Capital gains tax calculator</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
