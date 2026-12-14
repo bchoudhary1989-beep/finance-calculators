@@ -281,8 +281,80 @@
              tax: tax, cess: cess, total: tax + cess, kept: o.sell - (o.expenses || 0) - (tax + cess) };
   }
 
+
+  // ---------------------------------------------------------------- Batch 4: savings schemes, NPS, HRA
+  // Recurring deposit, the way Indian banks and India Post work it out: each instalment, paid at the start
+  // of its month, earns interest compounded quarterly for the months it stays in the account.
+  function rd(monthly, ratePct, months) {
+    var q = ratePct / 400, n = Math.round(months), value = 0, yearly = [];
+    var grow = function (m) { return monthly * Math.pow(1 + q, m / 3); };
+    for (var m = 1; m <= n; m++) value += grow(n - m + 1);
+    // Value at the end of each year: instalments paid so far, grown to that date.
+    for (var y = 12; y < n + 12; y += 12) {
+      var end = Math.min(y, n), v = 0;
+      for (var k = 1; k <= end; k++) v += grow(end - k + 1);
+      yearly.push({ year: Math.ceil(end / 12), invested: monthly * end, value: v });
+    }
+    var invested = monthly * n;
+    return { invested: invested, value: value, gain: value - invested, yearly: yearly };
+  }
+
+  // Step-up SIP: the monthly amount rises by stepPct once a year. Same timing as sip().
+  function stepUpSip(monthly, stepPct, ratePct, years) {
+    var i = ratePct / 1200, n = Math.round(years * 12), bal = 0, invested = 0, amt = monthly, yearly = [];
+    for (var m = 1; m <= n; m++) {
+      if (m > 1 && (m - 1) % 12 === 0) amt *= 1 + stepPct / 100;
+      bal = (bal + amt) * (1 + i); invested += amt;
+      if (m % 12 === 0 || m === n) yearly.push({ year: Math.ceil(m / 12), monthly: amt, invested: invested, value: bal });
+    }
+    var flat = sip(monthly, ratePct, years);
+    return { invested: invested, value: bal, gain: bal - invested, lastMonthly: amt, flat: flat, yearly: yearly };
+  }
+
+  // Sukanya Samriddhi Yojana: yearly deposit at the start of each financial year for 15 years,
+  // interest compounded yearly, account matures 21 years after opening.
+  function ssy(yearlyDeposit, ratePct, girlAge, startYear) {
+    var r = ratePct / 100, bal = 0, yearly = [], invested = 0;
+    for (var y = 1; y <= 21; y++) {
+      var dep = y <= 15 ? yearlyDeposit : 0, interest = (bal + dep) * r;
+      bal += dep + interest; invested += dep;
+      yearly.push({ year: y, fy: startYear ? startYear + y - 1 : 0, age: girlAge + y, deposit: dep, interest: interest, invested: invested, value: bal });
+    }
+    return { invested: invested, value: bal, gain: bal - invested, maturityYear: startYear ? startYear + 21 : 0,
+             maturityAge: girlAge + 21, yearly: yearly };
+  }
+
+  // NPS: monthly contributions (rising stepPct a year) until retirement, then the corpus is split into a
+  // lump sum (up to 80% for non-government subscribers) and an annuity that pays annuityPct a year.
+  var NPS_RULES = { maxLump: 80, taxFreeLump: 60, smallCorpus: 800000 };
+  function nps(o) {
+    var yrs = Math.max(o.retireAge - o.age, 0), i = o.ratePct / 1200, bal = 0, invested = 0, amt = o.monthly, yearly = [];
+    for (var y = 1; y <= yrs; y++) {
+      if (y > 1) amt *= 1 + (o.stepPct || 0) / 100;
+      for (var m = 0; m < 12; m++) { bal = (bal + amt) * (1 + i); invested += amt; }
+      yearly.push({ year: y, age: o.age + y, invested: invested, value: bal });
+    }
+    var lumpPct = bal <= NPS_RULES.smallCorpus ? Math.min(o.lumpPct, 100) : Math.min(o.lumpPct, NPS_RULES.maxLump);
+    var lump = bal * lumpPct / 100, annuity = bal - lump;
+    var taxFree = Math.min(lump, bal * NPS_RULES.taxFreeLump / 100);
+    return { years: yrs, invested: invested, value: bal, gain: bal - invested, lumpPct: lumpPct, lump: lump,
+             taxFreeLump: taxFree, taxableLump: lump - taxFree, annuity: annuity,
+             pension: annuity * (o.annuityPct || 0) / 1200, yearly: yearly };
+  }
+
+  // HRA exemption (old regime only). All figures for the year. salary = basic + DA that counts for retirement.
+  // From 1 April 2026 the 50% cities are Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad.
+  function hra(o) {
+    var salary = (o.basic || 0) + (o.da || 0);
+    var a = o.hraReceived || 0, b = Math.max((o.rent || 0) - salary * 0.1, 0), c = salary * (o.metro ? 0.5 : 0.4);
+    var exempt = Math.min(a, b, c);
+    var limit = exempt === a ? 'received' : exempt === b ? 'rent' : 'salary';
+    return { salary: salary, received: a, rentLess10: b, pctOfSalary: c, exempt: exempt, taxable: a - exempt, limit: limit,
+             rentForFull: a + salary * 0.1 };
+  }
+
   return { sip: sip, lumpsum: lumpsum, emiAmount: emiAmount, loan: loan, fd: fd, ppf: ppf, swp: swp,
            retirement: retirement, incomeTax: incomeTax, optionPnl: optionPnl, tradeCharges: tradeCharges,
            CHARGE_RATES: CHARGE_RATES, positionSize: positionSize, foMargin: foMargin, capitalGains: capitalGains,
-           CG_RULES: CG_RULES };
+           CG_RULES: CG_RULES, rd: rd, stepUpSip: stepUpSip, ssy: ssy, nps: nps, NPS_RULES: NPS_RULES, hra: hra };
 });

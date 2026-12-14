@@ -341,6 +341,78 @@
           ['Rate', +st0.rate.toFixed(2) + '%', +lt0.rate.toFixed(2) + '%'], ['Tax + cess', inr(st0.total), inr(lt0.total)]]);
       });
     },
+    rd: function () {
+      bind(['amt', 'rate', 'months'], function () {
+        var res = F.rd(num('amt'), num('rate'), Math.round(num('months'))); growthOut(res); growthChart(res.yearly);
+      });
+    },
+    stepsip: function () {
+      bind(['amt', 'step', 'rate', 'years'], function () {
+        var res = F.stepUpSip(num('amt'), num('step'), num('rate'), num('years'));
+        growthOut(res); set('r-last', inr(res.lastMonthly));
+        var extra = res.value - res.flat.value;
+        set('r-status', 'A regular SIP of ' + inr(num('amt')) + ' would grow to ' + inr(res.flat.value) +
+          '. Stepping up adds ' + inr(extra) + ' more.');
+        growthChart(res.yearly);
+        rows(res.yearly.map(function (y) { return [y.year, inr(y.monthly), inr(y.invested), inr(y.value)]; }));
+      });
+    },
+    ssy: function () {
+      bind(['amt', 'rate', 'age', 'start'], function () {
+        var age = Math.round(num('age')), st = $('r-status');
+        var res = F.ssy(Math.min(num('amt'), 150000), num('rate'), age, Math.round(num('start')));
+        growthOut(res);
+        set('r-mat', res.maturityYear ? 'In ' + res.maturityYear + ', when she is ' + res.maturityAge : 'When she is ' + res.maturityAge);
+        if (st) st.textContent = age > 10 ? 'An SSY account can only be opened before a girl turns 10.'
+          : 'You deposit for 15 years. The account then keeps earning interest for 6 more years until it matures.';
+        chart(res.yearly.map(function (y) { return 'Y' + y.year; }), [
+          { cls: 's1', values: res.yearly.map(function (y) { return y.invested; }) },
+          { cls: 's2', values: res.yearly.map(function (y) { return y.value - y.invested; }) }
+        ], { label: 'SSY balance by year' });
+        rows(res.yearly.map(function (y) { return [y.fy ? y.fy + '-' + String(y.fy + 1).slice(2) : y.year, y.age, inr(y.deposit), inr(y.interest), inr(y.value)]; }));
+      });
+    },
+    nps: function () {
+      bind(['age', 'retage', 'amt', 'step', 'rate', 'lump', 'ann'], function () {
+        var o = { age: num('age'), retireAge: num('retage'), monthly: num('amt'), stepPct: num('step'), ratePct: num('rate'),
+                  lumpPct: num('lump'), annuityPct: num('ann') };
+        var st = $('r-status');
+        if (o.retireAge <= o.age) { if (st) st.textContent = 'Retirement age must be above your current age.'; return; }
+        var res = F.nps(o);
+        set('r-inv', inr(res.invested)); set('r-total', inr(res.value));
+        set('r-lump', inr(res.lump)); set('r-annuity', inr(res.annuity)); set('r-pension', inr(res.pension));
+        if (st) st.textContent = res.lumpPct < o.lumpPct
+          ? 'Non-government subscribers can take at most ' + res.lumpPct + '% as a lump sum when the corpus is above ₹8 lakh.'
+          : res.taxableLump > 0 ? inr(res.taxFreeLump) + ' of the lump sum (60% of the corpus) is tax-free; the other ' + inr(res.taxableLump) + ' is taxed at your slab rate.'
+          : 'The whole lump sum is tax-free.';
+        bar(res.invested, res.value);
+        chart(res.yearly.map(function (y) { return y.age; }), [
+          { cls: 's1', values: res.yearly.map(function (y) { return y.invested; }) },
+          { cls: 's2', values: res.yearly.map(function (y) { return Math.max(y.value - y.invested, 0); }) }
+        ], { label: 'NPS corpus by age' });
+        rows(res.yearly.map(function (y) { return [y.age, inr(y.invested), inr(y.value - y.invested), inr(y.value)]; }));
+      });
+    },
+    hra: function () {
+      bind(['basic', 'da', 'hrarec', 'rent', 'metro'], function () {
+        var res = F.hra({ basic: num('basic') * 12, da: num('da') * 12, hraReceived: num('hrarec') * 12, rent: num('rent') * 12, metro: $('metro').value === '1' });
+        set('r-rec', inr(res.received)); set('r-ex', inr(res.exempt)); set('r-words', 'Tax-free part: ' + inr(res.exempt / 12) + ' a month');
+        set('r-tax', inr(res.taxable));
+        var st = $('r-status');
+        if (st) st.textContent = !res.received ? 'Enter the HRA in your salary slip.'
+          : res.limit === 'received' ? 'All your HRA is exempt.'
+          : res.limit === 'rent' ? 'Your rent sets the limit. Rent of ' + inr(res.rentForFull / 12) + ' a month would make all your HRA exempt.'
+          : 'The ' + ($('metro').value === '1' ? '50%' : '40%') + ' of salary limit applies. Paying more rent will not raise the exemption.';
+        bar(res.exempt, res.received || 1);
+        var list = [['HRA received', res.received], ['Rent paid − 10% of salary', res.rentLess10],
+                    [($('metro').value === '1' ? '50%' : '40%') + ' of basic + DA', res.pctOfSalary]];
+        chart(['HRA received', 'Rent − 10%', '% of salary'], [{ cls: 's1', values: list.map(function (x) { return x[1]; }),
+          clsAt: function (i) { return list[i][1] === res.exempt ? 's2' : 's1'; } }], { label: 'The three HRA limits; the lowest is exempt' });
+        rows(list.map(function (x) {
+          return [x[0], inr(x[1]), inr(x[1] / 12), x[1] === res.exempt ? '<strong>Lowest: this is your exemption</strong>' : ''];
+        }));
+      });
+    },
     tax: function () {
       bind(['salary', 'other', 'age', 'd80c', 'd80d', 'hra', 'hli', 'dother'], function () {
         var t = F.incomeTax({ salary: num('salary'), other: num('other'), age: parseInt($('age').value, 10) || 0,

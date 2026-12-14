@@ -856,3 +856,245 @@ dict(
     related=["income-tax-calculator.html", "brokerage-charges-calculator.html", "sip-calculator.html", "lumpsum-calculator.html"],
 ),
 ])
+
+# ============================================================== Batch 4: RD, step-up SIP, SSY, NPS, HRA
+SMALL_SAVINGS_QTR = "October to December 2026"
+
+CALCS.extend([
+# ============================================================== RD
+dict(
+    slug="rd-calculator.html", cat="investment", calc="rd", name="RD",
+    tile="Maturity value of a bank or post office recurring deposit.",
+    reviewed=f"Rates checked on {RATES_DATE}. Post office rates are set every quarter; we update them when they change.",
+    title="RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)",
+    desc="Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.",
+    h1="RD Calculator",
+    lead="See what a monthly recurring deposit at a bank or post office will be worth at maturity, and how much interest it earns.",
+    inputs=field("amt", f"Monthly deposit ({R})", 5000, 100, 200000, 100, money=True)
+         + field("rate", "Interest rate (% a year)", 6.7, 3, 10, 0.05, f"Post office 5-year RD: 6.7% for {SMALL_SAVINGS_QTR}")
+         + field("months", "Time period (months)", 60, 6, 120, 1, "Post office RD runs for 60 months"),
+    results=results([("Total deposited", "r-inv", False), ("Total interest", "r-gain", False), ("Maturity value", "r-total", True)], legend=("Deposits", "Interest")),
+    chart="Your RD balance each year", legend=("Deposits", "Interest"), head=GROWTH_HEAD,
+    formula="""<p class="formula"><strong>M = &Sigma; P &times; (1 + r/4)<sup>4 &times; t</sup></strong></p>
+<p>P is the monthly instalment, r is the yearly interest rate as a decimal, and t is the time in years that each instalment stays in the account. The first instalment stays for the full term, the last for one month. Interest is compounded every quarter, which is how Indian banks and India Post calculate RD maturity. The calculator adds up the grown value of every instalment.</p>""",
+    example=example("Arjun opens a 5-year post office RD of &#8377;5,000 a month at 6.7%.", [
+        ("Quarterly rate", "6.7% &divide; 4 = 1.675%"),
+        ("First instalment after 60 months (20 quarters)", "5,000 &times; 1.01675<sup>20</sup> = &#8377;6,970"),
+        ("Last instalment after 1 month", "5,000 &times; 1.01675<sup>1/3</sup> = &#8377;5,028"),
+        ("Total deposited", "5,000 &times; 60 = &#8377;3,00,000"),
+        ("<strong>Maturity value (all 60 added up)</strong>", "<strong>&#8377;3,56,829</strong>")],
+        "Arjun earns &#8377;56,829 in interest. India Post's own table shows the same figure, rounded to &#8377;3,56,830."),
+    read="""<p><strong>Maturity value</strong> is what you get back at the end of the term. <strong>Total interest</strong> is the part the bank or post office adds. Interest on an RD is taxable at your slab rate, so the amount you keep after tax is a little lower.</p>
+<p>The table shows the balance at the end of each year. Interest grows faster in later years because more instalments are in the account and earlier interest earns interest too.</p>
+<p>Banks set their own RD rates, usually the same as their FD rate for that term. Change the rate box to compare banks.</p>""",
+    prose=f"""<h2>How a recurring deposit works</h2>
+<p>A recurring deposit (RD) lets you save a fixed amount every month and earn a fixed interest rate on it, like a fixed deposit (FD) paid in instalments. It suits people who want a guaranteed return and the habit of saving from each month's salary. You choose the amount and term when you open it, and both stay fixed.</p>
+<h3>Post office RD</h3>
+<p>The India Post RD runs for 5 years, starts at {R}100 a month with no upper limit, and pays 6.7% for {SMALL_SAVINGS_QTR}, compounded quarterly. The government reviews the rate every quarter, but your account keeps the rate it was opened at. You can extend it for another 5 years, and take a loan of up to half the balance after a year.</p>
+<h3>Bank RD</h3>
+<p>Bank RDs run from 6 months to 10 years. Rates are usually the same as the bank's FD rate for that term, and senior citizens often get about 0.5% more. Missing an instalment usually costs a small penalty, and breaking the RD early means a lower rate.</p>
+<h3>Tax on RD interest</h3>
+<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses {R}50,000 in a year ({R}1 lakh for senior citizens). You can submit Form 15G or 15H if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator.html">PPF calculator</a>.</p>
+<h3>RD or SIP?</h3>
+<p>An RD gives a fixed, guaranteed return. A <a href="sip-calculator.html">mutual fund SIP</a> can earn more over long periods, but returns go up and down. Many people use an RD for goals within 1 to 3 years and a SIP for longer goals.</p>""",
+    faqs=[
+        ("What is the post office RD interest rate now?", "6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at."),
+        ("How is RD interest calculated?", "Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use."),
+        ("Is RD interest taxable?", "Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens."),
+        ("What if I miss an RD instalment?", "Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months."),
+        ("Can I close an RD early?", "Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity."),
+    ],
+    related=["fd-calculator.html", "sip-calculator.html", "ppf-calculator.html", "ssy-calculator.html"],
+),
+# ============================================================== Step-up SIP
+dict(
+    slug="step-up-sip-calculator.html", cat="investment", calc="stepsip", name="Step-up SIP",
+    tile="SIP that rises every year with your salary.",
+    title="Step-up SIP Calculator: Top-up SIP Returns with Yearly Increase",
+    desc="Free step-up SIP calculator for India. See how raising your monthly SIP by a set % every year grows your money, compared with a regular SIP, with a yearly table.",
+    h1="Step-up SIP Calculator",
+    lead="See what your SIP could grow to if you raise it a little every year, and how much more that gives you than a regular SIP.",
+    inputs=field("amt", f"Starting monthly SIP ({R})", 10000, 500, 200000, 500, money=True)
+         + field("step", "Yearly step-up (%)", 10, 0, 50, 1, "How much you raise the SIP each year")
+         + field("rate", "Expected return (% a year)", 12, 1, 30, 0.1)
+         + field("years", "Time period (years)", 10, 1, 40, 1),
+    results=status_results([("Total invested", "r-inv", False), ("Estimated returns", "r-gain", False),
+                            ("SIP in the last year", "r-last", False), ("Future value", "r-total", True)], ("Invested", "Returns")),
+    chart="How your step-up SIP grows each year", legend=("Invested", "Returns"), head=["Year", "Monthly SIP", "Invested so far", "Value"],
+    formula="""<p class="formula"><strong>Value = &Sigma; P<sub>y</sub> &times; [((1 + i)<sup>12</sup> &minus; 1) &divide; i] &times; (1 + i) &times; (1 + i)<sup>12 &times; (N &minus; y)</sup></strong></p>
+<p>P<sub>y</sub> is the monthly SIP in year y, which is the starting SIP &times; (1 + step-up)<sup>y &minus; 1</sup>. i is the monthly return (annual rate &divide; 12 &divide; 100) and N is the number of years. Each year's twelve instalments are worked out like a normal SIP, paid at the start of each month, and then grow until the end of the period.</p>""",
+    example=example("Rohan starts a SIP of &#8377;10,000 a month, raises it by 10% every year, and invests for 10 years at an expected 12%.", [
+        ("SIP in year 1 and year 2", "&#8377;10,000, then &#8377;11,000"),
+        ("SIP in year 10", "10,000 &times; 1.1<sup>9</sup> = &#8377;23,579"),
+        ("Total invested", "&#8377;19,12,491"),
+        ("Future value", "<strong>&#8377;33,74,326</strong>"),
+        ("Regular &#8377;10,000 SIP for comparison", "&#8377;23,23,391")],
+        "The step-up adds about &#8377;10.5 lakh to Rohan's final value. He invests &#8377;7.1 lakh more than with a regular SIP, and his money grows by &#8377;3.4 lakh more on top of that."),
+    read="""<p><strong>Future value</strong> is what your SIP could be worth at the end. <strong>SIP in the last year</strong> is how large your monthly instalment will have become. The line below compares it with a regular SIP that never rises.</p>
+<p>The table shows your monthly SIP each year, the total you have put in so far, and the value. A step-up adds most in the later years, so the longer you invest, the bigger the gap over a regular SIP.</p>
+<p>Returns from equity funds go up and down; the expected return is an average, not a promise.</p>""",
+    prose="""<h2>What a step-up SIP is</h2>
+<p>A step-up SIP, also called a top-up SIP, is a SIP whose instalment goes up by a fixed percentage or amount once a year. Most mutual funds and apps let you set this when you start the SIP. The idea is simple: your salary usually rises every year, so your investment can rise with it, without you having to remember to increase it.</p>
+<h3>Why it makes such a difference</h3>
+<p>A regular SIP stays the same while your income and prices go up, so in real terms it shrinks each year. A step-up keeps your saving in line with your income. Because the extra money compounds for years, a modest 10% step-up can add 40% to 50% to the final value over 10 years, and far more over 20 or 25 years.</p>
+<h3>How much to step up</h3>
+<p>Many people choose 5% to 10%, close to their expected pay rise. If your pay rises faster, a higher step-up gets you to big goals sooner. You can also pause or lower the step-up later if money is tight. To work out the SIP you need for a goal, try our <a href="retirement-calculator.html">retirement calculator</a>; to see a plain SIP, use the <a href="sip-calculator.html">SIP calculator</a>.</p>
+<h3>Tax</h3>
+<p>A step-up SIP is taxed like any SIP. For equity funds, gains on units held more than 12 months are taxed at 12.5% above &#8377;1.25 lakh a year, and at 20% if sold sooner. Each instalment has its own holding period. See our <a href="capital-gains-tax-calculator.html">capital gains tax calculator</a>.</p>""",
+    faqs=[
+        ("What is a step-up SIP?", "A SIP whose monthly amount rises by a set percentage or amount every year, usually to keep pace with your salary. It is also called a top-up SIP."),
+        ("How much should I step up my SIP each year?", "Many investors use 5% to 10%, close to their yearly pay rise. A higher step-up builds a bigger corpus, as long as you can afford it."),
+        ("Can I stop the step-up later?", "Yes. Most fund houses and apps let you change or stop the top-up, or the SIP itself, at any time without a penalty."),
+        ("Is a step-up SIP better than a regular SIP?", "It builds a larger corpus because you invest more as your income grows. The returns on each rupee are the same; the gain comes from investing more over time."),
+        ("How are step-up SIP returns calculated?", "Each year's instalments are worked out like a normal SIP, paid at the start of each month and compounded monthly, then left to grow until the end. The calculator adds up every year."),
+    ],
+    related=["sip-calculator.html", "lumpsum-calculator.html", "retirement-calculator.html", "nps-calculator.html"],
+),
+# ============================================================== SSY
+dict(
+    slug="ssy-calculator.html", cat="investment", calc="ssy", name="Sukanya Samriddhi (SSY)",
+    tile="Maturity value of a Sukanya Samriddhi account for a girl child.",
+    reviewed=f"Rate checked on {RATES_DATE}: 8.2% for {SMALL_SAVINGS_QTR}. We update it each quarter when the government announces new rates.",
+    title="Sukanya Samriddhi Yojana Calculator: SSY Maturity at 8.2%",
+    desc="Free Sukanya Samriddhi Yojana (SSY) calculator at the current 8.2% rate. Find your daughter's SSY maturity amount, interest and year-by-year balance.",
+    h1="Sukanya Samriddhi Yojana (SSY) Calculator",
+    lead="See what a Sukanya Samriddhi account for your daughter will be worth when it matures, and how much tax-free interest it earns.",
+    inputs=field("amt", f"Yearly deposit ({R})", 150000, 250, 150000, 250, "Between &#8377;250 and &#8377;1,50,000 a year", money=True)
+         + field("rate", "Interest rate (% a year)", 8.2, 5, 10, 0.1, f"8.2% for {SMALL_SAVINGS_QTR}")
+         + field("age", "Girl's age when the account is opened", 1, 0, 10, 1, "Must be below 10")
+         + field("start", "Year of opening", 2026, 2015, 2040, 1),
+    results=status_results([("Total deposited", "r-inv", False), ("Total interest", "r-gain", False),
+                            ("Matures", "r-mat", False), ("Maturity value", "r-total", True)], ("Deposits", "Interest")),
+    chart="Your SSY balance each year", legend=("Deposits", "Interest"), head=["Financial year", "Girl's age", "Deposit", "Interest", "Balance"],
+    formula="""<p class="formula"><strong>Balance<sub>y</sub> = (Balance<sub>y&minus;1</sub> + D<sub>y</sub>) &times; (1 + r)</strong></p>
+<p>D<sub>y</sub> is the deposit in year y: your yearly deposit for the first 15 years, and nothing after that. r is the yearly interest rate as a decimal. The account matures 21 years after opening, so for the last 6 years it keeps earning interest without new deposits. The calculator assumes you deposit by 5 April each year, so the full amount earns interest for the year, and that the rate stays the same throughout.</p>""",
+    example=example("Kavita opens an SSY account for her 1-year-old daughter in 2026 and deposits &#8377;1,50,000 every year at 8.2%.", [
+        ("Balance after year 1", "1,50,000 &times; 1.082 = &#8377;1,62,300"),
+        ("Balance after year 2", "(1,62,300 + 1,50,000) &times; 1.082 = &#8377;3,37,909"),
+        ("Balance after year 15, the last deposit", "&#8377;44,75,989"),
+        ("Total deposited", "1,50,000 &times; 15 = &#8377;22,50,000"),
+        ("<strong>Maturity value in 2047</strong>", "<strong>&#8377;71,82,119</strong>")],
+        "Her daughter gets about &#8377;71.8 lakh at age 22, all of it tax-free. Nearly &#8377;49.3 lakh of that is interest, and &#8377;27 lakh of the interest comes in the last 6 years with no new deposits."),
+    read="""<p><strong>Maturity value</strong> is what the account pays out 21 years after you open it. <strong>Total interest</strong> is what the government adds. Both are tax-free.</p>
+<p>The table shows each financial year, your daughter's age, the deposit, the interest earned and the balance. Deposits stop after 15 years, but the balance keeps growing for 6 more years, and those last years add the most interest.</p>
+<p>The rate is reviewed every quarter and applies to the whole balance, so the real amount will differ if the rate changes. Treat the result as an estimate.</p>""",
+    prose=f"""<h2>How Sukanya Samriddhi Yojana works</h2>
+<p>Sukanya Samriddhi Yojana (SSY) is a government savings scheme for a girl child, part of the Beti Bachao Beti Padhao campaign. A parent or guardian can open it at a post office or bank before the girl turns 10, with one account per girl and up to two girls per family (three with twins or triplets). It pays one of the highest rates of any small savings scheme: 8.2% for {SMALL_SAVINGS_QTR}.</p>
+<h3>Deposits</h3>
+<p>You must deposit at least {R}250 and at most {R}1,50,000 in each financial year, for 15 years from opening. If you miss the minimum, the account becomes inactive and you can revive it with a {R}50 penalty a year. Interest is worked out on the lowest balance between the 5th and the end of each month, so depositing by the 5th, ideally by 5 April, earns the most.</p>
+<h3>Withdrawal and maturity</h3>
+<p>Once your daughter turns 18 or passes class 10, you can withdraw up to half of the previous year's balance for her higher education. The account matures 21 years after opening. It can also be closed early for her marriage after she turns 18, or on compassionate grounds such as serious illness.</p>
+<h3>Tax benefits</h3>
+<p>SSY is tax-free at all three stages. Deposits count towards the {R}1.5 lakh deduction under the old tax regime, and the interest and maturity amount are tax-free under both regimes. Compare it with the <a href="ppf-calculator.html">PPF calculator</a>, which works in a similar way at 7.1%.</p>""",
+    faqs=[
+        ("What is the current Sukanya Samriddhi interest rate?", "8.2% a year, compounded yearly, for October to December 2026. The government reviews it every quarter, and the new rate applies to the whole balance."),
+        ("How much can I deposit in SSY?", "At least ₹250 and at most ₹1,50,000 in a financial year, for 15 years from the date the account is opened."),
+        ("When does an SSY account mature?", "21 years after it is opened. Deposits are needed only for the first 15 years; the balance keeps earning interest until maturity."),
+        ("Is the SSY maturity amount tax-free?", "Yes. The interest and maturity amount are fully tax-free. Deposits also qualify for the ₹1.5 lakh deduction under the old tax regime."),
+        ("Can I withdraw from SSY before maturity?", "You can withdraw up to 50% of the previous year's balance once the girl turns 18 or passes class 10, for her education. The account can be closed early for her marriage after 18."),
+    ],
+    related=["ppf-calculator.html", "rd-calculator.html", "sip-calculator.html", "fd-calculator.html"],
+),
+# ============================================================== NPS
+dict(
+    slug="nps-calculator.html", cat="investment", calc="nps", name="NPS",
+    tile="NPS corpus, lump sum and monthly pension at 60.",
+    reviewed=f"Rules checked on {RATES_DATE}: 80% lump sum for non-government subscribers (PFRDA, December 2025), 60% tax-free.",
+    title="NPS Calculator: National Pension System Corpus, Lump Sum and Pension",
+    desc="Free NPS calculator for India. Find your NPS corpus at 60, the lump sum you can take (up to 80%), the tax-free part, and your monthly pension from the annuity.",
+    h1="NPS Calculator",
+    lead="See what your National Pension System account could be worth at 60, how much you can take as a lump sum, and the monthly pension from the rest.",
+    inputs=field("age", "Your age now", 30, 18, 69, 1)
+         + field("retage", "Age at exit", 60, 40, 75, 1, "Normal exit is at 60; you can stay invested until 85")
+         + field("amt", f"Monthly contribution ({R})", 10000, 500, 200000, 500, "Yours plus your employer's", money=True)
+         + field("step", "Yearly increase in contribution (%)", 0, 0, 20, 1)
+         + field("rate", "Expected return (% a year)", 10, 5, 14, 0.1, "A mix of equity and bonds; 9% to 11% is a common estimate")
+         + field("lump", "Lump sum at exit (% of corpus)", 60, 0, 80, 5, "Up to 80%; 60% is tax-free")
+         + field("ann", "Annuity rate (% a year)", 6, 4, 9, 0.1, "Pension rate from the insurer you buy the annuity from"),
+    results=status_results([("Total contributed", "r-inv", False), ("Corpus at exit", "r-total", True),
+                            ("Lump sum you take", "r-lump", False), ("Put into annuity", "r-annuity", False),
+                            ("Monthly pension", "r-pension", True)], ("Contributed", "Returns")),
+    chart="Your NPS corpus by age", legend=("Contributed", "Returns"), head=["Age", "Contributed", "Returns", "Corpus"],
+    formula="""<p class="formula"><strong>Corpus = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
+<p class="formula"><strong>Monthly pension = Corpus &times; (100% &minus; lump sum %) &times; annuity rate &divide; 12</strong></p>
+<p>P is the monthly contribution, i is the monthly return (annual rate &divide; 12 &divide; 100) and n is the number of months to exit. If you add a yearly increase, each year's contributions are worked out the same way and added up. At exit, non-government subscribers can take up to 80% of the corpus as a lump sum; the rest buys an annuity, a pension plan from an insurance company, which pays a fixed rate for life.</p>""",
+    example=example("Sanjay is 30 and puts &#8377;10,000 a month into NPS until 60. He expects 10% a year, takes 60% as a lump sum, and buys an annuity at 6%.", [
+        ("Total contributed", "10,000 &times; 360 = &#8377;36,00,000"),
+        ("Corpus at 60", "&#8377;2,27,93,253"),
+        ("Lump sum (60%), all tax-free", "&#8377;1,36,75,952"),
+        ("Annuity (40%)", "&#8377;91,17,301"),
+        ("<strong>Monthly pension</strong>", "<strong>91,17,301 &times; 6% &divide; 12 = &#8377;45,587</strong>")],
+        "If Sanjay took the full 80% instead, he would get &#8377;1.82 crore as a lump sum, of which &#8377;45.6 lakh above the 60% tax-free limit is taxed at his slab rate, and a pension of about &#8377;22,793 a month."),
+    read="""<p><strong>Corpus at exit</strong> is your estimated NPS balance when you leave. <strong>Lump sum you take</strong> is paid out at once; <strong>put into annuity</strong> buys a pension, and <strong>monthly pension</strong> is what that annuity pays. Pension is taxed as income each year.</p>
+<p>The line below the results says how much of the lump sum is tax-free. Up to 60% of the corpus is tax-free; anything you take above that is taxed at your slab rate.</p>
+<p>NPS returns depend on how your money is split between equity, corporate bonds and government bonds, and on your fund manager. Annuity rates change with interest rates. Treat the result as an estimate.</p>""",
+    prose="""<h2>How the National Pension System works</h2>
+<p>The National Pension System (NPS) is a retirement scheme regulated by the Pension Fund Regulatory and Development Authority (PFRDA). Any Indian citizen aged 18 to 70 can open an account and contribute until they exit. Your money is invested by a pension fund manager you choose, in equity, corporate bonds and government bonds, in a mix you pick or one that shifts towards safety as you age.</p>
+<h3>Exit rules from December 2025</h3>
+<p>PFRDA changed the exit rules for non-government subscribers in December 2025. At 60, or after 15 years in the scheme, you can take up to 80% of the corpus as a lump sum and must use at least 20% to buy an annuity. If the corpus is &#8377;8 lakh or less, you can take all of it. Between &#8377;8 lakh and &#8377;12 lakh, extra options let you take &#8377;6 lakh at once and the rest in instalments. Leaving before 60 and before 15 years still needs 80% to go into an annuity, unless the corpus is &#8377;5 lakh or less. Government employees follow different rules.</p>
+<h3>Tax</h3>
+<p>Up to 60% of the corpus taken as a lump sum is tax-free. Anything above 60% is added to your income in that year and taxed at your slab rate, so taking the full 80% can push you into a higher slab. The annuity pension is taxed each year as income. While you contribute, your employer's contribution of up to 14% of basic plus DA is deductible under the new regime (10% under the old regime), and under the old regime you can deduct up to &#8377;50,000 more of your own contribution on top of the &#8377;1.5 lakh limit.</p>
+<h3>NPS or other options?</h3>
+<p>NPS has very low costs and forces you to stay invested until retirement, which suits long-term saving. Its drawback is that part of the money must buy an annuity, whose income is taxable. Compare it with our <a href="retirement-calculator.html">retirement calculator</a>, <a href="ppf-calculator.html">PPF</a> or a <a href="step-up-sip-calculator.html">step-up SIP</a>.</p>""",
+    faqs=[
+        ("How much NPS can I withdraw at 60?", "Non-government subscribers can take up to 80% of the corpus as a lump sum and must buy an annuity with at least 20%. If the corpus is ₹8 lakh or less, you can withdraw all of it."),
+        ("Is the NPS lump sum tax-free?", "Up to 60% of the corpus is tax-free. If you take more, the amount above 60% is taxed at your slab rate in the year you receive it."),
+        ("How is NPS pension calculated?", "The part of your corpus that buys an annuity is multiplied by the annuity rate the insurer offers. For example, ₹50 lakh at 6% pays ₹3 lakh a year, or ₹25,000 a month, which is taxed as income."),
+        ("What return does NPS give?", "It depends on how much you put in equity and on your fund manager. Over long periods, equity schemes have usually earned more than bond schemes, and a mixed portfolio is often estimated at 9% to 11% a year. Past returns are no guarantee."),
+        ("Can I continue NPS after 60?", "Yes. You can defer your exit and keep contributing or stay invested until 85, and take the lump sum in instalments."),
+    ],
+    related=["retirement-calculator.html", "ppf-calculator.html", "step-up-sip-calculator.html", "income-tax-calculator.html"],
+),
+# ============================================================== HRA
+dict(
+    slug="hra-calculator.html", cat="tax", calc="hra", name="HRA exemption",
+    tile="How much of your house rent allowance is tax-free.",
+    reviewed=f"Rules checked on {RATES_DATE}, including the 8 cities that get the 50% limit from 1 April 2026 under the Income-tax Rules, 2026.",
+    title="HRA Exemption Calculator FY 2026-27: Tax-free House Rent Allowance",
+    desc="Free HRA calculator for FY 2026-27. Find how much of your house rent allowance is tax-free, with the new 50% list of 8 cities, including Bengaluru, Hyderabad and Pune.",
+    h1="HRA Exemption Calculator",
+    lead="Find how much of the house rent allowance in your salary is tax-free, and how much is taxed.",
+    inputs=plain("basic", "Basic salary a month (&#8377;)", 50000)
+         + plain("da", "Dearness allowance a month (&#8377;)", 0, "Only the part that counts for retirement benefits")
+         + plain("hrarec", "HRA received a month (&#8377;)", 25000)
+         + plain("rent", "Rent paid a month (&#8377;)", 20000)
+         + select("metro", "City you live in", [("1", "Listed city (50%)", True), ("0", "Other city (40%)", False)],
+                  "Listed: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad"),
+    results=status_results([("HRA received in the year", "r-rec", False), ("Tax-free HRA", "r-ex", True), ("Taxable HRA", "r-tax", False)], ("Exempt", "Taxable")),
+    chart="The three limits: the lowest is tax-free", legend=("Limit", "Your exemption"), head=["Rule", "For the year", "A month", ""],
+    table_title="How your exemption is worked out",
+    formula="""<p class="formula"><strong>Tax-free HRA = the lowest of:</strong></p>
+<ol><li>The HRA you actually received</li>
+<li>Rent paid &minus; 10% of salary</li>
+<li>50% of salary if you live in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad; 40% anywhere else</li></ol>
+<p>Here <em>salary</em> means basic pay plus the dearness allowance that counts for retirement benefits, plus any commission fixed as a share of sales. It does not include HRA or other allowances. The rule is applied month by month, so if your salary or rent changed during the year, work out each part separately.</p>""",
+    example=example("Ananya lives in Bengaluru. Her basic salary is &#8377;50,000 a month, she gets &#8377;25,000 HRA and pays &#8377;20,000 rent.", [
+        ("Salary for the year", "50,000 &times; 12 = &#8377;6,00,000"),
+        ("1. HRA received", "&#8377;3,00,000"),
+        ("2. Rent &minus; 10% of salary", "2,40,000 &minus; 60,000 = &#8377;1,80,000"),
+        ("3. 50% of salary (Bengaluru)", "&#8377;3,00,000"),
+        ("<strong>Tax-free HRA</strong>", "<strong>&#8377;1,80,000</strong>, the lowest")],
+        "The remaining &#8377;1,20,000 of her HRA is taxed. Before April 2026, Bengaluru counted at 40%, but here the rent limit is lower anyway. If she paid &#8377;30,000 rent a month, all &#8377;3 lakh of her HRA would be tax-free."),
+    read="""<p><strong>Tax-free HRA</strong> is the amount you can leave out of your taxable salary under the old tax regime. <strong>Taxable HRA</strong> is added to your income like the rest of your salary.</p>
+<p>The table and chart show all three limits; the lowest one is your exemption. The line below the results tells you which limit applies and, if it is your rent, how much rent would make all your HRA tax-free.</p>
+<p>You can put the tax-free HRA into our <a href="income-tax-calculator.html">income tax calculator</a> to compare the old and new regimes.</p>""",
+    prose="""<h2>How HRA exemption works</h2>
+<p>House rent allowance (HRA) is part of many salaries, meant to cover the rent you pay. If you live in a rented home and choose the old tax regime, part or all of it can be tax-free. The new tax regime, which is the default, does not allow any HRA exemption, so this calculation matters only if you file under the old regime.</p>
+<h3>The 8 cities with the 50% limit</h3>
+<p>Under the Income-tax Rules, 2026, which came into force with the Income-tax Act, 2025 on 1 April 2026, the 50% limit applies to Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Before that, only the first four counted. The higher limit helps people with high rent compared with their salary in the four newly added cities.</p>
+<h3>Proof you need</h3>
+<p>Keep rent receipts and a rent agreement. If your rent is more than &#8377;1 lakh a year, your employer needs your landlord's PAN. Rent paid to a parent is allowed if they really own the house and show the rent as income, but rent paid to your spouse is usually not accepted. The new rules also ask you to disclose your relationship with the landlord.</p>
+<h3>If you don't get HRA</h3>
+<p>Self-employed people and employees without HRA in their salary may claim a separate deduction for rent under the old regime, up to &#8377;5,000 a month, if neither they nor their spouse or children own a house in the city where they live or work.</p>
+<h3>Old or new regime?</h3>
+<p>The new regime has lower slab rates but no HRA, 80C or home loan interest deductions. If your HRA exemption and other deductions are large, the old regime may still save tax. Our <a href="income-tax-calculator.html">income tax calculator</a> shows both.</p>""",
+    faqs=[
+        ("How is HRA exemption calculated?", "It is the lowest of three amounts: the HRA you received, rent paid minus 10% of salary, and 50% of salary in the 8 listed cities or 40% elsewhere. Salary means basic pay plus DA that counts for retirement."),
+        ("Which cities get 50% HRA exemption from 2026?", "From 1 April 2026, Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All other cities get 40%."),
+        ("Can I claim HRA in the new tax regime?", "No. HRA exemption is available only under the old tax regime. Under the new regime, all your HRA is taxable."),
+        ("Can I claim HRA if I pay rent to my parents?", "Yes, if they own the house, you really pay the rent, and they show it as income in their tax return. Rent to a spouse is usually not accepted."),
+        ("Do I need my landlord's PAN for HRA?", "Yes, if the rent is more than ₹1 lakh in a year. Below that, rent receipts and the rental agreement are enough for most employers."),
+    ],
+    related=["income-tax-calculator.html", "home-loan-emi-calculator.html", "nps-calculator.html", "capital-gains-tax-calculator.html"],
+),
+])
