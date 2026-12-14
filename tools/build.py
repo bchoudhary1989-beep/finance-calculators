@@ -14,6 +14,7 @@ contact.html holds the contact email. It is only rewritten when the SITE_EMAIL
 environment variable is set to your address before running the script.
 Without it, contact.html is left exactly as it is.
 """
+import hashlib
 import html
 import json
 import os
@@ -28,6 +29,12 @@ DOMAIN = "https://niveshcalc.com"   # no trailing slash
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = date.today()
+
+
+def ver(rel):
+    """Short content hash, added as ?v= so browsers fetch a file again whenever it changes."""
+    with open(os.path.join(ROOT, rel), "rb") as fh:
+        return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
 REVIEWED = f"{TODAY.day} {TODAY.strftime('%B %Y')}"
 THEME_COLOR = "#0f6e56"
 BY_SLUG = {c["slug"]: c for c in CALCS}
@@ -67,8 +74,8 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
     foot_calcs = "".join(f'<a href="{c["slug"]}">{c["name"]} calculator</a>' for c in CALCS)
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
                  for s in (schemas or [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": url}]))
-    js = '\n<script src="js/finance.js" defer></script>\n<script src="js/app.js" defer></script>' if scripts else \
-         '\n<script src="js/app.js" defer></script>'
+    js = (f'\n<script src="{ver("js/finance.js")}" defer></script>' if scripts else "") + \
+         f'\n<script src="{ver("js/app.js")}" defer></script>'
     out = f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -97,7 +104,7 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 {THEME_INIT}
-<link rel="stylesheet" href="css/style.css">{ld}
+<link rel="stylesheet" href="{ver('css/style.css')}">{ld}
 </head>
 <body{f' data-calc="{calc}"' if calc else ''}>
 <a class="skip" href="#main">Skip to content</a>
