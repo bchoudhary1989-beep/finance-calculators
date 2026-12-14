@@ -53,8 +53,16 @@ def strip_tags(s):
     return html.unescape("".join(out))
 
 
+def clean(path):
+    """Public URL of a page. Cloudflare Pages serves x.html at /x and 308-redirects /x.html there,
+    so canonical, og:url, schema and sitemap use the address without .html."""
+    if path == "index.html":
+        return DOMAIN + "/"
+    return DOMAIN + "/" + (path[:-5] if path.endswith(".html") else path)
+
+
 def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
-    url = DOMAIN + "/" + ("" if path == "index.html" else path)
+    url = clean(path)
     nav = "".join(f'<a href="./#{k}">{v}</a>' for k, v in CATEGORIES)
     foot_calcs = "".join(f'<a href="{c["slug"]}">{c["name"]} calculator</a>' for c in CALCS)
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
@@ -125,7 +133,7 @@ def tile(slug):
 
 
 def calc_page(c):
-    url = f'{DOMAIN}/{c["slug"]}'
+    url = clean(c["slug"])
     legend = "".join(f'<span><i class="k{n}"></i>{l}</span>' for n, l in enumerate(c["legend"], 1) if l)
     if c.get("head"):
         th = "".join(f"<th>{h}</th>" for h in c["head"])
@@ -334,7 +342,7 @@ urls = [""] + [c["slug"] for c in CALCS] + ["about.html", "contact.html", "priva
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
-        f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n")
+        f.write(f"  <url><loc>{clean(u or 'index.html')}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
