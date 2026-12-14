@@ -81,7 +81,10 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{THEME_COLOR}">
 <meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">

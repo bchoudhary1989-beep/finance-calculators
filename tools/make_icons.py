@@ -41,6 +41,12 @@ icon(192, .22, .68, "icon-192.png")
 icon(512, .22, .68, "icon-512.png")
 icon(512, None, .48, "maskable-512.png")   # full bleed, glyph inside the 80% safe zone
 icon(180, None, .62, "apple-touch-icon.png")
+icon(48, .22, .72, "icon-48.png")    # Google Search shows favicons from multiples of 48 px
+icon(96, .22, .72, "icon-96.png")
+
+# favicon.ico at the site root (16, 32 and 48 px), which browsers and search engines ask for first
+_big = Image.open(os.path.join(OUT, "icon-96.png"))
+_big.save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 # Social sharing image, 1200 x 630
 og = Image.new("RGB", (1200, 630), GREEN)
