@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://bchoudhary1989-beep.github.io/finance-calculators/sitemap.xml

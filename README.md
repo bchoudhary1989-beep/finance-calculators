@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No backend, no frameworks, no build step needed 
 
 ## Before you go live
 
-1. Replace the placeholder domain `https://www.example.com` with your real domain.
+1. The site URL is set to `https://bchoudhary1989-beep.github.io/finance-calculators`. If you move to your own domain, change `DOMAIN` in `tools/build.py` and rebuild. (Search engines only read `robots.txt` at a domain root, so it takes effect once you use your own domain; submit `sitemap.xml` in Google Search Console meanwhile.)
 2. Replace the placeholder email `hello@example.com` on the Contact and Privacy pages.
 3. Optionally rename the site (`FinCalc India`).
 

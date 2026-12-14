@@ -11,7 +11,7 @@ import os
 from datetime import date
 
 SITE_NAME = "FinCalc India"
-DOMAIN = "https://www.example.com"   # <-- replace with your real domain
+DOMAIN = "https://bchoudhary1989-beep.github.io/finance-calculators"   # no trailing slash
 EMAIL = "hello@example.com"          # <-- replace with your real contact email
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = date.today().isoformat()
