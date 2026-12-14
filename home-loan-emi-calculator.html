@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Loan EMI Calculator: Monthly EMI, Interest and Schedule</title>
+<meta name="description" content="Free home loan EMI calculator for India. Find your monthly EMI, total interest and a year-by-year repayment schedule, with a worked example in rupees.">
+<link rel="canonical" href="https://www.example.com/home-loan-emi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Loan EMI Calculator: Monthly EMI, Interest and Schedule">
+<meta property="og:description" content="Free home loan EMI calculator for India. Find your monthly EMI, total interest and a year-by-year repayment schedule, with a worked example in rupees.">
+<meta property="og:url" content="https://www.example.com/home-loan-emi-calculator.html">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home Loan EMI Calculator: Monthly EMI, Interest and Schedule", "description": "Free home loan EMI calculator for India. Find your monthly EMI, total interest and a year-by-year repayment schedule, with a worked example in rupees.", "url": "https://www.example.com/home-loan-emi-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body data-calc="emi">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculators"><a href="sip-calculator.html">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html" aria-current="page">Home loan EMI</a><a href="fd-calculator.html">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Home Loan EMI Calculator</h1>
+<p class="lead">Work out your monthly EMI, the total interest you will pay, and how the balance falls each year.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Loan amount (&#8377;)</span><input type="number" id="amt" value="5000000" min="100000" max="50000000" step="100000" inputmode="decimal"></label>
+<input type="range" id="amt-r" value="5000000" min="100000" max="50000000" step="100000" aria-label="Loan amount (&#8377;)">
+</div>
+<div class="field">
+<label for="rate"><span>Interest rate (% a year)</span><input type="number" id="rate" value="8.5" min="5" max="15" step="0.05" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="8.5" min="5" max="15" step="0.05" aria-label="Interest rate (% a year)">
+</div>
+<div class="field">
+<label for="years"><span>Loan tenure (years)</span><input type="number" id="years" value="20" min="1" max="30" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="20" min="1" max="30" step="1" aria-label="Loan tenure (years)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Monthly EMI</dt><dd id="r-emi" class=big>&ndash;</dd><dt>Total interest</dt><dd id="r-int">&ndash;</dd><dt>Total amount paid</dt><dd id="r-total">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Principal</span><span><i class="k2"></i>Interest</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Year-by-year repayment schedule</h2>
+<div class="scroll"><table>
+<thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead>
+<tbody id="sched"></tbody>
+</table></div>
+</section>
+
+<section class="card example">
+<h2>Worked example</h2>
+<p>Anil and Meera take a home loan of &#8377;50,00,000 at 8.5% a year for 20 years.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><td>Monthly rate (r)</td><td>8.5% &divide; 12 = 0.7083% = 0.007083</td></tr>
+<tr><td>Number of EMIs (n)</td><td>20 &times; 12 = 240</td></tr>
+<tr><td>EMI</td><td>50,00,000 &times; r &times; (1 + r)<sup>240</sup> &divide; [(1 + r)<sup>240</sup> &minus; 1]</td></tr>
+<tr><td><strong>Monthly EMI</strong></td><td><strong>&#8377;43,391</strong></td></tr>
+<tr><td>Total paid over 20 years</td><td>&#8377;1,04,13,879</td></tr>
+<tr><td>Total interest</td><td>&#8377;54,13,879</td></tr>
+</tbody></table></div>
+<p>They repay more than twice what they borrowed. In the first year, about &#8377;4.2 lakh of their &#8377;5.2 lakh in EMIs goes to interest.</p>
+</section>
+
+<section class="prose">
+<h2>How the home loan EMI calculator works</h2>
+<p>An EMI, or equated monthly instalment, is the fixed amount you pay your lender every month until the loan is repaid. Each EMI has two parts: interest on the balance still outstanding, and a repayment of principal. The EMI stays the same, but the mix changes over time. Early on, most of it is interest. Towards the end, most of it reduces the principal.</p>
+<h3>The formula</h3>
+<p>Indian banks and housing finance companies calculate EMIs on a monthly reducing balance using:</p>
+<p><strong>EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; [(1 + r)<sup>n</sup> &minus; 1]</strong></p>
+<p>P is the loan amount, r is the monthly interest rate (the annual rate divided by 12 and by 100) and n is the number of monthly instalments. The year-by-year table above is built by applying each month's interest to the outstanding balance and treating the rest of the EMI as principal repaid.</p>
+<h3>What changes your EMI</h3>
+<p>Three things drive the EMI: the amount, the rate and the tenure. A longer tenure lowers the EMI but sharply raises total interest. On &#8377;50 lakh at 8.5%, a 30-year loan cuts the EMI to about &#8377;38,446 but pushes total interest above &#8377;88 lakh. A shorter tenure does the opposite. Even a 0.25% lower rate saves a meaningful sum over 20 years, so it is worth negotiating or switching lenders when rates fall.</p>
+<h3>Floating rates and prepayment</h3>
+<p>Most Indian home loans are floating rate and linked to an external benchmark such as the RBI repo rate. When the rate changes, your lender usually adjusts the tenure and keeps the EMI the same, though you can ask to change the EMI instead. Banks cannot charge a prepayment penalty on floating-rate home loans taken by individuals, so part-prepaying in the early years is one of the most effective ways to cut total interest.</p>
+<h3>Tax benefits</h3>
+<p>Under the old tax regime, you can claim up to &#8377;2 lakh a year on interest for a self-occupied home under Section 24(b), and principal repayment counts toward the &#8377;1.5 lakh Section 80C limit. The new regime does not allow these deductions for a self-occupied home. Our <a href="income-tax-calculator.html">income tax calculator</a> shows which regime works better for you.</p>
+<h3>Before you borrow</h3>
+<p>Lenders also charge processing fees, and you will pay stamp duty and registration on the property. Many lenders like your total EMIs to stay under about 40% to 50% of take-home pay. Keep an emergency fund aside before committing.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/calc.js" defer></script>
+</body>
+</html>

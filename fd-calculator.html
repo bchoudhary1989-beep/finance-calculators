@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FD Calculator: Fixed Deposit Maturity and Interest in Rupees</title>
+<meta name="description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.">
+<link rel="canonical" href="https://www.example.com/fd-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FD Calculator: Fixed Deposit Maturity and Interest in Rupees">
+<meta property="og:description" content="Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.">
+<meta property="og:url" content="https://www.example.com/fd-calculator.html">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FD Calculator: Fixed Deposit Maturity and Interest in Rupees", "description": "Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a worked example.", "url": "https://www.example.com/fd-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body data-calc="fd">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculators"><a href="sip-calculator.html">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html" aria-current="page">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>FD Calculator</h1>
+<p class="lead">Find out what your fixed deposit will be worth on maturity, and how much interest it earns.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Deposit amount (&#8377;)</span><input type="number" id="amt" value="100000" min="1000" max="10000000" step="1000" inputmode="decimal"></label>
+<input type="range" id="amt-r" value="100000" min="1000" max="10000000" step="1000" aria-label="Deposit amount (&#8377;)">
+</div>
+<div class="field">
+<label for="rate"><span>Interest rate (% a year)</span><input type="number" id="rate" value="7" min="1" max="12" step="0.05" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="7" min="1" max="12" step="0.05" aria-label="Interest rate (% a year)">
+</div>
+<div class="field">
+<label for="years"><span>Tenure (years)</span><input type="number" id="years" value="5" min="0.25" max="10" step="0.25" inputmode="decimal"></label>
+<input type="range" id="years-r" value="5" min="0.25" max="10" step="0.25" aria-label="Tenure (years)">
+</div>
+<div class="field"><label for="freq"><span>Compounding</span><select id="freq">
+<option value="12">Monthly</option><option value="4" selected>Quarterly</option><option value="2">Half-yearly</option><option value="1">Yearly</option>
+</select></label></div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Amount deposited</dt><dd id="r-inv">&ndash;</dd><dt>Interest earned</dt><dd id="r-gain">&ndash;</dd>
+<dt>Effective annual yield</dt><dd id="r-eff">&ndash;</dd><dt>Maturity value</dt><dd id="r-total" class="big">&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Deposit</span><span><i class="k2"></i>Interest</span></div>
+</div>
+</section>
+
+<section class="card example">
+<h2>Worked example</h2>
+<p>Sunita puts &#8377;1,00,000 in a 5-year bank FD at 7% a year, compounded quarterly.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><td>Rate per quarter</td><td>7% &divide; 4 = 1.75% = 0.0175</td></tr>
+<tr><td>Number of quarters</td><td>5 &times; 4 = 20</td></tr>
+<tr><td>Maturity value</td><td>1,00,000 &times; (1.0175)<sup>20</sup></td></tr>
+<tr><td>Interest earned</td><td>&#8377;41,478</td></tr>
+<tr><td><strong>Maturity value</strong></td><td><strong>&#8377;1,41,478</strong></td></tr>
+</tbody></table></div>
+<p>Because interest compounds every quarter, Sunita's effective yield is 7.19% a year, a little more than the 7% headline rate.</p>
+</section>
+
+<section class="prose">
+<h2>How the FD calculator works</h2>
+<p>A fixed deposit (FD) lets you lend a lump sum to a bank, small finance bank or NBFC for a fixed period at a rate agreed on the day you invest. The rate does not change for the life of the deposit, which makes FDs one of the most predictable places to keep savings in India. This calculator shows the maturity value of a cumulative FD, where interest is added back to the deposit instead of being paid out.</p>
+<h3>The formula</h3>
+<p>The calculator uses compound interest:</p>
+<p><strong>A = P &times; (1 + r &divide; k)<sup>k &times; t</sup></strong></p>
+<p>P is the amount deposited, r is the annual rate as a decimal, k is the number of times interest is compounded a year, and t is the tenure in years. Most Indian banks compound FD interest quarterly, so the calculator uses quarterly compounding by default. You can switch to monthly, half-yearly or yearly to match your bank's terms.</p>
+<h3>Effective yield</h3>
+<p>The more often interest compounds, the more you earn, because each interest credit starts earning interest itself. The effective annual yield shows the true one-year return after compounding. Use it when you compare deposits that compound at different frequencies.</p>
+<h3>Cumulative and payout FDs</h3>
+<p>In a non-cumulative FD, interest is paid out monthly or quarterly instead of being reinvested, so there is no compounding. Your total interest is then roughly principal &times; rate &times; years. That suits retirees who need regular income, but it ends with less money than a cumulative FD at the same rate.</p>
+<h3>Tax on FD interest</h3>
+<p>FD interest is fully taxable at your income tax slab rate in the year it accrues, even if you only receive it at maturity. Banks deduct TDS of 10% once your interest from that bank crosses &#8377;50,000 in a year, or &#8377;1,00,000 for senior citizens. If your total income is below the taxable limit, you can submit Form 15G, or Form 15H if you are a senior citizen, to avoid TDS. The amount this calculator shows is before tax.</p>
+<h3>Things to keep in mind</h3>
+<p>Senior citizens usually get an extra 0.25% to 0.50%. Breaking an FD early typically costs a penalty of around 0.5% to 1% on the rate. Deposits in each bank are insured by DICGC up to &#8377;5 lakh per depositor, including interest, so consider spreading large sums across banks. Small finance banks may offer higher rates for the same reason they carry slightly more risk.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/calc.js" defer></script>
+</body>
+</html>

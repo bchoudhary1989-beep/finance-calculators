@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income Tax Calculator FY 2026-27: Old vs New Regime</title>
+<meta name="description" content="Compare tax under the old and new regime for FY 2025-26 and FY 2026-27. Includes the Rs 12 lakh rebate, Rs 75,000 standard deduction and a worked example.">
+<link rel="canonical" href="https://www.example.com/income-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Income Tax Calculator FY 2026-27: Old vs New Regime">
+<meta property="og:description" content="Compare tax under the old and new regime for FY 2025-26 and FY 2026-27. Includes the Rs 12 lakh rebate, Rs 75,000 standard deduction and a worked example.">
+<meta property="og:url" content="https://www.example.com/income-tax-calculator.html">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Income Tax Calculator FY 2026-27: Old vs New Regime", "description": "Compare tax under the old and new regime for FY 2025-26 and FY 2026-27. Includes the Rs 12 lakh rebate, Rs 75,000 standard deduction and a worked example.", "url": "https://www.example.com/income-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body data-calc="tax">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculators"><a href="sip-calculator.html">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html">FD</a><a href="income-tax-calculator.html" aria-current="page">Income tax</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Income Tax Calculator: Old vs New Regime</h1>
+<p class="lead">Compare your tax under both regimes for FY 2025-26 and FY 2026-27 (AY 2026-27 and AY 2027-28), and see which one saves you more.</p>
+<section class="calc">
+<div class="card">
+<div class="field"><label for="salary"><span>Gross salary (&#8377; a year)<span class="hint">Before any deductions</span></span><input type="number" id="salary" value="1500000" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="other"><span>Other income (&#8377;)<span class="hint">Interest, rent and similar income taxed at slab rates</span></span><input type="number" id="other" value="0" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="age"><span>Your age</span><select id="age"><option value="0">Below 60</option><option value="1">60 to 79</option><option value="2">80 or above</option></select></label></div>
+<p class="note"><strong>Old regime deductions</strong> (ignored under the new regime)</p>
+<div class="field"><label for="d80c"><span>Section 80C (&#8377;)<span class="hint">PPF, ELSS, EPF, life insurance, principal. Max &#8377;1,50,000</span></span><input type="number" id="d80c" value="150000" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="d80d"><span>Section 80D (&#8377;)<span class="hint">Health insurance premiums</span></span><input type="number" id="d80d" value="25000" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="hra"><span>HRA exemption (&#8377;)<span class="hint">Exempt part of house rent allowance</span></span><input type="number" id="hra" value="0" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="hli"><span>Home loan interest (&#8377;)<span class="hint">Self-occupied, Section 24(b). Max &#8377;2,00,000</span></span><input type="number" id="hli" value="0" min="0" step="1000" inputmode="numeric"></label></div>
+<div class="field"><label for="dother"><span>Other deductions (&#8377;)<span class="hint">80CCD(1B) NPS, 80E, 80G, 80TTA and so on</span></span><input type="number" id="dother" value="50000" min="0" step="1000" inputmode="numeric"></label></div>
+</div>
+<div class="card results" aria-live="polite">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Old regime</th><th>New regime</th></tr></thead>
+<tbody><tr><td>Taxable income</td><td id="o-taxable">&ndash;</td><td id="n-taxable">&ndash;</td></tr><tr><td>Tax on slabs</td><td id="o-base">&ndash;</td><td id="n-base">&ndash;</td></tr><tr><td>Rebate (Sec 87A)</td><td id="o-rebate">&ndash;</td><td id="n-rebate">&ndash;</td></tr><tr><td>Surcharge</td><td id="o-sc">&ndash;</td><td id="n-sc">&ndash;</td></tr><tr><td>Health &amp; education cess (4%)</td><td id="o-cess">&ndash;</td><td id="n-cess">&ndash;</td></tr>
+<tr><td><strong>Total tax</strong></td><td><strong id="o-total">&ndash;</strong></td><td><strong id="n-total">&ndash;</strong></td></tr>
+</tbody></table></div>
+<p class="verdict" id="verdict"></p>
+<p class="note">Salaried standard deduction is applied automatically: &#8377;75,000 under the new regime and &#8377;50,000 under the old.</p>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Tax slabs used</h2>
+<div class="calc">
+<div class="scroll"><table>
+<thead><tr><th>New regime income</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Up to &#8377;4 lakh</td><td>Nil</td></tr>
+<tr><td>&#8377;4 lakh to &#8377;8 lakh</td><td>5%</td></tr>
+<tr><td>&#8377;8 lakh to &#8377;12 lakh</td><td>10%</td></tr>
+<tr><td>&#8377;12 lakh to &#8377;16 lakh</td><td>15%</td></tr>
+<tr><td>&#8377;16 lakh to &#8377;20 lakh</td><td>20%</td></tr>
+<tr><td>&#8377;20 lakh to &#8377;24 lakh</td><td>25%</td></tr>
+<tr><td>Above &#8377;24 lakh</td><td>30%</td></tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead><tr><th>Old regime income (below 60)</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Up to &#8377;2.5 lakh</td><td>Nil</td></tr>
+<tr><td>&#8377;2.5 lakh to &#8377;5 lakh</td><td>5%</td></tr>
+<tr><td>&#8377;5 lakh to &#8377;10 lakh</td><td>20%</td></tr>
+<tr><td>Above &#8377;10 lakh</td><td>30%</td></tr>
+</tbody></table>
+<p class="note">Old regime nil band is &#8377;3 lakh for ages 60 to 79 and &#8377;5 lakh for 80 and above.</p></div>
+</div>
+</section>
+
+<section class="card example">
+<h2>Worked example</h2>
+<p>Vikram, aged 34, earns a salary of &#8377;15,00,000. He invests &#8377;1,50,000 under 80C, pays &#8377;25,000 for health insurance (80D) and puts &#8377;50,000 into NPS under 80CCD(1B).</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Old regime</th><th>New regime</th></tr></thead>
+<tbody>
+<tr><td>Standard deduction</td><td>&#8377;50,000</td><td>&#8377;75,000</td></tr>
+<tr><td>Other deductions</td><td>&#8377;2,25,000</td><td>Not allowed</td></tr>
+<tr><td>Taxable income</td><td>&#8377;12,25,000</td><td>&#8377;14,25,000</td></tr>
+<tr><td>Tax on slabs</td><td>&#8377;1,80,000</td><td>&#8377;93,750</td></tr>
+<tr><td>Cess at 4%</td><td>&#8377;7,200</td><td>&#8377;3,750</td></tr>
+<tr><td><strong>Total tax</strong></td><td><strong>&#8377;1,87,200</strong></td><td><strong>&#8377;97,500</strong></td></tr>
+</tbody></table></div>
+<p>Even after claiming &#8377;2.25 lakh of deductions, Vikram pays &#8377;89,700 more under the old regime. The new regime is the better choice for him.</p>
+</section>
+
+<section class="prose">
+<h2>How the income tax calculator works</h2>
+<p>India has two income tax regimes for individuals. The new regime under Section 115BAC has lower rates but drops most deductions and exemptions. The old regime has higher rates but lets you claim deductions such as 80C, 80D, HRA and home loan interest. The new regime is the default, so if you want the old one you have to choose it when you file your return (salaried people can also tell their employer at the start of the year).</p>
+<h3>Step by step</h3>
+<p>For each regime the calculator subtracts the salaried standard deduction, adds any other income, and, for the old regime only, subtracts your deductions within their legal limits. It then applies the slab rates in the tables above to work out tax on slabs.</p>
+<p>Next comes the Section 87A rebate. Under the new regime, a resident whose taxable income is up to &#8377;12 lakh gets a rebate of up to &#8377;60,000, which wipes out their tax. Add the &#8377;75,000 standard deduction and a salary of up to &#8377;12.75 lakh is tax-free. Just above &#8377;12 lakh, marginal relief makes sure your tax is never more than the income above &#8377;12 lakh. Under the old regime, the rebate is up to &#8377;12,500 for taxable income up to &#8377;5 lakh.</p>
+<p>A surcharge applies on high incomes: 10% above &#8377;50 lakh, 15% above &#8377;1 crore, 25% above &#8377;2 crore and, under the old regime only, 37% above &#8377;5 crore. The new regime caps it at 25%. Marginal relief is applied here too. Finally, 4% health and education cess is added on tax plus surcharge.</p>
+<h3>Which regime should you pick?</h3>
+<p>The old regime only wins if your deductions are large. As a rough guide, at incomes of &#8377;15 to &#8377;20 lakh you typically need well over &#8377;4 lakh of deductions and exemptions (80C, 80D, HRA, home loan interest and NPS combined) before the old regime comes out ahead. Enter your own numbers above to see your break-even.</p>
+<h3>Which years this covers</h3>
+<p>These are the rates set by Budget 2025 for FY 2025-26. Budget 2026 left personal tax slabs unchanged, so they also apply for FY 2026-27, the first year under the new Income-tax Act, 2025, which renumbers sections but keeps these rates.</p>
+<h3>What this calculator leaves out</h3>
+<p>Capital gains taxed at special rates (such as on shares and equity mutual funds), lottery winnings and similar income have their own rates, and the 87A rebate does not apply to them. Employer NPS contributions, standard deduction on family pension and other special cases are also not modelled. Use the result as an estimate and confirm with a tax professional or the official Income Tax Department calculator before you file.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/calc.js" defer></script>
+</body>
+</html>

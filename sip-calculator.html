@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Calculator: Mutual Fund SIP Returns in Rupees</title>
+<meta name="description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.">
+<link rel="canonical" href="https://www.example.com/sip-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SIP Calculator: Mutual Fund SIP Returns in Rupees">
+<meta property="og:description" content="Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.">
+<meta property="og:url" content="https://www.example.com/sip-calculator.html">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6e56'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP Calculator: Mutual Fund SIP Returns in Rupees", "description": "Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a worked example in rupees.", "url": "https://www.example.com/sip-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body data-calc="sip">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>FinCalc India</a>
+<nav class="main" aria-label="Calculators"><a href="sip-calculator.html" aria-current="page">SIP</a><a href="lumpsum-calculator.html">Lumpsum</a><a href="home-loan-emi-calculator.html">Home loan EMI</a><a href="fd-calculator.html">FD</a><a href="income-tax-calculator.html">Income tax</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>SIP Calculator</h1>
+<p class="lead">See what a monthly SIP in a mutual fund could grow to, how much you put in, and how much comes from returns.</p>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="amt"><span>Monthly investment (&#8377;)</span><input type="number" id="amt" value="10000" min="500" max="200000" step="500" inputmode="decimal"></label>
+<input type="range" id="amt-r" value="10000" min="500" max="200000" step="500" aria-label="Monthly investment (&#8377;)">
+</div>
+<div class="field">
+<label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="12" min="1" max="30" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="12" min="1" max="30" step="0.1" aria-label="Expected return (% a year)">
+</div>
+<div class="field">
+<label for="years"><span>Time period (years)</span><input type="number" id="years" value="10" min="1" max="40" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="10" min="1" max="40" step="1" aria-label="Time period (years)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Total invested</dt><dd id="r-inv">&ndash;</dd><dt>Estimated returns</dt><dd id="r-gain">&ndash;</dd><dt>Future value</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+</div>
+</section>
+
+<section class="card example">
+<h2>Worked example</h2>
+<p>Priya invests &#8377;10,000 every month in an equity mutual fund for 10 years and expects 12% a year.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><td>Monthly rate (i)</td><td>12% &divide; 12 = 1% = 0.01</td></tr>
+<tr><td>Number of instalments (n)</td><td>10 &times; 12 = 120</td></tr>
+<tr><td>Future value</td><td>10,000 &times; [(1.01<sup>120</sup> &minus; 1) &divide; 0.01] &times; 1.01</td></tr>
+<tr><td>Total invested</td><td>&#8377;12,00,000</td></tr>
+<tr><td>Estimated returns</td><td>&#8377;11,23,391</td></tr>
+<tr><td><strong>Maturity value</strong></td><td><strong>&#8377;23,23,391</strong></td></tr>
+</tbody></table></div>
+<p>Almost half of Priya's final corpus comes from compounding rather than from her own money.</p>
+</section>
+
+<section class="prose">
+<h2>How the SIP calculator works</h2>
+<p>A Systematic Investment Plan (SIP) lets you invest a fixed amount in a mutual fund at regular intervals, usually every month. Each instalment buys units at that day's net asset value (NAV). Over time you build up units, and their value rises or falls with the market. This calculator estimates what those instalments could be worth at the end of your chosen period if the fund earns a steady annual return.</p>
+<h3>The formula</h3>
+<p>The calculator uses the standard future value of an annuity due:</p>
+<p><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
+<p>Here P is your monthly instalment, i is the monthly rate of return (the annual rate divided by 12 and by 100) and n is the total number of instalments. The final &times; (1 + i) term assumes you invest at the start of each month, so every instalment earns at least one month of return. That is how most Indian mutual fund SIP calculators work, so your figure should match the ones shown by fund houses.</p>
+<h3>Why small SIPs grow large</h3>
+<p>The money you invest in the first month compounds for the full period, while the last instalment barely grows. Because of this, the length of time matters more than the size of each instalment. Doubling your period from 10 to 20 years at 12% does not double your corpus; it more than quadruples it. Starting early is the single biggest lever you control.</p>
+<h3>Choosing an expected return</h3>
+<p>Mutual funds do not pay a fixed rate. Equity funds have historically delivered roughly 10% to 14% a year over long periods in India, with large swings in between. Debt funds usually return less but move less. Use a conservative figure, try a few rates, and treat the result as a range rather than a promise. Real returns also depend on the fund's expense ratio, exit loads and taxes.</p>
+<h3>Tax on SIP returns</h3>
+<p>Each SIP instalment is treated as a separate purchase with its own holding period. For equity funds, gains on units held over 12 months are long-term capital gains, taxed at 12.5% above &#8377;1.25 lakh of gains a year; shorter holdings are taxed at 20%. Debt fund gains are generally added to your income and taxed at your slab rate. This calculator shows pre-tax values.</p>
+<h3>Limitations</h3>
+<p>The result assumes the same return every year and the same instalment every month. Actual returns vary, and a step-up SIP, where you raise the instalment each year, will end with a larger corpus. Use the figure to plan, then review your progress at least once a year.</p>
+</section>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="sip-calculator.html">SIP calculator</a><a href="lumpsum-calculator.html">Lumpsum calculator</a><a href="home-loan-emi-calculator.html">Home loan EMI calculator</a><a href="fd-calculator.html">FD calculator</a><a href="income-tax-calculator.html">Income tax calculator</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide.</p>
+<p>&copy; 2026 FinCalc India</p>
+</div></footer>
+<script src="js/calc.js" defer></script>
+</body>
+</html>
