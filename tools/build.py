@@ -80,6 +80,7 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{THEME_COLOR}">
+<meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
