@@ -2,7 +2,7 @@
 
 Fast static website of Indian finance calculators. Plain HTML, CSS and JavaScript: no framework, no backend, no build step needed to run it.
 
-Live at https://bchoudhary1989-beep.github.io/finance-calculators/
+Live at https://niveshcalc.com/ (Cloudflare Pages, deployed from the `main` branch; every push to `main` redeploys it).
 
 ## Calculators
 
@@ -48,9 +48,9 @@ python3 tools/make_icons.py # only if you change the icons
 
 Each calculator page has two empty slots: `<div class="ad-slot" data-slot="below-result">` and `data-slot="in-content"`. They take no space while empty. After AdSense approval, paste the ad unit code inside them (in `ad_slot()` in `tools/build.py`), add the AdSense script to the page head, add `ads.txt` at the site root, and update `privacy.html`.
 
-## Moving to your own domain
+## Domain
 
-Change `DOMAIN` at the top of `tools/build.py` and rebuild. That updates canonical links, Open Graph URLs, the sitemap and robots.txt. Search engines only read `robots.txt` at a domain root, so it takes effect once you use your own domain.
+The site address is set by `DOMAIN` at the top of `tools/build.py` (now `https://niveshcalc.com`). Changing it and rebuilding updates canonical links, Open Graph URLs, the sitemap and robots.txt. `contact.html` is not rebuilt without `SITE_EMAIL`, so update its URLs by hand if the domain changes again.
 
 ## Rates used
 

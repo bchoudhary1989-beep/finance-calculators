@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from calculators import CALCS, CATEGORIES, COMING_SOON  # noqa: E402
 
 SITE_NAME = "FinCalc India"
-DOMAIN = "https://bchoudhary1989-beep.github.io/finance-calculators"   # no trailing slash
+DOMAIN = "https://niveshcalc.com"   # no trailing slash
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = date.today()
