@@ -25,6 +25,7 @@ Every calculator page has sliders and number boxes, instant results in Indian nu
 - `tools/make_icons.py`: makes the app icons and the social sharing image in `icons/` (needs Pillow).
 - `css/style.css`: shared styles, with light and dark colours.
 - `google3c001c587efbcab5.html`: Google Search Console verification. Keep it.
+- `ads.txt`: Google AdSense publisher record (pub-5225937731498824). Keep it.
 
 ## Commands
 
