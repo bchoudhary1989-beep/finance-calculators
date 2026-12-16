@@ -47,7 +47,7 @@ python3 tools/make_icons.py # only if you change the icons
 
 ## Ads
 
-Each calculator page has two empty slots: `<div class="ad-slot" data-slot="below-result">` and `data-slot="in-content"`. They take no space while empty. After AdSense approval, paste the ad unit code inside them (in `ad_slot()` in `tools/build.py`), add the AdSense script to the page head, add `ads.txt` at the site root, and update `privacy.html`.
+AdSense auto ads are on (publisher `ca-pub-5225937731498824`). The script is `ADSENSE` in `tools/build.py` and goes in the head of every built page except `404.html`; `contact.html` has it added by hand because the build skips that page without `SITE_EMAIL`. `ads.txt` is at the site root and `privacy.html` explains the ad cookies. Each calculator page also has two empty manual slots (`data-slot="below-result"` and `"in-content"`, see `ad_slot()`), not used while auto ads are on.
 
 ## Domain
 

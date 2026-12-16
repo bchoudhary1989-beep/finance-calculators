@@ -37,6 +37,8 @@ def ver(rel):
         return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
 REVIEWED = f"{TODAY.day} {TODAY.strftime('%B %Y')}"
 THEME_COLOR = "#0f6e56"
+# Google AdSense auto ads. Goes in the head of every page except 404.
+ADSENSE = '\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>'
 BY_SLUG = {c["slug"]: c for c in CALCS}
 CAT_NAME = dict(CATEGORIES)
 
@@ -68,7 +70,7 @@ def clean(path):
     return DOMAIN + "/" + (path[:-5] if path.endswith(".html") else path)
 
 
-def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
+def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=True):
     url = clean(path)
     nav = "".join(f'<a href="./#{k}">{v}</a>' for k, v in CATEGORIES)
     foot_calcs = "".join(f'<a href="{c["slug"]}">{c["name"]} calculator</a>' for c in CALCS)
@@ -104,7 +106,7 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False):
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 {THEME_INIT}
-<link rel="stylesheet" href="{ver('css/style.css')}">{ld}
+<link rel="stylesheet" href="{ver('css/style.css')}">{ld}{ADSENSE if ads else ''}
 </head>
 <body{f' data-calc="{calc}"' if calc else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -284,13 +286,15 @@ page("privacy.html", f"Privacy Policy | {SITE_NAME}",
 <h2>The short version</h2>
 <p>Our calculators run entirely in your browser. The amounts, rates and incomes you type are never sent to us or anyone else, and are gone when you close the page.</p>
 <h2>What we collect</h2>
-<p>We do not use analytics, advertising or tracking scripts, and we do not ask you to create an account. If you switch between light and dark mode, your choice is saved in your own browser's local storage so the site remembers it; it never leaves your device. Like any website, our hosting provider may keep standard server logs (such as IP address, browser type and the page requested) for security and to keep the site running. These logs are not used to identify you.</p>
+<p>We do not use analytics or tracking scripts of our own, and we do not ask you to create an account. If you switch between light and dark mode, your choice is saved in your own browser's local storage so the site remembers it; it never leaves your device. Like any website, our hosting provider may keep standard server logs (such as IP address, browser type and the page requested) for security and to keep the site running. These logs are not used to identify you.</p>
+<h2>Advertising and cookies</h2>
+<p>This site shows ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener" target="_blank">Google Ad Settings</a>. Learn more in <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">how Google uses data from sites that show its ads</a>. The numbers you type into our calculators are never shared with advertisers.</p>
 <h2>If you email us</h2>
 <p>If you contact us by email, we use your email address and message only to reply to you. We do not sell or share it, and we delete correspondence when it is no longer needed.</p>
 <h2>Links to other sites</h2>
 <p>We may link to other websites, such as official government pages. Their own privacy policies apply once you leave our site.</p>
 <h2>Changes</h2>
-<p>If we add analytics, advertising (such as Google AdSense) or any other service that collects data or uses cookies, we will update this page first and say what is collected, why, and how you can opt out.</p>
+<p>If we add analytics or any other service that collects data or uses cookies, we will update this page first and say what is collected, why, and how you can opt out.</p>
 <h2>Contact</h2>
 <p>Questions about privacy? Use our <a href="contact.html">contact page</a>.</p>
 </div>
@@ -312,7 +316,7 @@ page("terms.html", f"Terms of Use | {SITE_NAME}",
 <h2>Limitation of liability</h2>
 <p>To the extent the law allows, we are not liable for any loss or damage arising from your use of the site or from decisions you make based on its results. You use the site at your own risk.</p>
 <h2>Third-party links and ads</h2>
-<p>The site may link to other websites and may show advertising in future. We do not control and are not responsible for third-party content, products or services.</p>
+<p>The site may link to other websites and shows advertising from Google AdSense. We do not control and are not responsible for third-party content, products or services.</p>
 <h2>Changes</h2>
 <p>We may update these terms from time to time. The date at the top shows the latest version. These terms are governed by the laws of India.</p>
 <h2>Contact</h2>
@@ -340,7 +344,7 @@ page("disclaimer.html", f"Disclaimer | {SITE_NAME}",
 """)
 
 # ---------------------------------------------------------------- 404
-page("404.html", f"Page not found | {SITE_NAME}", "The page you were looking for could not be found.", body="""
+page("404.html", f"Page not found | {SITE_NAME}", "The page you were looking for could not be found.", ads=False, body="""
 <div class="prose"><h1>Page not found</h1><p>Sorry, that page does not exist. Try one of the calculators below.</p></div>
 <div class="grid">""" + "".join(tile(c["slug"]) for c in CALCS) + "</div>")
 
