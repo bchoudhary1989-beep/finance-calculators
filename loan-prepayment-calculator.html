@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan Prepayment Calculator: Interest Saved and Tenure Reduced", "description": "Free loan prepayment calculator for India. See how much interest you save with a lump-sum or extra monthly payment on a home loan, and how much earlier it ends.", "url": "https://niveshcalc.com/loan-prepayment-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it better to reduce EMI or tenure after a prepayment?", "acceptedAnswer": {"@type": "Answer", "text": "Reducing the tenure saves much more interest, because you keep paying the same EMI and clear the loan sooner. Reduce the EMI only if you need the extra monthly cash."}}, {"@type": "Question", "name": "When is the best time to prepay a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "As early as possible. In the first years most of your EMI goes to interest, so a prepayment then cuts the most future interest."}}, {"@type": "Question", "name": "Do banks charge for prepaying a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "Not on floating-rate home loans taken by individuals. Fixed-rate loans, and many car and personal loans, may have a prepayment or foreclosure fee."}}, {"@type": "Question", "name": "Should I prepay my loan or invest the money?", "acceptedAnswer": {"@type": "Answer", "text": "Prepaying gives a guaranteed return equal to your loan rate. Investing in equity may earn more but carries risk. Many people do both, and keep an emergency fund first."}}, {"@type": "Question", "name": "How small can a prepayment be?", "acceptedAnswer": {"@type": "Answer", "text": "Banks often set a minimum, such as one or a few EMIs. Even regular small extra payments add up: ₹5,000 a month extra on a ₹50 lakh, 20-year loan at 8.5% saves about ₹13.9 lakh."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://niveshcalc.com/#loans"}, {"@type": "ListItem", "position": 3, "name": "Loan prepayment calculator", "item": "https://niveshcalc.com/loan-prepayment-calculator"}]}</script>
@@ -72,6 +72,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Loan balance with and without prepayment</h2>
 <div class="legend"><span><i class="k1"></i>With prepayment</span><span><i class="k2"></i>Without prepayment</span></div>
@@ -84,6 +85,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Interest saved</strong> is the difference between the interest you would pay on the original schedule and the interest you pay with your prepayments. <strong>Loan ends earlier by</strong> shows how much sooner you become debt-free, or, if you chose to reduce the EMI, your new EMI.</p>
@@ -96,6 +99,7 @@
 <div class="scroll"><table><tbody><tr><td>Balance after 12 EMIs</td><td>&#8377;49,00,489</td></tr><tr><td>Balance after prepayment</td><td>&#8377;44,00,489</td></tr><tr><td>Interest without prepaying</td><td>&#8377;54,13,879</td></tr><tr><td><strong>Keep EMI, cut tenure</strong></td><td>Loan ends 4 years early; interest saved <strong>&#8377;16,03,691</strong></td></tr><tr><td>Keep tenure, cut EMI</td><td>EMI falls to &#8377;38,964; interest saved &#8377;5,09,408</td></tr></tbody></table></div>
 <p>One payment of &#8377;5 lakh saves &#8377;16 lakh of interest if they keep paying the same EMI. Paying just &#8377;5,000 extra every month instead would save about &#8377;13.9 lakh and end the loan 4 years and 5 months early.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p>The calculator runs your loan month by month. Each month, interest is charged on the balance (balance &times; annual rate &divide; 12), the EMI pays that interest and reduces the principal, and any prepayment comes straight off the principal.</p>
@@ -121,7 +125,7 @@
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="car-personal-loan-emi-calculator.html"><h3>Car and personal loan EMI calculator</h3><p>EMI and total interest for car and personal loans.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
 </section>
-<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -130,6 +134,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

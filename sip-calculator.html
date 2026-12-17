@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP Calculator: Mutual Fund SIP Returns in Rupees", "description": "Free SIP calculator for India. Find the future value of a monthly mutual fund SIP, total invested and estimated returns, with a yearly table and worked example.", "url": "https://niveshcalc.com/sip-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the SIP return guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mutual fund returns depend on the market and change every year. The calculator assumes a steady return so you can plan, but the real value of your investment can be higher or lower, and can fall in some years."}}, {"@type": "Question", "name": "What return should I use for an equity SIP?", "acceptedAnswer": {"@type": "Answer", "text": "Many people use 10% to 12% a year for a diversified equity fund held for 10 years or more. Use a lower figure, such as 8%, for a cautious plan, and 6% to 7% for debt funds."}}, {"@type": "Question", "name": "Why does my fund's app show a different value?", "acceptedAnswer": {"@type": "Answer", "text": "Your app uses the actual NAV on each SIP date, so returns vary month to month. This calculator uses one fixed rate. Over long periods the two are usually close if you enter your fund's actual annualised return (XIRR)."}}, {"@type": "Question", "name": "Can I change or stop my SIP later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most funds let you pause, stop, increase or decrease a SIP at any time without a penalty, though an exit load may apply if you redeem units within a year. ELSS units have a three-year lock-in."}}, {"@type": "Question", "name": "Which is better, SIP or lumpsum?", "acceptedAnswer": {"@type": "Answer", "text": "If you earn monthly, a SIP fits your cash flow and spreads your buying across market ups and downs. If you already have a large sum, a lumpsum stays invested longer. Our lumpsum calculator lets you compare the two."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "SIP calculator", "item": "https://niveshcalc.com/sip-calculator"}]}</script>
@@ -63,6 +63,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>How your SIP grows each year</h2>
 <div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
@@ -75,6 +76,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Total invested</strong> is simply your instalment times the number of months: the money that leaves your bank account. <strong>Estimated returns</strong> is what the market adds on top, and <strong>future value</strong> is the two together, before tax.</p>
@@ -87,6 +90,7 @@
 <div class="scroll"><table><tbody><tr><td>Monthly rate (i)</td><td>12% &divide; 12 = 1% = 0.01</td></tr><tr><td>Number of instalments (n)</td><td>10 &times; 12 = 120</td></tr><tr><td>Future value</td><td>10,000 &times; [(1.01<sup>120</sup> &minus; 1) &divide; 0.01] &times; 1.01</td></tr><tr><td>Total invested</td><td>&#8377;12,00,000</td></tr><tr><td>Estimated returns</td><td>&#8377;11,23,391</td></tr><tr><td><strong>Maturity value</strong></td><td><strong>&#8377;23,23,391</strong></td></tr></tbody></table></div>
 <p>Almost half of Priya's final corpus comes from compounding rather than from her own money. If she kept going for 20 years, the same SIP would grow to about &#8377;99.9 lakh.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p class="formula"><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
@@ -113,7 +117,7 @@
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a></div>
 </section>
-<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -122,6 +126,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

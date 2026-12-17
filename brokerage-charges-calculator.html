@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades", "description": "Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.", "url": "https://niveshcalc.com/brokerage-charges-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is STT on options now?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%."}}, {"@type": "Question", "name": "What is STT on futures?", "acceptedAnswer": {"@type": "Answer", "text": "0.05% of the sell value, from 1 April 2026. It was 0.02% before."}}, {"@type": "Question", "name": "Is stamp duty charged on both buy and sell?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures."}}, {"@type": "Question", "name": "Why is GST charged on a trade?", "acceptedAnswer": {"@type": "Answer", "text": "GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty."}}, {"@type": "Question", "name": "What is a DP charge?", "acceptedAnswer": {"@type": "Answer", "text": "Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Brokerage and charges calculator", "item": "https://niveshcalc.com/brokerage-charges-calculator"}]}</script>
@@ -74,6 +74,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Where the charges go</h2>
 <div class="legend"><span><i class="k2"></i>Charge</span></div>
@@ -86,6 +87,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Total charges</strong> is everything you pay besides the price of the shares. <strong>Net profit or loss</strong> is what actually reaches your account. <strong>Points to break even</strong> is how far the price must move in your favour before you make any money.</p>
@@ -98,6 +101,7 @@
 <div class="scroll"><table><tbody><tr><td>Turnover</td><td>1,00,000 + 1,01,000 = &#8377;2,01,000</td></tr><tr><td>Brokerage</td><td>&#8377;20 + &#8377;20 = &#8377;40</td></tr><tr><td>STT (0.025% of sell)</td><td>&#8377;25.25</td></tr><tr><td>Exchange charge + SEBI fee</td><td>&#8377;6.17 + &#8377;0.20</td></tr><tr><td>GST (18%)</td><td>&#8377;8.35</td></tr><tr><td>Stamp duty (0.003% of buy)</td><td>&#8377;3.00</td></tr><tr><td><strong>Total charges</strong></td><td><strong>&#8377;82.97</strong></td></tr><tr><td>Net profit</td><td>&#8377;1,000 &minus; &#8377;82.97 = &#8377;917.03</td></tr></tbody></table></div>
 <p>Charges take about 8% of Ritu's profit. She needs the price to move 0.83 points just to break even.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <div class="scroll"><table>
@@ -139,6 +143,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

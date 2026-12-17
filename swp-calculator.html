@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SWP Calculator: Systematic Withdrawal Plan for Monthly Income", "description": "Free SWP calculator for India. See how long your mutual fund corpus lasts with a fixed monthly withdrawal, what you take out in total and what is left.", "url": "https://niveshcalc.com/swp-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a safe withdrawal rate for an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single safe figure. Many planners suggest starting with 4% to 5% of your corpus a year, and raising it gradually with inflation, so the corpus can last 25 to 30 years."}}, {"@type": "Question", "name": "Is SWP better than a monthly FD payout?", "acceptedAnswer": {"@type": "Answer", "text": "It can be more tax-efficient, because only the gain part of each withdrawal is taxed. But an FD's return is fixed while an SWP depends on the market, so it carries more risk."}}, {"@type": "Question", "name": "How is SWP taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Each withdrawal is treated as a sale of units. Only the gain is taxed: for equity funds, 12.5% on long-term gains above ₹1.25 lakh a year and 20% on short-term gains; for most debt funds, at your slab rate."}}, {"@type": "Question", "name": "Can I change or stop an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can change the amount, date or frequency, or stop it, by giving the fund house a few days' notice."}}, {"@type": "Question", "name": "What happens if the market falls?", "acceptedAnswer": {"@type": "Answer", "text": "The fund sells more units to pay the same amount, so your corpus falls faster. Keeping one to three years of withdrawals in a low-risk fund helps you avoid selling equity at a low."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "SWP calculator", "item": "https://niveshcalc.com/swp-calculator"}]}</script>
@@ -67,6 +67,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Withdrawn so far and balance left</h2>
 <div class="legend"><span><i class="k1"></i>Withdrawn so far</span><span><i class="k2"></i>Balance left</span></div>
@@ -79,6 +80,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Total withdrawn</strong> is the income you receive. <strong>Value left at the end</strong> is what stays invested after the last withdrawal. If the line below the results says your money runs out, the withdrawal is too high for that return and period.</p>
@@ -91,6 +94,7 @@
 <div class="scroll"><table><tbody><tr><td>Monthly return (i)</td><td>8% &divide; 12 = 0.667%</td></tr><tr><td>Withdrawals</td><td>30,000 &times; 240 months = &#8377;72,00,000</td></tr><tr><td><strong>Balance left after 20 years</strong></td><td><strong>&#8377;69,63,401</strong></td></tr></tbody></table></div>
 <p>He takes out &#8377;72 lakh and still has about &#8377;69.6 lakh left, because his withdrawals of 7.2% a year are below the 8% his money earns. At &#8377;50,000 a month the same corpus runs out in under 14 years.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p class="formula"><strong>Balance after n months = C &times; (1 + i)<sup>n</sup> &minus; W &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i]</strong></p>
@@ -115,7 +119,7 @@
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
 </section>
-<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -124,6 +128,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>
