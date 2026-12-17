@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Income Tax Calculator FY 2026-27: Old vs New Regime", "description": "Compare tax under the old and new regime for FY 2025-26 and FY 2026-27. Includes the Rs 12 lakh rebate, Rs 75,000 standard deduction and a worked example.", "url": "https://niveshcalc.com/income-tax-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is income up to ₹12 lakh tax-free in the new regime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for residents. Taxable income up to ₹12 lakh gets a full rebate under Section 87A. With the ₹75,000 standard deduction, a salary of up to ₹12.75 lakh pays no tax. The rebate does not cover special-rate income such as capital gains."}}, {"@type": "Question", "name": "Which regime is better for me?", "acceptedAnswer": {"@type": "Answer", "text": "The new regime is better for most people unless their deductions and exemptions are large. Enter your salary and deductions above to compare the two directly."}}, {"@type": "Question", "name": "Can salaried people switch regimes every year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Salaried individuals without business income can choose the old or new regime each year when filing the return. People with business income can switch back to the old regime only once."}}, {"@type": "Question", "name": "Are HRA and 80C allowed under the new regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. The new regime does not allow HRA exemption, 80C, 80D or home loan interest on a self-occupied house. It does allow the ₹75,000 standard deduction and the employer's NPS contribution."}}, {"@type": "Question", "name": "Did Budget 2026 change the tax slabs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Budget 2026 kept the personal income tax slabs and rebate the same, so the FY 2025-26 rates also apply for FY 2026-27."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://niveshcalc.com/#tax"}, {"@type": "ListItem", "position": 3, "name": "Income tax calculator", "item": "https://niveshcalc.com/income-tax-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="tax">
+<body data-calc="tax" data-cat="tax">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#tax">Tax</a> &rsaquo; Income tax</p>
 <h1>Income Tax Calculator: Old vs New Regime</h1>
 <p class="lead">Compare your tax under both regimes for FY 2025-26 and FY 2026-27 (AY 2026-27 and AY 2027-28), and see which one saves you more.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field"><label for="salary"><span>Gross salary (&#8377; a year)<span class="hint">Before any deductions</span></span><input type="number" id="salary" value="1500000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="other"><span>Other income (&#8377;)<span class="hint">Interest, rent and similar income taxed at slab rates</span></span><input type="number" id="other" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="age"><span>Your age</span><select id="age"><option value="0" selected>Below 60</option><option value="1">60 to 79</option><option value="2">80 or above</option></select></label></div><p class="note"><strong>Old regime deductions</strong> (ignored under the new regime)</p><div class="field"><label for="d80c"><span>Section 80C (&#8377;)<span class="hint">PPF, ELSS, EPF, life insurance, principal. Max &#8377;1,50,000</span></span><input type="number" id="d80c" value="150000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="d80d"><span>Section 80D (&#8377;)<span class="hint">Health insurance premiums</span></span><input type="number" id="d80d" value="25000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="hra"><span>HRA exemption (&#8377;)<span class="hint">Exempt part of house rent allowance</span></span><input type="number" id="hra" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="hli"><span>Home loan interest (&#8377;)<span class="hint">Self-occupied, Section 24(b). Max &#8377;2,00,000</span></span><input type="number" id="hli" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="dother"><span>Other deductions (&#8377;)<span class="hint">80CCD(1B) NPS, 80E, 80G, 80TTA and so on</span></span><input type="number" id="dother" value="50000" min="0" step="1000" inputmode="numeric" data-money></label></div>
@@ -136,7 +138,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="loans" href="home-loan-emi-calculator.html"><span class="ico" aria-hidden="true">&#127968;</span><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" data-cat="investment" href="ppf-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="fd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
 </section>
 <p class="disclaimer">Rates checked on 14 December 2026 for FY 2025-26 and FY 2026-27. We recheck after every Union Budget, each February. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -147,6 +149,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

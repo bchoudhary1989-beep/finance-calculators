@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SWP Calculator: Systematic Withdrawal Plan for Monthly Income", "description": "Free SWP calculator for India. See how long your mutual fund corpus lasts with a fixed monthly withdrawal, what you take out in total and what is left.", "url": "https://niveshcalc.com/swp-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a safe withdrawal rate for an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single safe figure. Many planners suggest starting with 4% to 5% of your corpus a year, and raising it gradually with inflation, so the corpus can last 25 to 30 years."}}, {"@type": "Question", "name": "Is SWP better than a monthly FD payout?", "acceptedAnswer": {"@type": "Answer", "text": "It can be more tax-efficient, because only the gain part of each withdrawal is taxed. But an FD's return is fixed while an SWP depends on the market, so it carries more risk."}}, {"@type": "Question", "name": "How is SWP taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Each withdrawal is treated as a sale of units. Only the gain is taxed: for equity funds, 12.5% on long-term gains above ₹1.25 lakh a year and 20% on short-term gains; for most debt funds, at your slab rate."}}, {"@type": "Question", "name": "Can I change or stop an SWP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can change the amount, date or frequency, or stop it, by giving the fund house a few days' notice."}}, {"@type": "Question", "name": "What happens if the market falls?", "acceptedAnswer": {"@type": "Answer", "text": "The fund sells more units to pay the same amount, so your corpus falls faster. Keeping one to three years of withdrawals in a low-risk fund helps you avoid selling equity at a low."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "SWP calculator", "item": "https://niveshcalc.com/swp-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="swp">
+<body data-calc="swp" data-cat="investment">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; SWP</p>
 <h1>SWP Calculator</h1>
 <p class="lead">Plan a regular monthly income from a mutual fund and see how long your money lasts.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -117,7 +119,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="retirement-calculator.html"><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="investment" href="retirement-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>Retirement calculator</h3><p>Corpus you need to retire, and the SIP to get there.</p></a><a class="card tile" data-cat="investment" href="lumpsum-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="fd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
 </section>
 <p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -128,6 +130,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

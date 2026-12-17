@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retirement Calculator India: Corpus Needed and Monthly SIP", "description": "Free retirement calculator for India. Find the corpus you need to retire, adjusted for inflation, and the monthly SIP that gets you there, with a year-by-year plan.", "url": "https://niveshcalc.com/retirement-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money do I need to retire in India?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your expenses, age and assumptions. As a rough guide, many planners aim for 25 to 35 times your yearly expenses at the time you retire. This calculator gives a figure based on your own numbers."}}, {"@type": "Question", "name": "What inflation rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "6% is a common long-term assumption for India. If you expect high medical or lifestyle costs, use 7%. A higher figure gives a safer plan."}}, {"@type": "Question", "name": "Why is the corpus so large?", "acceptedAnswer": {"@type": "Answer", "text": "Inflation. At 6%, prices roughly double every 12 years, so ₹50,000 a month today becomes almost ₹2.9 lakh a month in 30 years. The corpus must pay that, rising every year, for your whole retirement."}}, {"@type": "Question", "name": "Should I count EPF and PPF in my savings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you will keep them for retirement. Enter their current balance as savings already invested. The calculator grows them at your pre-retirement return, so lower that rate if most of your savings are in EPF or PPF."}}, {"@type": "Question", "name": "What if I can't afford the SIP it shows?", "acceptedAnswer": {"@type": "Answer", "text": "Start with what you can and raise it by 10% every year as your income grows. Retiring a few years later or planning for lower expenses also cuts the SIP sharply."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "Retirement calculator", "item": "https://niveshcalc.com/retirement-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="retire">
+<body data-calc="retire" data-cat="investment">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Retirement</p>
 <h1>Retirement Corpus Calculator</h1>
 <p class="lead">Find out how much money you need on the day you retire, and how much to invest every month to get there.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -129,7 +131,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="swp-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" data-cat="investment" href="ppf-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="lumpsum-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a></div>
 </section>
 <p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -140,6 +142,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

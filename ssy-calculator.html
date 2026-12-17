@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sukanya Samriddhi Yojana Calculator: SSY Maturity at 8.2%", "description": "Free Sukanya Samriddhi Yojana (SSY) calculator at the current 8.2% rate. Find your daughter's SSY maturity amount, interest and year-by-year balance.", "url": "https://niveshcalc.com/ssy-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the current Sukanya Samriddhi interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "8.2% a year, compounded yearly, for October to December 2026. The government reviews it every quarter, and the new rate applies to the whole balance."}}, {"@type": "Question", "name": "How much can I deposit in SSY?", "acceptedAnswer": {"@type": "Answer", "text": "At least ₹250 and at most ₹1,50,000 in a financial year, for 15 years from the date the account is opened."}}, {"@type": "Question", "name": "When does an SSY account mature?", "acceptedAnswer": {"@type": "Answer", "text": "21 years after it is opened. Deposits are needed only for the first 15 years; the balance keeps earning interest until maturity."}}, {"@type": "Question", "name": "Is the SSY maturity amount tax-free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The interest and maturity amount are fully tax-free. Deposits also qualify for the ₹1.5 lakh deduction under the old tax regime."}}, {"@type": "Question", "name": "Can I withdraw from SSY before maturity?", "acceptedAnswer": {"@type": "Answer", "text": "You can withdraw up to 50% of the previous year's balance once the girl turns 18 or passes class 10, for her education. The account can be closed early for her marriage after 18."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "Sukanya Samriddhi (SSY) calculator", "item": "https://niveshcalc.com/ssy-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="ssy">
+<body data-calc="ssy" data-cat="investment">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Sukanya Samriddhi (SSY)</p>
 <h1>Sukanya Samriddhi Yojana (SSY) Calculator</h1>
 <p class="lead">See what a Sukanya Samriddhi account for your daughter will be worth when it matures, and how much tax-free interest it earns.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -117,7 +119,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="rd-calculator.html"><h3>RD calculator</h3><p>Maturity value of a bank or post office recurring deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="investment" href="ppf-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="rd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>RD calculator</h3><p>Maturity value of a bank or post office recurring deposit.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="fd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a></div>
 </section>
 <p class="disclaimer">Rate checked on 14 December 2026: 8.2% for October to December 2026. We update it each quarter when the government announces new rates. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -128,6 +130,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

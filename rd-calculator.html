@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)", "description": "Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.", "url": "https://niveshcalc.com/rd-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the post office RD interest rate now?", "acceptedAnswer": {"@type": "Answer", "text": "6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at."}}, {"@type": "Question", "name": "How is RD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use."}}, {"@type": "Question", "name": "Is RD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens."}}, {"@type": "Question", "name": "What if I miss an RD instalment?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months."}}, {"@type": "Question", "name": "Can I close an RD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "RD calculator", "item": "https://niveshcalc.com/rd-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="rd">
+<body data-calc="rd" data-cat="investment">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; RD</p>
 <h1>RD Calculator</h1>
 <p class="lead">See what a monthly recurring deposit at a bank or post office will be worth at maturity, and how much interest it earns.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -115,7 +117,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="ssy-calculator.html"><h3>Sukanya Samriddhi (SSY) calculator</h3><p>Maturity value of a Sukanya Samriddhi account for a girl child.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="investment" href="fd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="ppf-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="ssy-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>Sukanya Samriddhi (SSY) calculator</h3><p>Maturity value of a Sukanya Samriddhi account for a girl child.</p></a></div>
 </section>
 <p class="disclaimer">Rates checked on 14 December 2026. Post office rates are set every quarter; we update them when they change. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -126,6 +128,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

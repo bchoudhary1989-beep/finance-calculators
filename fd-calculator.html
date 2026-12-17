@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FD Calculator: Fixed Deposit Maturity and Interest in Rupees", "description": "Free FD calculator for India. Find the maturity value and interest on a bank fixed deposit with quarterly or other compounding, with a yearly table and worked example.", "url": "https://niveshcalc.com/fd-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often do banks compound FD interest?", "acceptedAnswer": {"@type": "Answer", "text": "Most Indian banks compound FD interest every quarter. Some small finance banks and NBFCs compound monthly or yearly, so check your bank's terms and change the compounding option to match."}}, {"@type": "Question", "name": "Is FD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FD interest is added to your income and taxed at your slab rate every year, even in a cumulative FD where you receive it only at maturity."}}, {"@type": "Question", "name": "When does the bank deduct TDS on an FD?", "acceptedAnswer": {"@type": "Answer", "text": "Banks deduct 10% TDS when your FD interest from that bank crosses ₹50,000 in a financial year, or ₹1,00,000 for senior citizens. If your income is below the taxable limit, submit Form 15G or 15H."}}, {"@type": "Question", "name": "Is my FD safe if the bank fails?", "acceptedAnswer": {"@type": "Answer", "text": "DICGC insures deposits up to ₹5 lakh per depositor in each bank, including interest. Amounts above that are not insured, so spread large sums across banks."}}, {"@type": "Question", "name": "What happens if I break my FD early?", "acceptedAnswer": {"@type": "Answer", "text": "You usually get the rate for the period the money actually stayed, minus a penalty of around 0.5% to 1%. Tax-saving five-year FDs cannot be broken early."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "FD calculator", "item": "https://niveshcalc.com/fd-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="fd">
+<body data-calc="fd" data-cat="investment">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; FD</p>
 <h1>FD Calculator</h1>
 <p class="lead">Find out what your fixed deposit will be worth on maturity, and how much interest it earns.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -114,7 +116,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="investment" href="ppf-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="lumpsum-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="tax" href="income-tax-calculator.html"><span class="ico" aria-hidden="true">&#129534;</span><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a></div>
 </section>
 <p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -125,6 +127,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>
