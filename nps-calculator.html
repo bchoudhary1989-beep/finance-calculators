@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NPS Calculator: National Pension System Corpus, Lump Sum and Pension", "description": "Free NPS calculator for India. Find your NPS corpus at 60, the lump sum you can take (up to 80%), the tax-free part, and your monthly pension from the annuity.", "url": "https://niveshcalc.com/nps-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much NPS can I withdraw at 60?", "acceptedAnswer": {"@type": "Answer", "text": "Non-government subscribers can take up to 80% of the corpus as a lump sum and must buy an annuity with at least 20%. If the corpus is ₹8 lakh or less, you can withdraw all of it."}}, {"@type": "Question", "name": "Is the NPS lump sum tax-free?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 60% of the corpus is tax-free. If you take more, the amount above 60% is taxed at your slab rate in the year you receive it."}}, {"@type": "Question", "name": "How is NPS pension calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The part of your corpus that buys an annuity is multiplied by the annuity rate the insurer offers. For example, ₹50 lakh at 6% pays ₹3 lakh a year, or ₹25,000 a month, which is taxed as income."}}, {"@type": "Question", "name": "What return does NPS give?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how much you put in equity and on your fund manager. Over long periods, equity schemes have usually earned more than bond schemes, and a mixed portfolio is often estimated at 9% to 11% a year. Past returns are no guarantee."}}, {"@type": "Question", "name": "Can I continue NPS after 60?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can defer your exit and keep contributing or stay invested until 85, and take the lump sum in instalments."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "NPS calculator", "item": "https://niveshcalc.com/nps-calculator"}]}</script>
@@ -76,6 +76,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Your NPS corpus by age</h2>
 <div class="legend"><span><i class="k1"></i>Contributed</span><span><i class="k2"></i>Returns</span></div>
@@ -88,6 +89,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Corpus at exit</strong> is your estimated NPS balance when you leave. <strong>Lump sum you take</strong> is paid out at once; <strong>put into annuity</strong> buys a pension, and <strong>monthly pension</strong> is what that annuity pays. Pension is taxed as income each year.</p>
@@ -100,6 +103,7 @@
 <div class="scroll"><table><tbody><tr><td>Total contributed</td><td>10,000 &times; 360 = &#8377;36,00,000</td></tr><tr><td>Corpus at 60</td><td>&#8377;2,27,93,253</td></tr><tr><td>Lump sum (60%), all tax-free</td><td>&#8377;1,36,75,952</td></tr><tr><td>Annuity (40%)</td><td>&#8377;91,17,301</td></tr><tr><td><strong>Monthly pension</strong></td><td><strong>91,17,301 &times; 6% &divide; 12 = &#8377;45,587</strong></td></tr></tbody></table></div>
 <p>If Sanjay took the full 80% instead, he would get &#8377;1.82 crore as a lump sum, of which &#8377;45.6 lakh above the 60% tax-free limit is taxed at his slab rate, and a pension of about &#8377;22,793 a month.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p class="formula"><strong>Corpus = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
@@ -134,6 +138,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Capital Gains Tax Calculator FY 2026-27: STCG and LTCG on Shares, MF, Property", "description": "Free capital gains tax calculator for FY 2026-27. Find STCG and LTCG tax on shares, equity and debt mutual funds, property and gold, with the ₹1.25 lakh exemption.", "url": "https://niveshcalc.com/capital-gains-tax-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the LTCG tax on shares in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "12.5% on long-term gains above ₹1.25 lakh a year, for listed shares and equity mutual funds held more than 12 months. Budget 2026 left this unchanged for FY 2026-27."}}, {"@type": "Question", "name": "What is the STCG tax rate on shares?", "acceptedAnswer": {"@type": "Answer", "text": "20% plus 4% cess on listed shares and equity mutual funds sold within 12 months, when STT is paid."}}, {"@type": "Question", "name": "How are debt mutual funds taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Units bought on or after 1 April 2023 are taxed at your slab rate however long you hold them. There is no long-term benefit."}}, {"@type": "Question", "name": "Is indexation still available on property?", "acceptedAnswer": {"@type": "Answer", "text": "Not in general. Long-term gains on property are taxed at 12.5% without indexation. For property bought before 23 July 2024, resident individuals can choose 20% with indexation if that gives lower tax."}}, {"@type": "Question", "name": "Can I use the 87A rebate against capital gains?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Section 87A rebate does not cover tax on special-rate capital gains such as STCG under 111A or LTCG under 112A."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://niveshcalc.com/#tax"}, {"@type": "ListItem", "position": 3, "name": "Capital gains tax calculator", "item": "https://niveshcalc.com/capital-gains-tax-calculator"}]}</script>
@@ -58,6 +58,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Tax if short-term vs long-term</h2>
 <div class="legend"><span><i class="k1"></i>Long-term</span><span><i class="k2"></i>Short-term</span></div>
@@ -70,6 +71,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Capital gain</strong> is your profit after selling costs. <strong>Type and rate</strong> shows whether it counts as short-term or long-term and the tax rate that applies. <strong>Tax payable</strong> includes 4% cess, and <strong>money you keep</strong> is the sale value minus expenses and tax.</p>
@@ -82,6 +85,7 @@
 <div class="scroll"><table><tbody><tr><td>Capital gain</td><td>5,00,000 &minus; 3,00,000 = &#8377;2,00,000</td></tr><tr><td>Type</td><td>Long-term (held more than 12 months)</td></tr><tr><td>Exemption</td><td>&#8377;1,25,000</td></tr><tr><td>Taxable gain</td><td>&#8377;75,000</td></tr><tr><td>Tax at 12.5% + 4% cess</td><td>9,375 + 375 = <strong>&#8377;9,750</strong></td></tr></tbody></table></div>
 <p>Had she sold within 12 months, the whole &#8377;2 lakh would be taxed at 20%, about &#8377;41,600 with cess. Waiting past a year saves her &#8377;31,850.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <div class="scroll"><table>
@@ -123,6 +127,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

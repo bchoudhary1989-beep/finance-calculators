@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retirement Calculator India: Corpus Needed and Monthly SIP", "description": "Free retirement calculator for India. Find the corpus you need to retire, adjusted for inflation, and the monthly SIP that gets you there, with a year-by-year plan.", "url": "https://niveshcalc.com/retirement-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money do I need to retire in India?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your expenses, age and assumptions. As a rough guide, many planners aim for 25 to 35 times your yearly expenses at the time you retire. This calculator gives a figure based on your own numbers."}}, {"@type": "Question", "name": "What inflation rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "6% is a common long-term assumption for India. If you expect high medical or lifestyle costs, use 7%. A higher figure gives a safer plan."}}, {"@type": "Question", "name": "Why is the corpus so large?", "acceptedAnswer": {"@type": "Answer", "text": "Inflation. At 6%, prices roughly double every 12 years, so ₹50,000 a month today becomes almost ₹2.9 lakh a month in 30 years. The corpus must pay that, rising every year, for your whole retirement."}}, {"@type": "Question", "name": "Should I count EPF and PPF in my savings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you will keep them for retirement. Enter their current balance as savings already invested. The calculator grows them at your pre-retirement return, so lower that rate if most of your savings are in EPF or PPF."}}, {"@type": "Question", "name": "What if I can't afford the SIP it shows?", "acceptedAnswer": {"@type": "Answer", "text": "Start with what you can and raise it by 10% every year as your income grows. Retiring a few years later or planning for lower expenses also cuts the SIP sharply."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "Retirement calculator", "item": "https://niveshcalc.com/retirement-calculator"}]}</script>
@@ -79,6 +79,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Your retirement corpus by age</h2>
 <div class="legend"><span><i class="k1"></i>Saving years</span><span><i class="k2"></i>Retired years</span></div>
@@ -91,6 +92,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Monthly expenses at retirement</strong> is your current lifestyle priced in future rupees. <strong>Corpus needed</strong> is the amount you should have on your retirement day. <strong>Monthly SIP needed</strong> is what to invest from now on, on top of your existing savings.</p>
@@ -103,6 +106,7 @@
 <div class="scroll"><table><tbody><tr><td>Monthly expenses at 60</td><td>50,000 &times; 1.06<sup>30</sup> = &#8377;2,87,175</td></tr><tr><td>Corpus needed at 60</td><td>&#8377;7,71,48,478 (about &#8377;7.7 crore)</td></tr><tr><td>&#8377;5 lakh grows to</td><td>5,00,000 &times; 1.12<sup>30</sup> = &#8377;1,49,79,961</td></tr><tr><td>Gap to fill</td><td>&#8377;6,21,68,517</td></tr><tr><td><strong>Monthly SIP needed</strong></td><td><strong>&#8377;17,612</strong></td></tr></tbody></table></div>
 <p>The corpus looks huge because &#8377;50,000 today will cost almost &#8377;2.9 lakh a month in 30 years. Starting at 40 instead of 30 would need roughly three times the monthly SIP.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p class="formula"><strong>Corpus = E &times; [1 &minus; ((1 + g) &divide; (1 + r))<sup>n</sup>] &divide; (r &minus; g) &times; (1 + r)</strong></p>
@@ -127,7 +131,7 @@
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" href="swp-calculator.html"><h3>SWP calculator</h3><p>How long a corpus lasts with monthly withdrawals.</p></a><a class="card tile" href="ppf-calculator.html"><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" href="lumpsum-calculator.html"><h3>Lumpsum calculator</h3><p>How a one-time investment grows with compounding.</p></a></div>
 </section>
-<p class="disclaimer">Last reviewed: 14 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
@@ -136,6 +140,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

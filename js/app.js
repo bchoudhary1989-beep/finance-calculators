@@ -32,6 +32,28 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
+  // ---------------------------------------------------------------- phone result bar
+  // On small screens the result card sits below the inputs. While it is out of view below,
+  // a bar at the bottom shows the main result; tapping it scrolls to the full result.
+  (function () {
+    var card = document.querySelector('.calc .results'), big = card && (card.querySelector('.big') || card.querySelector('.verdict'));
+    if (!big || !('IntersectionObserver' in window)) return;
+    var dt = big.previousElementSibling, peek = document.createElement('button');
+    peek.type = 'button'; peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true'); peek.tabIndex = -1;
+    peek.innerHTML = '<span></span><strong></strong>';
+    if (dt && dt.tagName === 'DT') peek.firstChild.textContent = dt.textContent;
+    else { peek.removeChild(peek.firstChild); peek.classList.add('text'); }
+    function sync() { peek.lastChild.textContent = big.textContent; }
+    new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true });
+    sync();
+    peek.addEventListener('click', function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    document.body.appendChild(peek);
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      peek.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top > 0);
+    }, { threshold: 0.35 }).observe(card);
+  })();
+
   // ---------------------------------------------------------------- chart (plain SVG, no library)
   // series: [{ cls: 's1', values: [...] }]. Bars are stacked. opts.lines draws lines instead.
   function chart(labels, series, opts) {

@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=baf8ae5b">
+<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)", "description": "Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.", "url": "https://niveshcalc.com/rd-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the post office RD interest rate now?", "acceptedAnswer": {"@type": "Answer", "text": "6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at."}}, {"@type": "Question", "name": "How is RD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use."}}, {"@type": "Question", "name": "Is RD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens."}}, {"@type": "Question", "name": "What if I miss an RD instalment?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months."}}, {"@type": "Question", "name": "Can I close an RD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "RD calculator", "item": "https://niveshcalc.com/rd-calculator"}]}</script>
@@ -63,6 +63,7 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
+<div class="duo">
 <section class="card chart">
 <h2>Your RD balance each year</h2>
 <div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
@@ -75,6 +76,8 @@
 <tbody id="tbl"></tbody>
 </table></div>
 </section>
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 <p><strong>Maturity value</strong> is what you get back at the end of the term. <strong>Total interest</strong> is the part the bank or post office adds. Interest on an RD is taxable at your slab rate, so the amount you keep after tax is a little lower.</p>
@@ -87,6 +90,7 @@
 <div class="scroll"><table><tbody><tr><td>Quarterly rate</td><td>6.7% &divide; 4 = 1.675%</td></tr><tr><td>First instalment after 60 months (20 quarters)</td><td>5,000 &times; 1.01675<sup>20</sup> = &#8377;6,970</td></tr><tr><td>Last instalment after 1 month</td><td>5,000 &times; 1.01675<sup>1/3</sup> = &#8377;5,028</td></tr><tr><td>Total deposited</td><td>5,000 &times; 60 = &#8377;3,00,000</td></tr><tr><td><strong>Maturity value (all 60 added up)</strong></td><td><strong>&#8377;3,56,829</strong></td></tr></tbody></table></div>
 <p>Arjun earns &#8377;56,829 in interest. India Post's own table shows the same figure, rounded to &#8377;3,56,830.</p>
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 <p class="formula"><strong>M = &Sigma; P &times; (1 + r/4)<sup>4 &times; t</sup></strong></p>
@@ -122,6 +126,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=81bf2570" defer></script>
+<script src="js/app.js?v=5de7a369" defer></script>
 </body>
 </html>

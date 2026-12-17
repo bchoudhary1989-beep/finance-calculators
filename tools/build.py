@@ -169,12 +169,15 @@ def calc_page(c):
 {c['results']}
 </section>
 {ad_slot("below-result")}
+<div class="duo">
 <section class="card chart">
 <h2>{c['chart']}</h2>
 <div class="legend">{legend}</div>
 <div id="chart"></div>
 </section>
 {table}
+</div>
+<div class="duo">
 <section class="card">
 <h2>How to read the result</h2>
 {c['read']}
@@ -183,6 +186,7 @@ def calc_page(c):
 <h2>Worked example</h2>
 {c['example']}
 </section>
+</div>
 <section class="prose">
 <h2>The formula</h2>
 {c['formula']}
