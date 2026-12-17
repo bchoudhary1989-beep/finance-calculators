@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HRA Exemption Calculator FY 2026-27: Tax-free House Rent Allowance", "description": "Free HRA calculator for FY 2026-27. Find how much of your house rent allowance is tax-free, with the new 50% list of 8 cities, including Bengaluru, Hyderabad and Pune.", "url": "https://niveshcalc.com/hra-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is HRA exemption calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It is the lowest of three amounts: the HRA you received, rent paid minus 10% of salary, and 50% of salary in the 8 listed cities or 40% elsewhere. Salary means basic pay plus DA that counts for retirement."}}, {"@type": "Question", "name": "Which cities get 50% HRA exemption from 2026?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026, Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All other cities get 40%."}}, {"@type": "Question", "name": "Can I claim HRA in the new tax regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. HRA exemption is available only under the old tax regime. Under the new regime, all your HRA is taxable."}}, {"@type": "Question", "name": "Can I claim HRA if I pay rent to my parents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if they own the house, you really pay the rent, and they show it as income in their tax return. Rent to a spouse is usually not accepted."}}, {"@type": "Question", "name": "Do I need my landlord's PAN for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the rent is more than ₹1 lakh in a year. Below that, rent receipts and the rental agreement are enough for most employers."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Tax", "item": "https://niveshcalc.com/#tax"}, {"@type": "ListItem", "position": 3, "name": "HRA exemption calculator", "item": "https://niveshcalc.com/hra-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="hra">
+<body data-calc="hra" data-cat="tax">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#tax">Tax</a> &rsaquo; HRA exemption</p>
 <h1>HRA Exemption Calculator</h1>
 <p class="lead">Find how much of the house rent allowance in your salary is tax-free, and how much is taxed.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field"><label for="basic"><span>Basic salary a month (&#8377;)</span><input type="number" id="basic" value="50000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="da"><span>Dearness allowance a month (&#8377;)<span class="hint">Only the part that counts for retirement benefits</span></span><input type="number" id="da" value="0" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="hrarec"><span>HRA received a month (&#8377;)</span><input type="number" id="hrarec" value="25000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="rent"><span>Rent paid a month (&#8377;)</span><input type="number" id="rent" value="20000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field"><label for="metro"><span>City you live in<span class="hint">Listed: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</span></span><select id="metro"><option value="1" selected>Listed city (50%)</option><option value="0">Other city (40%)</option></select></label></div>
@@ -110,7 +112,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="income-tax-calculator.html"><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="nps-calculator.html"><h3>NPS calculator</h3><p>NPS corpus, lump sum and monthly pension at 60.</p></a><a class="card tile" href="capital-gains-tax-calculator.html"><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="tax" href="income-tax-calculator.html"><span class="ico" aria-hidden="true">&#129534;</span><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a><a class="card tile" data-cat="loans" href="home-loan-emi-calculator.html"><span class="ico" aria-hidden="true">&#127968;</span><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" data-cat="investment" href="nps-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>NPS calculator</h3><p>NPS corpus, lump sum and monthly pension at 60.</p></a><a class="card tile" data-cat="tax" href="capital-gains-tax-calculator.html"><span class="ico" aria-hidden="true">&#129534;</span><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a></div>
 </section>
 <p class="disclaimer">Rules checked on 14 December 2026, including the 8 cities that get the 50% limit from 1 April 2026 under the Income-tax Rules, 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -121,6 +123,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Car Loan and Personal Loan EMI Calculator (Monthly EMI)", "description": "Free car loan and personal loan EMI calculator for India. Find your monthly EMI, total interest and a yearly repayment schedule for loans of 1 to 7 years.", "url": "https://niveshcalc.com/car-personal-loan-emi-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the EMI the same for car and personal loans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both use the same reducing-balance formula. The EMI differs only because personal loans usually carry a higher rate."}}, {"@type": "Question", "name": "What is a good interest rate for a car loan?", "acceptedAnswer": {"@type": "Answer", "text": "For a new car, banks commonly charge around 8.5% to 11% a year, depending on your credit score and the lender. Used-car loans cost more."}}, {"@type": "Question", "name": "Why is my personal loan rate higher?", "acceptedAnswer": {"@type": "Answer", "text": "A personal loan is unsecured, so the lender takes more risk. Rates commonly range from about 10.5% to 24% a year depending on your credit score, income and employer."}}, {"@type": "Question", "name": "Can I prepay a car or personal loan?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, but many lenders charge a foreclosure fee of around 2% to 5% on fixed-rate loans. Check your loan agreement before you prepay."}}, {"@type": "Question", "name": "Does a longer tenure save money?", "acceptedAnswer": {"@type": "Answer", "text": "No. A longer tenure lowers the monthly EMI but increases the total interest you pay. Pick the shortest tenure you can comfortably afford."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://niveshcalc.com/#loans"}, {"@type": "ListItem", "position": 3, "name": "Car and personal loan EMI calculator", "item": "https://niveshcalc.com/car-personal-loan-emi-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="emi">
+<body data-calc="emi" data-cat="loans">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#loans">Loans</a> &rsaquo; Car and personal loan EMI</p>
 <h1>Car Loan and Personal Loan EMI Calculator</h1>
 <p class="lead">Find the monthly EMI and total interest on a car loan or personal loan, with tenure in months.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field">
@@ -113,7 +115,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="home-loan-emi-calculator.html"><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" href="loan-prepayment-calculator.html"><h3>Loan prepayment calculator</h3><p>Interest and time you save by prepaying a loan.</p></a><a class="card tile" href="fd-calculator.html"><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" href="sip-calculator.html"><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="loans" href="home-loan-emi-calculator.html"><span class="ico" aria-hidden="true">&#127968;</span><h3>Home loan EMI calculator</h3><p>Monthly EMI, total interest and a yearly schedule.</p></a><a class="card tile" data-cat="loans" href="loan-prepayment-calculator.html"><span class="ico" aria-hidden="true">&#127968;</span><h3>Loan prepayment calculator</h3><p>Interest and time you save by prepaying a loan.</p></a><a class="card tile" data-cat="investment" href="fd-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" data-cat="investment" href="sip-calculator.html"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
 </section>
 <p class="disclaimer">Last reviewed: 17 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -124,6 +126,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>

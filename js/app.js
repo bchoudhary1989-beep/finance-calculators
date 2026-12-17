@@ -32,6 +32,20 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
+  // ---------------------------------------------------------------- coloured slider fill
+  // Sets --p (0-100%) on each slider so CSS can colour the part left of the thumb.
+  function fillRanges() {
+    var rs = document.querySelectorAll('input[type=range]');
+    for (var i = 0; i < rs.length; i++) {
+      var r = rs[i], lo = +r.min || 0, hi = +r.max || 100, v = +r.value;
+      r.style.setProperty('--p', (hi > lo ? Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) : 0) + '%');
+    }
+  }
+  document.addEventListener('input', fillRanges);
+  document.addEventListener('change', fillRanges);
+  window.addEventListener('load', fillRanges);
+  fillRanges();
+
   // ---------------------------------------------------------------- phone result bar
   // On small screens the result card sits below the inputs. While it is out of view below,
   // a bar at the bottom shows the main result; tapping it scrolls to the full result.

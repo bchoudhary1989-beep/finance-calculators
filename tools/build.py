@@ -41,6 +41,7 @@ THEME_COLOR = "#0f6e56"
 ADSENSE = '\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>'
 BY_SLUG = {c["slug"]: c for c in CALCS}
 CAT_NAME = dict(CATEGORIES)
+CAT_ICON = {"investment": "&#128200;", "loans": "&#127968;", "tax": "&#129534;", "trading": "&#128202;"}
 
 THEME_INIT = ("<script>try{var t=localStorage.getItem('theme');"
               "if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
@@ -70,7 +71,7 @@ def clean(path):
     return DOMAIN + "/" + (path[:-5] if path.endswith(".html") else path)
 
 
-def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=True):
+def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=True, cat=None):
     url = clean(path)
     nav = "".join(f'<a href="./#{k}">{v}</a>' for k, v in CATEGORIES)
     foot_calcs = "".join(f'<a href="{c["slug"]}">{c["name"]} calculator</a>' for c in CALCS)
@@ -108,7 +109,7 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=Tr
 {THEME_INIT}
 <link rel="stylesheet" href="{ver('css/style.css')}">{ld}{ADSENSE if ads else ''}
 </head>
-<body{f' data-calc="{calc}"' if calc else ''}>
+<body{f' data-calc="{calc}"' if calc else ''}{f' data-cat="{cat}"' if cat else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>{SITE_NAME}</a>
@@ -138,7 +139,7 @@ def ad_slot(name):
 
 def tile(slug):
     c = BY_SLUG[slug]
-    return f'<a class="card tile" href="{slug}"><h3>{c["name"]} calculator</h3><p>{c["tile"]}</p></a>'
+    return f'<a class="card tile" data-cat="{c["cat"]}" href="{slug}"><span class="ico" aria-hidden="true">{CAT_ICON[c["cat"]]}</span><h3>{c["name"]} calculator</h3><p>{c["tile"]}</p></a>'
 
 
 def calc_page(c):
@@ -159,9 +160,11 @@ def calc_page(c):
     related = "".join(tile(s) for s in c["related"])
     reviewed = c.get("reviewed", f"Last reviewed: {REVIEWED}.")
     body = f"""
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#{c['cat']}">{CAT_NAME[c['cat']]}</a> &rsaquo; {c['name']}</p>
 <h1>{c['h1']}</h1>
 <p class="lead">{c['lead']}</p>
+</div>
 <section class="calc">
 <div class="card">
 {c['inputs']}
@@ -218,7 +221,7 @@ def calc_page(c):
             {"@type": "ListItem", "position": 3, "name": html.unescape(c["name"]) + " calculator", "item": url}]},
     ]
     assert len(c["faqs"]) == 5, c["slug"] + " needs 5 FAQs"
-    page(c["slug"], c["title"], c["desc"], body, calc=c["calc"], schemas=schemas, scripts=True)
+    page(c["slug"], c["title"], c["desc"], body, calc=c["calc"], schemas=schemas, scripts=True, cat=c["cat"])
 
 
 for c in CALCS:
@@ -230,8 +233,8 @@ def home_sections():
     out = []
     for key, label in CATEGORIES:
         tiles = "".join(tile(c["slug"]) for c in CALCS if c["cat"] == key)
-        soon = "".join(f'<div class="card tile soon"><h3>{n}</h3><p>Coming soon</p></div>' for n in COMING_SOON.get(key, []))
-        out.append(f'<section id="{key}">\n<h2>{label} calculators</h2>\n<div class="grid">{tiles}{soon}</div>\n</section>')
+        soon = "".join(f'<div class="card tile soon" data-cat="{key}"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span><h3>{n}</h3><p>Coming soon</p></div>' for n in COMING_SOON.get(key, []))
+        out.append(f'<section id="{key}" data-cat="{key}">\n<h2 class="cat-h"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span>{label} calculators</h2>\n<div class="grid">{tiles}{soon}</div>\n</section>')
     return "\n".join(out)
 
 
@@ -240,8 +243,10 @@ page("index.html",
      "Free Indian finance and trading calculators: SIP, PPF, FD, SWP, retirement, EMI, prepayment, income tax, capital gains, option P&L, brokerage, position size and F&O margin.",
      schemas=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": DOMAIN + "/",
                "inLanguage": "en-IN", "description": "Free Indian finance calculators."}], body=f"""
+<div class="hero">
 <h1>Free Indian finance calculators</h1>
 <p class="lead">Quick, accurate calculators for investing, loans, tax and trading, with every result in rupees. Nothing to sign up for, and your numbers never leave your device.</p>
+</div>
 {home_sections()}
 <section class="prose">
 <h2>Why use these calculators?</h2>

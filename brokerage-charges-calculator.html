@@ -26,13 +26,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=7d8c21ea">
+<link rel="stylesheet" href="css/style.css?v=53c15d62">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades", "description": "Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.", "url": "https://niveshcalc.com/brokerage-charges-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is STT on options now?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%."}}, {"@type": "Question", "name": "What is STT on futures?", "acceptedAnswer": {"@type": "Answer", "text": "0.05% of the sell value, from 1 April 2026. It was 0.02% before."}}, {"@type": "Question", "name": "Is stamp duty charged on both buy and sell?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures."}}, {"@type": "Question", "name": "Why is GST charged on a trade?", "acceptedAnswer": {"@type": "Answer", "text": "GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty."}}, {"@type": "Question", "name": "What is a DP charge?", "acceptedAnswer": {"@type": "Answer", "text": "Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Brokerage and charges calculator", "item": "https://niveshcalc.com/brokerage-charges-calculator"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
 </head>
-<body data-calc="charges">
+<body data-calc="charges" data-cat="trading">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
@@ -40,9 +40,11 @@
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
+<div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#trading">Trading</a> &rsaquo; Brokerage and charges</p>
 <h1>Brokerage and Charges Calculator</h1>
 <p class="lead">See every charge on a trade, from brokerage to STT and stamp duty, and what you really keep.</p>
+</div>
 <section class="calc">
 <div class="card">
 <div class="field"><label for="seg"><span>Segment</span><select id="seg"><option value="intraday" selected>Equity intraday</option><option value="delivery">Equity delivery</option><option value="futures">Futures</option><option value="options">Options (enter premiums)</option></select></label></div><div class="field">
@@ -132,7 +134,7 @@
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="grid"><a class="card tile" href="option-profit-loss-calculator.html"><h3>Option P&amp;L calculator</h3><p>Payoff, max profit, max loss and breakeven for up to 4 legs.</p></a><a class="card tile" href="position-size-calculator.html"><h3>Position size calculator</h3><p>How many shares or lots to buy for a fixed risk.</p></a><a class="card tile" href="capital-gains-tax-calculator.html"><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a><a class="card tile" href="fo-margin-calculator.html"><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a></div>
+<div class="grid"><a class="card tile" data-cat="trading" href="option-profit-loss-calculator.html"><span class="ico" aria-hidden="true">&#128202;</span><h3>Option P&amp;L calculator</h3><p>Payoff, max profit, max loss and breakeven for up to 4 legs.</p></a><a class="card tile" data-cat="trading" href="position-size-calculator.html"><span class="ico" aria-hidden="true">&#128202;</span><h3>Position size calculator</h3><p>How many shares or lots to buy for a fixed risk.</p></a><a class="card tile" data-cat="tax" href="capital-gains-tax-calculator.html"><span class="ico" aria-hidden="true">&#129534;</span><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a><a class="card tile" data-cat="trading" href="fo-margin-calculator.html"><span class="ico" aria-hidden="true">&#128202;</span><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a></div>
 </section>
 <p class="disclaimer">Rates checked on 14 December 2026: STT as revised from 1 April 2026, NSE transaction charges from 1 March 2026. We recheck after each Budget and exchange circular. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
 </div></main>
@@ -143,6 +145,6 @@
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
 <script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=5de7a369" defer></script>
+<script src="js/app.js?v=42f058be" defer></script>
 </body>
 </html>
