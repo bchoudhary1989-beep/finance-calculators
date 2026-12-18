@@ -22,7 +22,9 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from calculators import CALCS, CATEGORIES, COMING_SOON  # noqa: E402
+from calculators import CALCS, CATEGORIES, COMING_SOON, field, results  # noqa: E402
+import sip_pages as SP  # noqa: E402
+from sip_pages import SIP_PAGES  # noqa: E402
 
 SITE_NAME = "NiveshCalc"
 DOMAIN = "https://niveshcalc.com"   # no trailing slash
@@ -198,7 +200,7 @@ def calc_page(c):
 <section class="prose">
 {c['prose']}
 </section>
-<section class="prose faq">
+{c.get("more", "")}<section class="prose faq">
 <h2>Common questions</h2>
 {faqs}
 </section>
@@ -223,6 +225,161 @@ def calc_page(c):
     assert len(c["faqs"]) == 5, c["slug"] + " needs 5 FAQs"
     page(c["slug"], c["title"], c["desc"], body, calc=c["calc"], schemas=schemas, scripts=True, cat=c["cat"])
 
+# ---------------------------------------------------------------- Fixed-amount SIP pages
+def sip_tile(p):
+    return (f'<a class="card tile" data-cat="investment" href="{p["slug"]}"><span class="ico" aria-hidden="true">&#128176;</span>'
+            f'<h3>{SP.inr(p["amount"])} SIP returns</h3><p>{p["tile"]}</p></a>')
+
+
+def any_tile(slug):
+    return sip_tile(SIP_BY_SLUG[slug]) if slug in SIP_BY_SLUG else tile(slug)
+
+
+def sip_chips(current=None):
+    return '<div class="chips">' + "".join(
+        f'<a href="{p["slug"]}"{" aria-current=page" if p["slug"] == current else ""}>{SP.inr(p["amount"])} a month</a>'
+        for p in SIP_PAGES) + '</div>'
+
+
+def sip_svg(amount, rate=12):
+    """Static stacked bar chart: invested and returns after 5, 10, 15 and 20 years."""
+    W, H, L, Rr, T, B = 640, 300, 72, 10, 26, 30
+    vals = [(y, amount * 12 * y, SP.fv(amount, rate, y)) for y in SP.YEARS]
+    top = max(v for _, _, v in vals) * 1.05
+    pw, ph = W - L - Rr, H - T - B
+    step = pw / len(vals)
+    bw = step * .55
+    Y = lambda v: T + ph - ph * v / top  # noqa: E731
+    out = ['<g class="grid">']
+    for g in range(5):
+        gv = top * g / 4
+        out.append(f'<line x1="{L}" x2="{W - Rr}" y1="{Y(gv):.1f}" y2="{Y(gv):.1f}"/>'
+                   f'<text x="{L - 6}" y="{Y(gv) + 4:.1f}" text-anchor="end">{strip_tags(SP.short(gv)).replace(" lakh", " L").replace(" crore", " Cr")}</text>')
+    out.append('</g>')
+    for k, (y, inv, val) in enumerate(vals):
+        x = L + step * k + (step - bw) / 2
+        out.append(f'<rect class="s1" x="{x:.1f}" y="{Y(inv):.1f}" width="{bw:.1f}" height="{ph * inv / top:.1f}"><title>Invested: {strip_tags(SP.inr(inv))}</title></rect>')
+        out.append(f'<rect class="s2" x="{x:.1f}" y="{Y(val):.1f}" width="{bw:.1f}" height="{ph * (val - inv) / top:.1f}"><title>Returns: {strip_tags(SP.inr(val - inv))}</title></rect>')
+        out.append(f'<text class="v" x="{x + bw / 2:.1f}" y="{Y(val) - 7:.1f}" text-anchor="middle">{strip_tags(SP.short(val))}</text>')
+        out.append(f'<text x="{x + bw / 2:.1f}" y="{H - 8}" text-anchor="middle">{y} years</text>')
+    label = f"Value of a {strip_tags(SP.inr(amount))} monthly SIP at {rate}% after 5, 10, 15 and 20 years"
+    return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{"".join(out)}</svg>'
+
+
+def sip_page(p):
+    a, slug, url = p["amount"], p["slug"], clean(p["slug"])
+    amt = SP.inr(a)
+    matrix_head = "".join(f"<th>{r}%</th>" for r in SP.RATES)
+    matrix = "".join(
+        f'<tr><td>{y} yrs<br><span class="note">{SP.inr(a * 12 * y)} in</span></td>' +
+        "".join(f'<td{" class=hi" if r == 12 else ""}>{SP.inr(SP.fv(a, r, y))}</td>' for r in SP.RATES) + "</tr>"
+        for y in SP.YEARS)
+    stats = "".join(
+        f'<div class="stat"><span>{y} years</span><strong>{SP.short(SP.fv(a, 12, y))}</strong><small>{SP.inr(SP.fv(a, 12, y))}</small></div>'
+        for y in SP.YEARS)
+    miles = []
+    for t, name in [(1e5, "&#8377;1 lakh"), (5e5, "&#8377;5 lakh"), (1e6, "&#8377;10 lakh"), (2.5e6, "&#8377;25 lakh"), (5e6, "&#8377;50 lakh"), (1e7, "&#8377;1 crore")]:
+        m = SP.months_to(a, 12, t)
+        if 12 <= m <= 480:
+            miles.append(f"<tr><td>{name}</td><td>{SP.ym(m)}</td><td>{SP.inr(a * m)}</td></tr>")
+    intro_ex, ex_rows, ex_out = p["example"]
+    ex_body = "".join(f"<tr><td>{x}</td><td>{z}</td></tr>" for x, z in ex_rows)
+    sections = "".join(f"<h2>{h}</h2>\n{b}\n" for h, b in p["sections"])
+    faqs = "".join(f"<details><summary>{q}</summary><p>{x}</p></details>" for q, x in p["faqs"])
+    related = "".join(any_tile(s) for s in p["related"])
+    inputs = (field("amt", "Monthly investment (&#8377;)", a, 100, 200000, 100, money=True)
+              + field("rate", "Expected return (% a year)", 12, 1, 30, 0.1)
+              + field("years", "Time period (years)", 10, 1, 40, 1))
+    res = results([("Total invested", "r-inv", False), ("Estimated returns", "r-gain", False), ("Future value", "r-total", True)])
+    body = f"""
+<div class="hero">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; <a href="sip-calculator.html">SIP calculator</a> &rsaquo; {amt} SIP</p>
+<h1>{p['h1']}</h1>
+<p class="lead">{p['lead']}</p>
+</div>
+<div class="stats" aria-label="Value at 12% a year">{stats}</div>
+<p class="note stats-note">Values at an assumed 12% a year, before tax. Change the amount, rate or years below.</p>
+<section class="calc">
+<div class="card">
+{inputs}
+</div>
+{res}
+</section>
+{ad_slot("below-result")}
+<section class="prose">
+{p['intro']}
+</section>
+<div class="duo">
+<section class="card chart">
+<h2>{amt} a month at 12%: invested vs returns</h2>
+<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
+{sip_svg(a)}
+</section>
+<section class="card">
+<h2>{amt} SIP returns table</h2>
+<div class="scroll"><table class="matrix"><thead><tr><th>Period</th>{matrix_head}</tr></thead><tbody>{matrix}</tbody></table></div>
+<p class="note">Value at the end of each period for a {amt} SIP paid at the start of every month, at each yearly return. The 12% column is highlighted.</p>
+</section>
+</div>
+<div class="duo">
+<section class="card">
+<h2>How long to reach each milestone</h2>
+<div class="scroll"><table><thead><tr><th>Target</th><th>Time at 12%</th><th>You put in</th></tr></thead><tbody>{"".join(miles)}</tbody></table></div>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>{intro_ex}</p>
+<div class="scroll"><table><tbody>{ex_body}</tbody></table></div>
+<p>{ex_out}</p>
+</section>
+</div>
+<section class="prose">
+{sections}
+<h2>How these numbers are worked out</h2>
+<p class="formula"><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
+<p>P is the monthly SIP ({amt} here), i is the yearly return divided by 12 and by 100, and n is the number of months. The last &times; (1 + i) assumes you invest at the start of each month, as most fund house calculators do. Real returns vary from year to year and are not guaranteed; the table shows what a steady rate would give.</p>
+</section>
+{ad_slot("in-content")}
+<section>
+<h2>Returns for other SIP amounts</h2>
+{sip_chips(slug)}
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+{faqs}
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid">{related}</div>
+</section>
+<p class="disclaimer">Last reviewed: {REVIEWED}. Figures are estimates at steady rates of return, before tax, for learning and planning. Mutual fund investments are subject to market risks. This is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+"""
+    schemas = [
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": html.unescape(p["title"]), "description": html.unescape(p["desc"]),
+         "url": url, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(x)}}
+            for q, x in p["faqs"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Investment", "item": f"{DOMAIN}/#investment"},
+            {"@type": "ListItem", "position": 3, "name": "SIP calculator", "item": clean("sip-calculator.html")},
+            {"@type": "ListItem", "position": 4, "name": strip_tags(amt) + " SIP", "item": url}]},
+    ]
+    assert len(p["faqs"]) == 5, slug + " needs 5 FAQs"
+    page(slug, p["title"], p["desc"], body, calc="sip", schemas=schemas, scripts=True, cat="investment")
+
+
+SIP_BY_SLUG = {p["slug"]: p for p in SIP_PAGES}
+# Sanity check: Python maths must match the tested JavaScript (see tests/finance.test.js).
+assert round(SP.fv(5000, 12, 10)) == 1161695 and round(SP.fv(10000, 12, 10)) == 2323391
+BY_SLUG["sip-calculator.html"]["more"] = ('<section>\n<h2>SIP returns for popular amounts</h2>\n'
+                                         '<p>Tables for 5, 10, 15 and 20 years at 8% to 14%, with a write-up for each amount.</p>\n'
+                                         + sip_chips() + '\n</section>\n')
+for p in SIP_PAGES:
+    sip_page(p)
+
 
 for c in CALCS:
     calc_page(c)
@@ -234,7 +391,8 @@ def home_sections():
     for key, label in CATEGORIES:
         tiles = "".join(tile(c["slug"]) for c in CALCS if c["cat"] == key)
         soon = "".join(f'<div class="card tile soon" data-cat="{key}"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span><h3>{n}</h3><p>Coming soon</p></div>' for n in COMING_SOON.get(key, []))
-        out.append(f'<section id="{key}" data-cat="{key}">\n<h2 class="cat-h"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span>{label} calculators</h2>\n<div class="grid">{tiles}{soon}</div>\n</section>')
+        extra = ('\n<h3 class="sub-h">SIP returns by monthly amount</h3>\n' + sip_chips()) if key == "investment" else ""
+        out.append(f'<section id="{key}" data-cat="{key}">\n<h2 class="cat-h"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span>{label} calculators</h2>\n<div class="grid">{tiles}{soon}</div>{extra}\n</section>')
     return "\n".join(out)
 
 
@@ -358,7 +516,7 @@ page("404.html", f"Page not found | {SITE_NAME}", "The page you were looking for
 <div class="grid">""" + "".join(tile(c["slug"]) for c in CALCS) + "</div>")
 
 # ---------------------------------------------------------------- sitemap, robots, manifest
-urls = [""] + [c["slug"] for c in CALCS] + ["about.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html"]
+urls = [""] + [c["slug"] for c in CALCS] + [p["slug"] for p in SIP_PAGES] + ["about.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

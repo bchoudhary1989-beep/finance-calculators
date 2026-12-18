@@ -211,3 +211,20 @@ footer.site a,.crumbs a{color:var(--muted)}
 body:not([data-cat]) .hero{background:linear-gradient(120deg,#0f6e56,#1d4ed8 55%,#7c3aed)}
 .k1{background:var(--cat-2)}.chart .s1{fill:var(--cat-2)}.chart .l1{stroke:var(--cat-2)}
 [data-cat=trading]{--accent:#2563eb}
+/* Fixed-amount SIP pages: value strip, returns table highlight, amount chips */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+.stat{border-radius:14px;padding:12px 14px;color:#fff;background:linear-gradient(150deg,var(--cat),var(--cat-2));box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cat) 70%,transparent)}
+.stat:nth-child(2){filter:hue-rotate(-18deg)}.stat:nth-child(3){filter:hue-rotate(-36deg)}.stat:nth-child(4){background:linear-gradient(150deg,#d97706,#f59e0b)}
+.stat span,.stat small{display:block;font-size:.8rem;color:rgba(255,255,255,.88)}
+.stat strong{display:block;font-size:1.35rem;line-height:1.25;margin:2px 0}
+.stats-note{margin:0 0 16px}
+.matrix td.hi{background:var(--cat-soft);color:var(--cat-ink);font-weight:700}
+.matrix td .note{font-size:.75rem}
+.chart text.v{fill:var(--ink);font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.chips a{display:inline-block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;background:var(--cat-soft,#e7f5ef);color:var(--cat-ink);border:1px solid var(--cat-line,transparent)}
+.chips a:hover{background:var(--cat);color:#fff}
+.chips a[aria-current]{background:linear-gradient(135deg,var(--cat),var(--cat-2));color:#fff;border-color:transparent}
+.sub-h{font-size:1rem;margin:18px 0 4px;color:var(--cat-ink)}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}.stat strong{font-size:1.15rem}}
+@media(max-width:520px){.matrix{font-size:.76rem}.matrix th,.matrix td{padding:6px 3px}.matrix td .note{font-size:.68rem}}

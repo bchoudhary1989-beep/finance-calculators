@@ -21,6 +21,7 @@ Every calculator page has sliders and number boxes, instant results in Indian nu
 - `js/app.js`: reads the inputs, calls `finance.js`, draws the results, chart and table, and runs the dark mode switch.
 - `tests/finance.test.js`: unit tests that compare every calculator with known results.
 - `tools/calculators.py`: the content of every calculator page (inputs, example, formula, FAQs and so on).
+- `tools/sip_pages.py`: the fixed-amount SIP pages (₹500, ₹1,000, ₹2,000, ₹5,000 and ₹10,000 a month). Each has its own write-up and FAQs; the tables are worked out with the same maths as `sip()`. Add new ones a few a week, each with its own angle, never in bulk.
 - `tools/build.py`: the shared layout. Writes every `.html` page, `sitemap.xml`, `robots.txt` and `manifest.json`.
 - `tools/make_icons.py`: makes the app icons and the social sharing image in `icons/` (needs Pillow).
 - `css/style.css`: shared styles, with light and dark colours.

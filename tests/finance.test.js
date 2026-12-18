@@ -272,3 +272,15 @@ test('HRA: least of the three limits (worked example)', () => {
   assert.strictEqual(n.exempt, 240000);   // 40% of salary
   assert.strictEqual(n.limit, 'salary');
 });
+
+test('Fixed-amount SIP pages: table figures match sip()', () => {
+  // Same numbers tools/sip_pages.py prints on the ₹500 to ₹10,000 SIP pages.
+  assert.strictEqual(r(F.sip(500, 12, 20).value), 499574);
+  assert.strictEqual(r(F.sip(1000, 12, 5).value), 82486);
+  assert.strictEqual(r(F.sip(1000, 8, 5).value), 73967);
+  assert.strictEqual(r(F.sip(2000, 10, 15).value), 835849);
+  assert.strictEqual(r(F.sip(5000, 14, 20).value), 6581731);
+  assert.strictEqual(r(F.sip(10000, 12, 20).value), 9991479);
+  assert.strictEqual(r(F.rd(1000, 6.7, 60).value), 71366);
+  assert.strictEqual(r(F.stepUpSip(5000, 10, 12, 20).value), 9944358);
+});
