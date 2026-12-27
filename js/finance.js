@@ -353,8 +353,59 @@
              rentForFull: a + salary * 0.1 };
   }
 
+  // ---------------------------------------------------------------- Batch 5: gratuity, CAGR, inflation, goal planner
+  // Gratuity under the Code on Social Security, 2020 (in force from 21 November 2025).
+  // wages = basic + DA, plus the part of the other allowances that is above half of total pay (section 2(88)).
+  // A part year counts as a full year only if it is more than six months.
+  var GRATUITY_CAP = 2000000;
+  // o: { basic, allowances (both a month), years, months, type: 'regular' | 'fixed' | 'death' }
+  function gratuity(o) {
+    var basic = o.basic || 0, allow = o.allowances || 0, months = o.months || 0, yrs = o.years || 0;
+    var addBack = Math.max(allow - (basic + allow) / 2, 0), wages = basic + addBack;
+    var minYears = { regular: 5, fixed: 1, death: 0 }[o.type || 'regular'];
+    var counted = yrs + (months > 6 ? 1 : 0), eligible = yrs + months / 12 >= minYears;
+    var formula = wages * 15 / 26 * counted;
+    var payable = eligible ? Math.min(formula, GRATUITY_CAP) : 0;
+    return { wages: wages, addBack: addBack, counted: counted, eligible: eligible, minYears: minYears,
+             formula: formula, payable: payable, capped: eligible && formula > GRATUITY_CAP, perYear: wages * 15 / 26 };
+  }
+
+  // Compound annual growth rate between two values. years can be a fraction.
+  function cagr(start, end, years) {
+    if (!(start > 0) || !(end > 0) || !(years > 0)) return null;
+    var g = Math.pow(end / start, 1 / years) - 1, yearly = [];
+    for (var y = 1; y <= Math.ceil(years); y++) yearly.push({ year: Math.min(y, years), value: start * Math.pow(1 + g, Math.min(y, years)) });
+    return { cagr: g * 100, absolute: (end / start - 1) * 100, multiple: end / start, gain: end - start,
+             doubling: g > 0 ? Math.log(2) / Math.log(1 + g) : Infinity, yearly: yearly };
+  }
+
+  // What today's amount will cost later, and what the same cash will still buy.
+  function inflation(amount, ratePct, years) {
+    var f = 1 + ratePct / 100, yearly = [];
+    for (var y = 1; y <= years; y++) yearly.push({ year: y, cost: amount * Math.pow(f, y), buys: amount / Math.pow(f, y) });
+    var k = Math.pow(f, years);
+    return { cost: amount * k, extra: amount * k - amount, buys: amount / k, lostPct: (1 - 1 / k) * 100, yearly: yearly };
+  }
+
+  // Monthly SIP needed for a goal priced in today's rupees. Savings already set aside grow at the same monthly
+  // rate as the SIP. stepPct raises the SIP once a year.
+  // o: { costToday, inflationPct, years, ratePct, savings, stepPct }
+  function goal(o) {
+    var target = o.costToday * Math.pow(1 + (o.inflationPct || 0) / 100, o.years), i = o.ratePct / 1200;
+    var grow = Math.pow(1 + i, o.years * 12), saved = (o.savings || 0) * grow, gap = Math.max(target - saved, 0);
+    var per = stepUpSip(1, o.stepPct || 0, o.ratePct, o.years), first = gap / per.value, flat = gap / sip(1, o.ratePct, o.years).value;
+    var plan = stepUpSip(first, o.stepPct || 0, o.ratePct, o.years);
+    var yearly = plan.yearly.map(function (y) {
+      return { year: y.year, monthly: y.monthly, invested: (o.savings || 0) + y.invested,
+               value: y.value + (o.savings || 0) * Math.pow(1 + i, y.year * 12) };
+    });
+    return { target: target, savingsFV: saved, gap: gap, sip: first, flatSip: flat, lumpsum: gap / grow,
+             invested: (o.savings || 0) + plan.invested, yearly: yearly };
+  }
+
   return { sip: sip, lumpsum: lumpsum, emiAmount: emiAmount, loan: loan, fd: fd, ppf: ppf, swp: swp,
            retirement: retirement, incomeTax: incomeTax, optionPnl: optionPnl, tradeCharges: tradeCharges,
            CHARGE_RATES: CHARGE_RATES, positionSize: positionSize, foMargin: foMargin, capitalGains: capitalGains,
-           CG_RULES: CG_RULES, rd: rd, stepUpSip: stepUpSip, ssy: ssy, nps: nps, NPS_RULES: NPS_RULES, hra: hra };
+           CG_RULES: CG_RULES, rd: rd, stepUpSip: stepUpSip, ssy: ssy, nps: nps, NPS_RULES: NPS_RULES, hra: hra,
+           gratuity: gratuity, GRATUITY_CAP: GRATUITY_CAP, cagr: cagr, inflation: inflation, goal: goal };
 });

@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=3f8c7b07">
+<link rel="stylesheet" href="css/style.css?v=c96e7960">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brokerage Calculator: STT, GST, Stamp Duty and Charges on Trades", "description": "Free brokerage and charges calculator for NSE equity, intraday, futures and options. See STT, exchange fees, SEBI fee, GST, stamp duty and your net profit.", "url": "https://niveshcalc.com/brokerage-charges-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is STT on options now?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%."}}, {"@type": "Question", "name": "What is STT on futures?", "acceptedAnswer": {"@type": "Answer", "text": "0.05% of the sell value, from 1 April 2026. It was 0.02% before."}}, {"@type": "Question", "name": "Is stamp duty charged on both buy and sell?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures."}}, {"@type": "Question", "name": "Why is GST charged on a trade?", "acceptedAnswer": {"@type": "Answer", "text": "GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty."}}, {"@type": "Question", "name": "What is a DP charge?", "acceptedAnswer": {"@type": "Answer", "text": "Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Trading", "item": "https://niveshcalc.com/#trading"}, {"@type": "ListItem", "position": 3, "name": "Brokerage and charges calculator", "item": "https://niveshcalc.com/brokerage-charges-calculator"}]}</script>
@@ -36,7 +36,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
-<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<nav class="main" aria-label="Main"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax and salary</a><a href="./#trading">Trading</a><a href="guides">Guides</a></nav>
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
@@ -75,7 +75,6 @@
 <div class="legend"><span><i class="k1"></i>Charges</span><span><i class="k2"></i>Gross profit</span></div>
 </div>
 </section>
-<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
 <div class="duo">
 <section class="card chart">
 <h2>Where the charges go</h2>
@@ -117,7 +116,6 @@
 </tbody></table></div>
 <p>Turnover is buy value plus sell value. Brokerage is charged per executed order, as the lower of the flat amount and the percentage you enter. Points to break even is total charges divided by quantity: how far the price must move in your favour just to cover costs.</p>
 </section>
-<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>The charges on every trade in India</h2>
 <p>Besides brokerage, every trade on an Indian exchange carries statutory charges set by the government, SEBI, the exchange and the states. Your contract note lists them all. This calculator uses the NSE rates in force today, so you can see the real cost of a trade before you place it.</p>
@@ -132,19 +130,25 @@
 <h2>Common questions</h2>
 <details><summary>What is STT on options now?</summary><p>From 1 April 2026, STT on options is 0.15% of the premium on the sell side, and 0.15% of the intrinsic value when a bought option is exercised. Budget 2026 raised it from 0.1% and 0.125%.</p></details><details><summary>What is STT on futures?</summary><p>0.05% of the sell value, from 1 April 2026. It was 0.02% before.</p></details><details><summary>Is stamp duty charged on both buy and sell?</summary><p>No. Stamp duty is charged only on the buy side: 0.015% for delivery, 0.003% for intraday and options, and 0.002% for futures.</p></details><details><summary>Why is GST charged on a trade?</summary><p>GST of 18% applies to services: brokerage, the exchange's transaction charge and the SEBI fee. It is not charged on STT or stamp duty.</p></details><details><summary>What is a DP charge?</summary><p>Your depository participant charges a flat fee, often around ₹13 to ₹20 per stock, each time you sell shares from your demat account on delivery. It doesn't apply to intraday or F&O.</p></details>
 </section>
+<!-- related -->
+<section>
+<h2>Guides on this topic</h2>
+<div class="grid"><a class="card tile" data-cat="trading" href="what-fo-trading-really-costs"><span class="ico" aria-hidden="true">&#128202;</span><h3>What F&amp;O trading really costs</h3><p>Charges in points per trade, and the win rate you need to cover them.</p></a></div>
+</section>
 <section>
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" data-cat="trading" href="option-profit-loss-calculator"><span class="ico" aria-hidden="true">&#128202;</span><h3>Option P&amp;L calculator</h3><p>Payoff, max profit, max loss and breakeven for up to 4 legs.</p></a><a class="card tile" data-cat="trading" href="position-size-calculator"><span class="ico" aria-hidden="true">&#128202;</span><h3>Position size calculator</h3><p>How many shares or lots to buy for a fixed risk.</p></a><a class="card tile" data-cat="tax" href="capital-gains-tax-calculator"><span class="ico" aria-hidden="true">&#129534;</span><h3>Capital gains tax calculator</h3><p>STCG and LTCG tax on shares, mutual funds, property and gold.</p></a><a class="card tile" data-cat="trading" href="fo-margin-calculator"><span class="ico" aria-hidden="true">&#128202;</span><h3>F&amp;O margin calculator</h3><p>Rough margin needed for futures and option selling.</p></a></div>
 </section>
-<p class="disclaimer">Rates checked on 14 December 2026: STT as revised from 1 April 2026, NSE transaction charges from 1 March 2026. We recheck after each Budget and exchange circular. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer">Disclaimer</a>.</p>
+<p class="disclaimer">Page updated 18 December 2026. Rates checked on 14 December 2026: STT as revised from 1 April 2026, NSE transaction charges from 1 March 2026. We recheck after each Budget and exchange circular. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="how-we-check">How we check our figures</a> &middot; <a href="disclaimer">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="about">About</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
-<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a></nav>
+<nav aria-label="Site"><a href="about">About</a><a href="how-we-check">How we check</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a><a href="goal-planner-calculator">Goal planner calculator</a><a href="cagr-calculator">CAGR calculator</a><a href="inflation-calculator">Inflation calculator</a><a href="gratuity-calculator">Gratuity calculator</a></nav>
+<nav aria-label="Guides"><a href="repo-rate-hike-home-loan-emi">Repo rate at 6%: what it does to your EMI</a><a href="old-vs-new-tax-regime-break-even">Old or new tax regime: the break-even</a><a href="prepay-home-loan-or-invest">Prepay the home loan or invest?</a><a href="real-return-after-tax-and-inflation">Is your FD beating inflation?</a><a href="what-fo-trading-really-costs">What F&amp;O trading really costs</a><a href="sip-returns-table">SIP returns table: ₹500 to ₹10,000</a></nav>
 <p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer">Read the disclaimer</a>.</p>
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
-<script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=42f058be" defer></script>
+<script src="js/finance.js?v=8f1490ce" defer></script>
+<script src="js/app.js?v=271ac94e" defer></script>
 </body>
 </html>

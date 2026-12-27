@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=3f8c7b07">
+<link rel="stylesheet" href="css/style.css?v=c96e7960">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home Loan EMI Calculator: Monthly EMI, Interest and Schedule", "description": "Free home loan EMI calculator for India. Find your monthly EMI, total interest and a year-by-year repayment schedule, with a chart and worked example in rupees.", "url": "https://niveshcalc.com/home-loan-emi-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is home loan EMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Banks use the formula EMI = P × r × (1 + r)^n ÷ [(1 + r)^n − 1], where P is the loan, r the monthly rate and n the number of months. The interest is charged each month on the balance still outstanding."}}, {"@type": "Question", "name": "Should I choose a longer tenure for a lower EMI?", "acceptedAnswer": {"@type": "Answer", "text": "A longer tenure lowers the EMI but raises total interest a lot. A common approach is to take a tenure whose EMI you can afford comfortably, then prepay whenever you have spare money."}}, {"@type": "Question", "name": "Does my EMI change when the repo rate changes?", "acceptedAnswer": {"@type": "Answer", "text": "For a floating-rate loan, the rate changes after your bank's reset date. Banks usually keep the EMI the same and change the tenure, but you can ask them to change the EMI instead."}}, {"@type": "Question", "name": "Is there a penalty for prepaying a home loan?", "acceptedAnswer": {"@type": "Answer", "text": "No, not on a floating-rate home loan taken by an individual. Fixed-rate loans may carry a prepayment charge; check your loan agreement."}}, {"@type": "Question", "name": "How much home loan can I get on my salary?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders usually keep all your EMIs under about 40% to 50% of your monthly take-home pay. Enter the EMI you can afford and adjust the loan amount until the EMI matches."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Loans", "item": "https://niveshcalc.com/#loans"}, {"@type": "ListItem", "position": 3, "name": "Home loan EMI calculator", "item": "https://niveshcalc.com/home-loan-emi-calculator"}]}</script>
@@ -36,7 +36,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
-<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<nav class="main" aria-label="Main"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax and salary</a><a href="./#trading">Trading</a><a href="guides">Guides</a></nav>
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
@@ -64,7 +64,6 @@
 <div class="legend"><span><i class="k1"></i>Principal</span><span><i class="k2"></i>Interest</span></div>
 </div>
 </section>
-<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
 <div class="duo">
 <section class="card chart">
 <h2>Principal and interest paid each year</h2>
@@ -98,14 +97,13 @@
 <p class="formula"><strong>EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; [(1 + r)<sup>n</sup> &minus; 1]</strong></p>
 <p>P is the loan amount, r is the monthly interest rate (the annual rate divided by 12 and by 100) and n is the number of monthly instalments. The yearly table is built by charging each month's interest on the balance still outstanding and treating the rest of the EMI as principal repaid. This is the monthly reducing balance method Indian banks use.</p>
 </section>
-<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>How the home loan EMI calculator works</h2>
 <p>An EMI, or equated monthly instalment, is the fixed amount you pay your lender every month until the loan is repaid. Each EMI has two parts: interest on the balance still outstanding, and a repayment of principal. The EMI stays the same, but the mix changes over time. Early on, most of it is interest. Towards the end, most of it reduces the principal.</p>
 <h3>What changes your EMI</h3>
 <p>Three things drive the EMI: the amount, the rate and the tenure. A longer tenure lowers the EMI but sharply raises total interest. On &#8377;50 lakh at 8.5%, a 30-year loan cuts the EMI to about &#8377;38,446 but pushes total interest above &#8377;88 lakh. A shorter tenure does the opposite. Even a 0.25% lower rate saves a meaningful sum over 20 years, so it is worth negotiating or switching lenders when rates fall.</p>
 <h3>Floating rates and prepayment</h3>
-<p>Most Indian home loans are floating rate and linked to an external benchmark such as the RBI repo rate. When the rate changes, your lender usually adjusts the tenure and keeps the EMI the same, though you can ask to change the EMI instead. Banks cannot charge a prepayment penalty on floating-rate home loans taken by individuals, so part-prepaying in the early years is one of the most effective ways to cut total interest.</p>
+<p>Most Indian home loans are floating rate and linked to an external benchmark such as the RBI repo rate. The RBI raised the repo rate from 5.25% to 6% between October and December 2026, so many EMIs are being reset now; our <a href="repo-rate-hike-home-loan-emi">guide to the rate rise</a> shows the cost of each choice. When the rate changes, your lender usually adjusts the tenure and keeps the EMI the same, though you can ask to change the EMI instead. Banks cannot charge a prepayment penalty on floating-rate home loans taken by individuals, so part-prepaying in the early years is one of the most effective ways to cut total interest.</p>
 <h3>Tax benefits</h3>
 <p>Under the old tax regime, you can claim up to &#8377;2 lakh a year on interest for a self-occupied home under Section 24(b), and principal repayment counts toward the &#8377;1.5 lakh Section 80C limit. The new regime does not allow these deductions for a self-occupied home. Our <a href="income-tax-calculator">income tax calculator</a> shows which regime works better for you.</p>
 <h3>Before you borrow</h3>
@@ -115,19 +113,29 @@
 <h2>Common questions</h2>
 <details><summary>How is home loan EMI calculated?</summary><p>Banks use the formula EMI = P × r × (1 + r)^n ÷ [(1 + r)^n − 1], where P is the loan, r the monthly rate and n the number of months. The interest is charged each month on the balance still outstanding.</p></details><details><summary>Should I choose a longer tenure for a lower EMI?</summary><p>A longer tenure lowers the EMI but raises total interest a lot. A common approach is to take a tenure whose EMI you can afford comfortably, then prepay whenever you have spare money.</p></details><details><summary>Does my EMI change when the repo rate changes?</summary><p>For a floating-rate loan, the rate changes after your bank's reset date. Banks usually keep the EMI the same and change the tenure, but you can ask them to change the EMI instead.</p></details><details><summary>Is there a penalty for prepaying a home loan?</summary><p>No, not on a floating-rate home loan taken by an individual. Fixed-rate loans may carry a prepayment charge; check your loan agreement.</p></details><details><summary>How much home loan can I get on my salary?</summary><p>Lenders usually keep all your EMIs under about 40% to 50% of your monthly take-home pay. Enter the EMI you can afford and adjust the loan amount until the EMI matches.</p></details>
 </section>
+<section class="prose sources">
+<h2>Sources</h2>
+<ul><li><a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12529&amp;Mode=0" rel="noopener" target="_blank">RBI: Reset of floating interest rate on EMI-based personal loans</a></li><li><a href="https://taxguru.in/rbi/rbi-raises-repo-rate-6-percent-december-2026-mpc-meeting.html" rel="noopener" target="_blank">RBI policy of 4 December 2026, repo rate raised to 6% (report by TaxGuru)</a></li></ul>
+</section>
+<!-- related -->
+<section>
+<h2>Guides on this topic</h2>
+<div class="grid"><a class="card tile" data-cat="loans" href="repo-rate-hike-home-loan-emi"><span class="ico" aria-hidden="true">&#127968;</span><h3>Repo rate at 6%: what it does to your EMI</h3><p>Higher EMI or longer loan? What the 2026 rate rise costs, by years left.</p></a><a class="card tile" data-cat="loans" href="prepay-home-loan-or-invest"><span class="ico" aria-hidden="true">&#9878;&#65039;</span><h3>Prepay the home loan or invest?</h3><p>The return your investment must beat, after tax, before investing wins.</p></a></div>
+</section>
 <section>
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" data-cat="loans" href="loan-prepayment-calculator"><span class="ico" aria-hidden="true">&#127968;</span><h3>Loan prepayment calculator</h3><p>Interest and time you save by prepaying a loan.</p></a><a class="card tile" data-cat="loans" href="car-personal-loan-emi-calculator"><span class="ico" aria-hidden="true">&#127968;</span><h3>Car and personal loan EMI calculator</h3><p>EMI and total interest for car and personal loans.</p></a><a class="card tile" data-cat="tax" href="income-tax-calculator"><span class="ico" aria-hidden="true">&#129534;</span><h3>Income tax calculator</h3><p>Old vs new regime for FY 2025-26 and FY 2026-27.</p></a><a class="card tile" data-cat="investment" href="sip-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a></div>
 </section>
-<p class="disclaimer">Last reviewed: 18 December 2026. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer">Disclaimer</a>.</p>
+<p class="disclaimer">Page updated 27 December 2026.  This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="how-we-check">How we check our figures</a> &middot; <a href="disclaimer">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="about">About</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
-<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a></nav>
+<nav aria-label="Site"><a href="about">About</a><a href="how-we-check">How we check</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a><a href="goal-planner-calculator">Goal planner calculator</a><a href="cagr-calculator">CAGR calculator</a><a href="inflation-calculator">Inflation calculator</a><a href="gratuity-calculator">Gratuity calculator</a></nav>
+<nav aria-label="Guides"><a href="repo-rate-hike-home-loan-emi">Repo rate at 6%: what it does to your EMI</a><a href="old-vs-new-tax-regime-break-even">Old or new tax regime: the break-even</a><a href="prepay-home-loan-or-invest">Prepay the home loan or invest?</a><a href="real-return-after-tax-and-inflation">Is your FD beating inflation?</a><a href="what-fo-trading-really-costs">What F&amp;O trading really costs</a><a href="sip-returns-table">SIP returns table: ₹500 to ₹10,000</a></nav>
 <p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer">Read the disclaimer</a>.</p>
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
-<script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=42f058be" defer></script>
+<script src="js/finance.js?v=8f1490ce" defer></script>
+<script src="js/app.js?v=271ac94e" defer></script>
 </body>
 </html>

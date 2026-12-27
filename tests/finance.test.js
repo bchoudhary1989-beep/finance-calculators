@@ -273,8 +273,7 @@ test('HRA: least of the three limits (worked example)', () => {
   assert.strictEqual(n.limit, 'salary');
 });
 
-test('Fixed-amount SIP pages: table figures match sip()', () => {
-  // Same numbers tools/sip_pages.py prints on the ₹500 to ₹10,000 SIP pages.
+test('SIP returns table guide: known values', () => {
   assert.strictEqual(r(F.sip(500, 12, 20).value), 499574);
   assert.strictEqual(r(F.sip(1000, 12, 5).value), 82486);
   assert.strictEqual(r(F.sip(1000, 8, 5).value), 73967);
@@ -283,4 +282,60 @@ test('Fixed-amount SIP pages: table figures match sip()', () => {
   assert.strictEqual(r(F.sip(10000, 12, 20).value), 9991479);
   assert.strictEqual(r(F.rd(1000, 6.7, 60).value), 71366);
   assert.strictEqual(r(F.stepUpSip(5000, 10, 12, 20).value), 9944358);
+});
+
+// ---------------------------------------------------------------- Batch 5
+test('Gratuity: 50% wage rule and rounding of service (worked example)', () => {
+  const g = F.gratuity({ basic: 50000, allowances: 70000, years: 12, months: 7 });
+  assert.strictEqual(g.wages, 60000);
+  assert.strictEqual(g.counted, 13);
+  assert.strictEqual(r(g.payable), 450000);
+});
+
+test('Gratuity: wages match the Labour Ministry example (₹60,000 pay, ₹20,000 basic + DA)', () => {
+  const g = F.gratuity({ basic: 20000, allowances: 40000, years: 5, months: 0 });
+  assert.strictEqual(g.addBack, 10000);
+  assert.strictEqual(g.wages, 30000);
+});
+
+test('Gratuity: exactly six months is dropped, seven rounds up', () => {
+  assert.strictEqual(F.gratuity({ basic: 26000, years: 5, months: 6 }).counted, 5);
+  assert.strictEqual(F.gratuity({ basic: 26000, years: 5, months: 7 }).counted, 6);
+});
+
+test('Gratuity: who qualifies, and the ₹20 lakh cap', () => {
+  const g = (type, years, months) => F.gratuity({ type, basic: 26000, years, months: months || 0 });
+  assert.strictEqual(g('regular', 4, 11).payable, 0);
+  assert.strictEqual(g('regular', 5).payable, 75000);
+  assert.strictEqual(g('fixed', 0, 11).payable, 0);
+  assert.strictEqual(g('fixed', 1).payable, 15000);
+  assert.strictEqual(g('death', 2).payable, 30000);
+  const big = F.gratuity({ basic: 300000, years: 30 });
+  assert.strictEqual(big.payable, 2000000);
+  assert.ok(big.capped);
+});
+
+test('CAGR: ₹2 lakh to ₹3.5 lakh in 5 years, and the inverse of lumpsum()', () => {
+  assert.strictEqual(F.cagr(200000, 350000, 5).cagr.toFixed(2), '11.84');
+  assert.strictEqual(F.cagr(100000, F.lumpsum(100000, 9, 7).value, 7).cagr.toFixed(6), '9.000000');
+  assert.strictEqual(F.cagr(100000, 80000, 2).cagr.toFixed(1), '-10.6');
+  assert.strictEqual(F.cagr(0, 5, 1), null);
+});
+
+test('Inflation: ₹1 lakh at 6% for 15 years', () => {
+  const v = F.inflation(100000, 6, 15);
+  assert.strictEqual(r(v.cost), 239656);
+  assert.strictEqual(r(v.buys), 41727);
+});
+
+test('Goal: the SIP and the one-time amount both land on the target', () => {
+  const o = { costToday: 2500000, inflationPct: 8, years: 15, ratePct: 11, savings: 300000 };
+  const g = F.goal(o);
+  assert.strictEqual(r(g.target), 7930423);
+  assert.strictEqual(r(g.sip), 13904);
+  assert.strictEqual(r(F.sip(g.sip, 11, 15).value + g.savingsFV), r(g.target));
+  assert.strictEqual(r((g.lumpsum + 300000) * Math.pow(1 + 11 / 1200, 180)), r(g.target));
+  const s = F.goal(Object.assign({ stepPct: 10 }, o));
+  assert.strictEqual(r(s.sip), 7946);
+  assert.strictEqual(r(s.yearly[14].value), r(s.target));
 });

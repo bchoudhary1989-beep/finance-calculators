@@ -10,6 +10,9 @@ and footer by hand. Calculator content lives in tools/calculators.py. Run:
 It rewrites the .html files, sitemap.xml, robots.txt and manifest.json in the folder above.
 Icons are made once by tools/make_icons.py.
 
+Each page shows the date its own text last changed. Those dates live in tools/updated.json, which this script
+keeps: a page gets today's date only when its text is different from the last build.
+
 contact.html holds the contact email. It is only rewritten when the SITE_EMAIL
 environment variable is set to your address before running the script.
 Without it, contact.html is left exactly as it is.
@@ -23,11 +26,12 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from calculators import CALCS, CATEGORIES, COMING_SOON, field, results  # noqa: E402
-import sip_pages as SP  # noqa: E402
-from sip_pages import SIP_PAGES  # noqa: E402
+from calculators import CALCS, CATEGORIES  # noqa: E402
+import guides as G  # noqa: E402
+from guides import GUIDES  # noqa: E402
 
 SITE_NAME = "NiveshCalc"
+OWNER = "Bhoopendra"   # first name only, by the owner's choice; do not add a surname, location or qualifications
 DOMAIN = "https://niveshcalc.com"   # no trailing slash
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +42,34 @@ def ver(rel):
     """Short content hash, added as ?v= so browsers fetch a file again whenever it changes."""
     with open(os.path.join(ROOT, rel), "rb") as fh:
         return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
-REVIEWED = f"{TODAY.day} {TODAY.strftime('%B %Y')}"
+DATES_FILE = os.path.join(ROOT, "tools", "updated.json")
+DATES = {}
+if os.path.exists(DATES_FILE):
+    with open(DATES_FILE, encoding="utf-8") as _f:
+        DATES = json.load(_f)
+BUILT = set()
+
+
+def long_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def stamp(path, body):
+    """Replaces {{UPDATED}} in a page with the date its text last changed."""
+    text = " ".join(strip_tags(body.split("<!-- related -->")[0]).split())
+    digest = hashlib.md5(text.encode()).hexdigest()[:12]
+    if DATES.get(path, {}).get("hash") != digest:
+        DATES[path] = {"hash": digest, "date": TODAY.isoformat()}
+    BUILT.add(path)
+    return body.replace("{{UPDATED}}", long_date(DATES[path]["date"]))
+
+
+def stamp_dates(path, body):
+    """The same date in ISO form, for structured data."""
+    stamp(path, body)
+    return DATES[path]["date"]
+
 THEME_COLOR = "#0f6e56"
 # Google AdSense auto ads. Goes in the head of every page except 404.
 ADSENSE = '\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>'
@@ -77,7 +108,9 @@ def clean(path):
 
 def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=True, cat=None):
     url = clean(path)
-    nav = "".join(f'<a href="./#{k}">{v}</a>' for k, v in CATEGORIES)
+    body = stamp(path, body)
+    nav = "".join(f'<a href="./#{k}">{v}</a>' for k, v in CATEGORIES) + '<a href="guides.html">Guides</a>'
+    foot_guides = "".join(f'<a href="{g["slug"]}">{g["name"]}</a>' for g in GUIDES)
     foot_calcs = "".join(f'<a href="{c["slug"]}">{c["name"]} calculator</a>' for c in CALCS)
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
                  for s in (schemas or [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": url}]))
@@ -117,15 +150,16 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=Tr
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>{SITE_NAME}</a>
-<nav class="main" aria-label="Calculator categories">{nav}</nav>
+<nav class="main" aria-label="Main">{nav}</nav>
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
 {body.strip()}
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<nav aria-label="Site"><a href="about.html">About</a><a href="how-we-check.html">How we check</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
 <nav aria-label="All calculators">{foot_calcs}</nav>
+<nav aria-label="Guides">{foot_guides}</nav>
 <p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer.html">Read the disclaimer</a>.</p>
 <p>&copy; {TODAY.year} {SITE_NAME}</p>
 </div></footer>{js}
@@ -136,11 +170,6 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=Tr
     out = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', r'href="\1\2"', out)
     with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
         f.write(out)
-
-
-def ad_slot(name):
-    # Leave empty until AdSense approves the site. Paste the ad unit code inside the div.
-    return f'<div class="ad-slot" data-slot="{name}"><!-- AD SLOT: {name}. Empty until AdSense approval; never above the calculator. --></div>'
 
 
 def tile(slug):
@@ -164,7 +193,10 @@ def calc_page(c):
         table = f'<section class="card">\n{c["table_html"]}\n</section>'
     faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c["faqs"])
     related = "".join(tile(s) for s in c["related"])
-    reviewed = c.get("reviewed", f"Last reviewed: {REVIEWED}.")
+    reviewed = "Page updated {{UPDATED}}. " + c.get("reviewed", "")
+    more_guides = [g for g in GUIDES if c["slug"] in g["related"]]
+    guides_html = ('<section>\n<h2>Guides on this topic</h2>\n<div class="grid">' + "".join(guide_tile(g) for g in more_guides)
+                   + "</div>\n</section>\n") if more_guides else ""
     body = f"""
 <div class="hero">
 <p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#{c['cat']}">{CAT_NAME[c['cat']]}</a> &rsaquo; {c['name']}</p>
@@ -177,7 +209,6 @@ def calc_page(c):
 </div>
 {c['results']}
 </section>
-{ad_slot("below-result")}
 <div class="duo">
 <section class="card chart">
 <h2>{c['chart']}</h2>
@@ -200,7 +231,6 @@ def calc_page(c):
 <h2>The formula</h2>
 {c['formula']}
 </section>
-{ad_slot("in-content")}
 <section class="prose">
 {c['prose']}
 </section>
@@ -208,11 +238,12 @@ def calc_page(c):
 <h2>Common questions</h2>
 {faqs}
 </section>
-<section>
+{sources_html(SOURCES.get(c["slug"]))}<!-- related -->
+{guides_html}<section>
 <h2>Related calculators</h2>
 <div class="grid">{related}</div>
 </section>
-<p class="disclaimer">{reviewed} This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">{reviewed} This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="how-we-check.html">How we check our figures</a> &middot; <a href="disclaimer.html">Disclaimer</a>.</p>
 """
     schemas = [
         {"@context": "https://schema.org", "@type": "WebApplication", "name": html.unescape(c["title"]), "description": html.unescape(c["desc"]),
@@ -229,160 +260,101 @@ def calc_page(c):
     assert len(c["faqs"]) == 5, c["slug"] + " needs 5 FAQs"
     page(c["slug"], c["title"], c["desc"], body, calc=c["calc"], schemas=schemas, scripts=True, cat=c["cat"])
 
-# ---------------------------------------------------------------- Fixed-amount SIP pages
-def sip_tile(p):
-    return (f'<a class="card tile" data-cat="investment" href="{p["slug"]}"><span class="ico" aria-hidden="true">&#128176;</span>'
-            f'<h3>{SP.inr(p["amount"])} SIP returns</h3><p>{p["tile"]}</p></a>')
 
 
-def any_tile(slug):
-    return sip_tile(SIP_BY_SLUG[slug]) if slug in SIP_BY_SLUG else tile(slug)
+# Official or well-known pages behind the rules and rates on a calculator page.
+SOURCES = {
+    "home-loan-emi-calculator.html": [G.RBI_RESET, G.RBI_REPO],
+    "loan-prepayment-calculator.html": [G.RBI_RESET],
+    "fd-calculator.html": [G.FORM121],
+    "rd-calculator.html": [G.SMALL_SAV, G.FORM121],
+    "ppf-calculator.html": [G.SMALL_SAV],
+    "ssy-calculator.html": [G.SMALL_SAV],
+    "option-profit-loss-calculator.html": [G.SEBI_FO, ("Zerodha: physical delivery of stock F&amp;O", "https://zerodha.com/z-connect/general/physical-delivery-of-stock-fo-their-risks")],
+    "inflation-calculator.html": [G.CPI_NOW, G.CPI_PAST],
+    "goal-planner-calculator.html": [G.CPI_PAST],
+    "gratuity-calculator.html": [G.LABOUR_FAQ, ("CSM &amp; Co: gratuity and income tax in 2026-27", "https://csmllp.in/gratuity-rules-formula-and-income-tax-exemption-tax-year-2026-27/")],
+}
 
 
-def sip_chips(current=None):
-    return '<div class="chips">' + "".join(
-        f'<a href="{p["slug"]}"{" aria-current=page" if p["slug"] == current else ""}>{SP.inr(p["amount"])} a month</a>'
-        for p in SIP_PAGES) + '</div>'
+def sources_html(items):
+    if not items:
+        return ""
+    return ('<section class="prose sources">\n<h2>Sources</h2>\n<ul>'
+            + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in items) + "</ul>\n</section>\n")
 
 
-def sip_svg(amount, rate=12):
-    """Static stacked bar chart: invested and returns after 5, 10, 15 and 20 years."""
-    W, H, L, Rr, T, B = 640, 300, 72, 10, 26, 30
-    vals = [(y, amount * 12 * y, SP.fv(amount, rate, y)) for y in SP.YEARS]
-    top = max(v for _, _, v in vals) * 1.05
-    pw, ph = W - L - Rr, H - T - B
-    step = pw / len(vals)
-    bw = step * .55
-    Y = lambda v: T + ph - ph * v / top  # noqa: E731
-    out = ['<g class="grid">']
-    for g in range(5):
-        gv = top * g / 4
-        out.append(f'<line x1="{L}" x2="{W - Rr}" y1="{Y(gv):.1f}" y2="{Y(gv):.1f}"/>'
-                   f'<text x="{L - 6}" y="{Y(gv) + 4:.1f}" text-anchor="end">{strip_tags(SP.short(gv)).replace(" lakh", " L").replace(" crore", " Cr")}</text>')
-    out.append('</g>')
-    for k, (y, inv, val) in enumerate(vals):
-        x = L + step * k + (step - bw) / 2
-        out.append(f'<rect class="s1" x="{x:.1f}" y="{Y(inv):.1f}" width="{bw:.1f}" height="{ph * inv / top:.1f}"><title>Invested: {strip_tags(SP.inr(inv))}</title></rect>')
-        out.append(f'<rect class="s2" x="{x:.1f}" y="{Y(val):.1f}" width="{bw:.1f}" height="{ph * (val - inv) / top:.1f}"><title>Returns: {strip_tags(SP.inr(val - inv))}</title></rect>')
-        out.append(f'<text class="v" x="{x + bw / 2:.1f}" y="{Y(val) - 7:.1f}" text-anchor="middle">{strip_tags(SP.short(val))}</text>')
-        out.append(f'<text x="{x + bw / 2:.1f}" y="{H - 8}" text-anchor="middle">{y} years</text>')
-    label = f"Value of a {strip_tags(SP.inr(amount))} monthly SIP at {rate}% after 5, 10, 15 and 20 years"
-    return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{"".join(out)}</svg>'
+def guide_tile(g):
+    return (f'<a class="card tile" data-cat="{g["cat"]}" href="{g["slug"]}"><span class="ico" aria-hidden="true">{g["icon"]}</span>'
+            f'<h3>{g["name"]}</h3><p>{g["tile"]}</p></a>')
 
 
-def sip_page(p):
-    a, slug, url = p["amount"], p["slug"], clean(p["slug"])
-    amt = SP.inr(a)
-    matrix_head = "".join(f"<th>{r}%</th>" for r in SP.RATES)
-    matrix = "".join(
-        f'<tr><td>{y} yrs<br><span class="note">{SP.inr(a * 12 * y)} in</span></td>' +
-        "".join(f'<td{" class=hi" if r == 12 else ""}>{SP.inr(SP.fv(a, r, y))}</td>' for r in SP.RATES) + "</tr>"
-        for y in SP.YEARS)
-    stats = "".join(
-        f'<div class="stat"><span>{y} years</span><strong>{SP.short(SP.fv(a, 12, y))}</strong><small>{SP.inr(SP.fv(a, 12, y))}</small></div>'
-        for y in SP.YEARS)
-    miles = []
-    for t, name in [(1e5, "&#8377;1 lakh"), (5e5, "&#8377;5 lakh"), (1e6, "&#8377;10 lakh"), (2.5e6, "&#8377;25 lakh"), (5e6, "&#8377;50 lakh"), (1e7, "&#8377;1 crore")]:
-        m = SP.months_to(a, 12, t)
-        if 12 <= m <= 480:
-            miles.append(f"<tr><td>{name}</td><td>{SP.ym(m)}</td><td>{SP.inr(a * m)}</td></tr>")
-    intro_ex, ex_rows, ex_out = p["example"]
-    ex_body = "".join(f"<tr><td>{x}</td><td>{z}</td></tr>" for x, z in ex_rows)
-    sections = "".join(f"<h2>{h}</h2>\n{b}\n" for h, b in p["sections"])
-    faqs = "".join(f"<details><summary>{q}</summary><p>{x}</p></details>" for q, x in p["faqs"])
-    related = "".join(any_tile(s) for s in p["related"])
-    inputs = (field("amt", "Monthly investment (&#8377;)", a, 100, 200000, 100, money=True)
-              + field("rate", "Expected return (% a year)", 12, 1, 30, 0.1)
-              + field("years", "Time period (years)", 10, 1, 40, 1))
-    res = results([("Total invested", "r-inv", False), ("Estimated returns", "r-gain", False), ("Future value", "r-total", True)])
+def guide_page(g):
+    url = clean(g["slug"])
+    points = "".join(f"<li>{x}</li>" for x in g["points"])
     body = f"""
+<article>
 <div class="hero">
-<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; <a href="sip-calculator.html">SIP calculator</a> &rsaquo; {amt} SIP</p>
-<h1>{p['h1']}</h1>
-<p class="lead">{p['lead']}</p>
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="guides.html">Guides</a> &rsaquo; {CAT_NAME[g['cat']]}</p>
+<h1>{g['h1']}</h1>
+<p class="lead">{g['lead']}</p>
+<p class="byline">By {OWNER}, who runs {SITE_NAME} &middot; Updated {{{{UPDATED}}}}</p>
 </div>
-<div class="stats" aria-label="Value at 12% a year">{stats}</div>
-<p class="note stats-note">Values at an assumed 12% a year, before tax. Change the amount, rate or years below.</p>
-<section class="calc">
-<div class="card">
-{inputs}
+<section class="card points">
+<h2>In short</h2>
+<ul>{points}</ul>
+</section>
+<div class="prose guide">
+{g['body'].strip()}
 </div>
-{res}
-</section>
-{ad_slot("below-result")}
-<section class="prose">
-{p['intro']}
-</section>
-<div class="duo">
-<section class="card chart">
-<h2>{amt} a month at 12%: invested vs returns</h2>
-<div class="legend"><span><i class="k1"></i>Invested</span><span><i class="k2"></i>Returns</span></div>
-{sip_svg(a)}
-</section>
-<section class="card">
-<h2>{amt} SIP returns table</h2>
-<div class="scroll"><table class="matrix"><thead><tr><th>Period</th>{matrix_head}</tr></thead><tbody>{matrix}</tbody></table></div>
-<p class="note">Value at the end of each period for a {amt} SIP paid at the start of every month, at each yearly return. The 12% column is highlighted.</p>
-</section>
-</div>
-<div class="duo">
-<section class="card">
-<h2>How long to reach each milestone</h2>
-<div class="scroll"><table><thead><tr><th>Target</th><th>Time at 12%</th><th>You put in</th></tr></thead><tbody>{"".join(miles)}</tbody></table></div>
-</section>
-<section class="card example">
-<h2>Worked example</h2>
-<p>{intro_ex}</p>
-<div class="scroll"><table><tbody>{ex_body}</tbody></table></div>
-<p>{ex_out}</p>
-</section>
-</div>
-<section class="prose">
-{sections}
-<h2>How these numbers are worked out</h2>
-<p class="formula"><strong>FV = P &times; [((1 + i)<sup>n</sup> &minus; 1) &divide; i] &times; (1 + i)</strong></p>
-<p>P is the monthly SIP ({amt} here), i is the yearly return divided by 12 and by 100, and n is the number of months. The last &times; (1 + i) assumes you invest at the start of each month, as most fund house calculators do. Real returns vary from year to year and are not guaranteed; the table shows what a steady rate would give.</p>
-</section>
-{ad_slot("in-content")}
+{sources_html(g['sources'])}</article>
+<!-- related -->
 <section>
-<h2>Returns for other SIP amounts</h2>
-{sip_chips(slug)}
-</section>
-<section class="prose faq">
-<h2>Common questions</h2>
-{faqs}
+<h2>Try it with your own numbers</h2>
+<div class="grid">{"".join(tile(x) for x in g['related'])}</div>
 </section>
 <section>
-<h2>Related calculators</h2>
-<div class="grid">{related}</div>
+<h2>More guides</h2>
+<div class="grid">{"".join(guide_tile(x) for x in GUIDES if x is not g)}</div>
 </section>
-<p class="disclaimer">Last reviewed: {REVIEWED}. Figures are estimates at steady rates of return, before tax, for learning and planning. Mutual fund investments are subject to market risks. This is not financial, tax or investment advice. <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="disclaimer">This guide explains general rules with example figures. It is not financial, tax or investment advice for your own case. <a href="how-we-check.html">How we check our figures</a> &middot; <a href="disclaimer.html">Disclaimer</a>.</p>
 """
+    dates = stamp_dates(g["slug"], body)
     schemas = [
-        {"@context": "https://schema.org", "@type": "WebApplication", "name": html.unescape(p["title"]), "description": html.unescape(p["desc"]),
-         "url": url, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN",
-         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}},
-        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(x)}}
-            for q, x in p["faqs"]]},
+        {"@context": "https://schema.org", "@type": "Article", "headline": strip_tags(g["h1"]), "description": strip_tags(g["desc"]),
+         "url": url, "mainEntityOfPage": url, "inLanguage": "en-IN", "dateModified": dates, "image": f"{DOMAIN}/icons/og-image.png",
+         "author": {"@type": "Person", "name": OWNER, "url": clean("about.html")},
+         "publisher": {"@type": "Organization", "name": SITE_NAME, "url": DOMAIN + "/"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Investment", "item": f"{DOMAIN}/#investment"},
-            {"@type": "ListItem", "position": 3, "name": "SIP calculator", "item": clean("sip-calculator.html")},
-            {"@type": "ListItem", "position": 4, "name": strip_tags(amt) + " SIP", "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": clean("guides.html")},
+            {"@type": "ListItem", "position": 3, "name": strip_tags(g["h1"]), "item": url}]},
     ]
-    assert len(p["faqs"]) == 5, slug + " needs 5 FAQs"
-    page(slug, p["title"], p["desc"], body, calc="sip", schemas=schemas, scripts=True, cat="investment")
+    page(g["slug"], g["title"], g["desc"], body, schemas=schemas, cat=g["cat"])
 
 
-SIP_BY_SLUG = {p["slug"]: p for p in SIP_PAGES}
-# Sanity check: Python maths must match the tested JavaScript (see tests/finance.test.js).
-assert round(SP.fv(5000, 12, 10)) == 1161695 and round(SP.fv(10000, 12, 10)) == 2323391
-BY_SLUG["sip-calculator.html"]["more"] = ('<section>\n<h2>SIP returns for popular amounts</h2>\n'
-                                         '<p>Tables for 5, 10, 15 and 20 years at 8% to 14%, with a write-up for each amount.</p>\n'
-                                         + sip_chips() + '\n</section>\n')
-for p in SIP_PAGES:
-    sip_page(p)
+BY_SLUG["sip-calculator.html"]["more"] = """<section>
+<h2>SIP returns for popular amounts</h2>
+<p>See what &#8377;500, &#8377;1,000, &#8377;2,000, &#8377;5,000 and &#8377;10,000 a month grow to over 5 to 20 years in our <a href="sip-returns-table.html">SIP returns table</a>.</p>
+</section>
+"""
+
+for g in GUIDES:
+    guide_page(g)
+page("guides.html", f"Money Guides for India: Loans, Tax, Saving and Trading | {SITE_NAME}",
+     "Plain-language money guides for India with worked figures: repo rate and EMI, old vs new tax regime, prepay or invest, real returns after inflation, and F&O costs.",
+     body=f"""
+<div class="hero">
+<h1>Guides</h1>
+<p class="lead">Each guide takes one real money question and works it out in rupees, with the method and sources shown.</p>
+</div>
+<div class="grid">{"".join(guide_tile(g) for g in GUIDES)}</div>
+<section class="prose">
+<h2>What you will find here</h2>
+<p>A calculator gives you a number. It cannot tell you which question to ask. These guides compare the choices people actually face, such as whether to accept a longer loan when rates rise, and show the point at which one choice becomes better than the other.</p>
+<p>The figures come from the same tested code that runs our calculators, so you can check any of them yourself. We update a guide when a rate or rule in it changes, and the date at the top shows when that last happened. <a href="how-we-check.html">Read how we check our figures</a>.</p>
+</section>
+""")
 
 
 for c in CALCS:
@@ -394,15 +366,13 @@ def home_sections():
     out = []
     for key, label in CATEGORIES:
         tiles = "".join(tile(c["slug"]) for c in CALCS if c["cat"] == key)
-        soon = "".join(f'<div class="card tile soon" data-cat="{key}"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span><h3>{n}</h3><p>Coming soon</p></div>' for n in COMING_SOON.get(key, []))
-        extra = ('\n<h3 class="sub-h">SIP returns by monthly amount</h3>\n' + sip_chips()) if key == "investment" else ""
-        out.append(f'<section id="{key}" data-cat="{key}">\n<h2 class="cat-h"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span>{label} calculators</h2>\n<div class="grid">{tiles}{soon}</div>{extra}\n</section>')
+        out.append(f'<section id="{key}" data-cat="{key}">\n<h2 class="cat-h"><span class="ico" aria-hidden="true">{CAT_ICON[key]}</span>{label} calculators</h2>\n<div class="grid">{tiles}</div>\n</section>')
     return "\n".join(out)
 
 
 page("index.html",
      f"{SITE_NAME}: Free SIP, EMI, Tax and Trading Calculators for India",
-     "Free Indian finance and trading calculators: SIP, PPF, FD, SWP, retirement, EMI, prepayment, income tax, capital gains, option P&L, brokerage, position size and F&O margin.",
+     "Free Indian finance calculators and guides: SIP, goal planner, PPF, FD, retirement, EMI, prepayment, income tax, gratuity, HRA, capital gains and F&O charges.",
      schemas=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": DOMAIN + "/",
                "inLanguage": "en-IN", "description": "Free Indian finance calculators."}], body=f"""
 <div class="hero">
@@ -410,27 +380,83 @@ page("index.html",
 <p class="lead">Quick, accurate calculators for investing, loans, tax and trading, with every result in rupees. Nothing to sign up for, and your numbers never leave your device.</p>
 </div>
 {home_sections()}
+<section>
+<h2 class="cat-h"><span class="ico" aria-hidden="true">&#128214;</span>Guides</h2>
+<div class="grid">{"".join(guide_tile(g) for g in GUIDES)}</div>
+</section>
 <section class="prose">
-<h2>Why use these calculators?</h2>
-<p>Each calculator uses the same formulas Indian banks, mutual funds and the Income Tax Department use, shows a chart and a year-by-year table, explains how the number is worked out, and walks through an example you can check by hand. The pages are small and load fast on any phone, even on a slow connection.</p>
+<h2>What is new</h2>
+<ul>
+<li>The repo rate went up to 6% on 4 December 2026. See <a href="repo-rate-hike-home-loan-emi.html">what it does to your home loan</a>.</li>
+<li>Gratuity now counts part of your allowances if they are more than half of your pay. The <a href="gratuity-calculator.html">gratuity calculator</a> applies the rule.</li>
+<li>Forms 15G and 15H have been replaced by Form 121. The <a href="fd-calculator.html">FD page</a> explains who can use it.</li>
+</ul>
+<h2>Which calculator do I need?</h2>
+<p><strong>Saving for something with a date</strong>, such as a wedding or college: start with the <a href="goal-planner-calculator.html">goal planner</a>. It adds the price rise and gives you a monthly amount. <strong>Already running a SIP:</strong> the <a href="sip-calculator.html">SIP calculator</a> shows where it is heading. <strong>Want no risk:</strong> compare <a href="fd-calculator.html">FD</a>, <a href="rd-calculator.html">RD</a> and <a href="ppf-calculator.html">PPF</a>.</p>
+<p><strong>Taking or holding a loan:</strong> check the <a href="home-loan-emi-calculator.html">EMI</a> first, then see what a <a href="loan-prepayment-calculator.html">prepayment</a> would save. <strong>Salaried:</strong> the <a href="income-tax-calculator.html">income tax calculator</a> compares both regimes, and the <a href="hra-calculator.html">HRA calculator</a> gives you one of the figures it asks for.</p>
+<h2>How the results are worked out</h2>
+<p>Each page shows its formula, a chart, a table and an example you can check by hand. The maths is covered by automatic tests, described in <a href="how-we-check.html">how we check our figures</a>.</p>
 <p>All results are estimates for planning. Returns on market-linked investments are not guaranteed, and your actual loan or tax figures may differ slightly depending on your lender's or employer's method.</p>
 </section>
 """)
 
 # ---------------------------------------------------------------- About
 page("about.html", f"About {SITE_NAME}",
-     f"About {SITE_NAME}: free, simple finance calculators for Indian savers, borrowers and taxpayers.", body=f"""
+     f"Who runs {SITE_NAME}, why it exists, how it makes money and how to report a mistake in a calculator or guide.", body=f"""
 <div class="prose">
 <h1>About {SITE_NAME}</h1>
-<p>{SITE_NAME} is a set of free calculators for everyday money decisions in India: how much a SIP, lumpsum or PPF account could grow to, how long a retirement corpus will last, what a home or car loan will really cost and how much a prepayment saves, which income tax regime leaves you with more, and, for traders, what an option strategy pays at expiry, what a trade really costs and how much to trade.</p>
-<p>It is built by an independent developer and trader who wanted calculators that show their working instead of a single number. Every page explains the formula and walks through an example, so you can check the result yourself.</p>
-<h2>What we aim for</h2>
-<p><strong>Clear.</strong> Every calculator shows the formula it uses, a chart, a year-by-year table and a worked example in rupees.</p>
-<p><strong>Fast.</strong> The site is plain HTML, CSS and a small script with no heavy frameworks, so pages open almost instantly, even on a basic phone.</p>
-<p><strong>Private.</strong> Calculations happen in your browser. We do not collect or store the numbers you enter.</p>
-<h2>Accuracy</h2>
-<p>Each formula is checked against known results by automated tests, and tax rates are updated after every Union Budget. Even so, these tools give estimates for planning and learning. They are not financial, investment or tax advice. Please speak to a qualified professional before making a decision.</p>
-<p>Found a mistake or want another calculator? <a href="contact.html">Let us know</a>.</p>
+<p>{SITE_NAME} is a free site of calculators and guides for everyday money decisions in India. It is run by {OWNER}, an independent developer and trader.</p>
+<h2>Why it exists</h2>
+<p>Most calculators give you one number and stop. You cannot see how it was worked out, whether the tax rule behind it is still in force, or what would change the answer. This site was built to show the working: the formula, a year-by-year table and an example you can follow with a pencil.</p>
+<h2>What is on the site</h2>
+<p>There are {len(CALCS)} calculators in four groups: investment, loans, tax and salary, and trading. The <a href="guides.html">guides</a> use the same maths to answer questions a single calculator cannot, such as <a href="prepay-home-loan-or-invest.html">whether to prepay a home loan or invest</a>.</p>
+<h2>What we will not do</h2>
+<ul>
+<li>We do not tell you which fund, share or policy to buy.</li>
+<li>We do not take payment to mention or rank a bank, broker or fund. If that ever changes on any page, the page will say so.</li>
+<li>We do not collect the numbers you type. All calculations run in your own browser.</li>
+<li>We do not claim qualifications we do not have. {OWNER} is not a SEBI-registered adviser or a chartered accountant. For a decision that matters, please speak to one.</li>
+</ul>
+<h2>How the site is paid for</h2>
+<p>The site is free and is meant to be supported by advertising from Google AdSense. Advertisers have no say in the calculators or guides. See the <a href="privacy.html">privacy policy</a> for how advertising cookies work.</p>
+<h2>Accuracy and corrections</h2>
+<p>Rates and rules change, and we make mistakes. <a href="how-we-check.html">How we check our figures</a> explains the tests and sources we use and lists recent corrections. If something looks wrong, <a href="contact.html">please write to us</a> with the page and the numbers you entered.</p>
+</div>
+""")
+
+# ---------------------------------------------------------------- How we check
+page("how-we-check.html", f"How We Check Our Figures | {SITE_NAME}",
+     f"How {SITE_NAME} tests its calculators, chooses sources, dates its pages and corrects mistakes, with a list of recent changes.", body=f"""
+<div class="prose">
+<h1>How we check our figures</h1>
+<p class="note">Updated {{{{UPDATED}}}}</p>
+<p>A money calculator is only useful if you can trust it. This page explains what we do to earn that, and where the limits are.</p>
+<h2>The maths</h2>
+<p>All the calculations are in one file, separate from the design of the pages. Automatic tests run against it and compare its answers with results worked out in another way: the maturity value of a post office recurring deposit, for example, or a formula solved by hand. The tests also cover the awkward cases, such as a salary just above the {G.R}12 lakh rebate limit, or a loan with no interest.</p>
+<p>The figures in our guides are produced by the same file. If a formula changes, a test fails until the guide is updated too.</p>
+<h2>Rates and rules</h2>
+<p>We prefer the body that makes the rule, such as the RBI, SEBI or a ministry. When we rely on a news report, a broker or a tax site instead, we list it under Sources so that you can judge it. These are the times when each group of figures is due for a check:</p>
+<ul>
+<li><strong>Income tax and capital gains:</strong> after each Union Budget, in February.</li>
+<li><strong>PPF, Sukanya Samriddhi and post office rates:</strong> every quarter, when the government announces them.</li>
+<li><strong>STT, exchange charges and lot sizes:</strong> when a new circular takes effect.</li>
+<li><strong>Repo rate:</strong> after each RBI policy meeting.</li>
+</ul>
+<h2>What the dates mean</h2>
+<p>The date on a page changes only when its text changes. We do not refresh dates to make old pages look new. Where a page depends on a rate, it also says when that rate was last checked.</p>
+<h2>What our numbers cannot do</h2>
+<p>Most calculators assume a steady return or a rate that stays the same. Real life does neither. Banks round in different ways, so an EMI may differ by a rupee or two. Special cases in tax law are left out, and each page says which ones.</p>
+<h2>Recent changes</h2>
+<ul>
+<li><strong>27 December 2026:</strong> Corrected the option P&amp;L page, which said stock options are settled in cash. They have been settled in shares since October 2019.</li>
+<li><strong>27 December 2026:</strong> Replaced Forms 15G and 15H with Form 121 on the FD and RD pages.</li>
+<li><strong>27 December 2026:</strong> Updated the NPS joining age to 85.</li>
+<li><strong>27 December 2026:</strong> Added the repo rate rise to 6% to the home loan page.</li>
+<li><strong>27 December 2026:</strong> Added gratuity, CAGR, inflation and goal planner calculators, and our first guides.</li>
+<li><strong>14 December 2026:</strong> Checked STT and exchange charges against the rates in force since April 2026.</li>
+</ul>
+<h2>Found a mistake?</h2>
+<p>Tell us through the <a href="contact.html">contact page</a>. Include the page, the numbers you entered and the result you expected. We fix confirmed errors and add them to the list above.</p>
 </div>
 """)
 
@@ -453,7 +479,7 @@ page("privacy.html", f"Privacy Policy | {SITE_NAME}",
      f"Privacy policy for {SITE_NAME}. We do not collect the numbers you enter into our calculators.", body=f"""
 <div class="prose">
 <h1>Privacy policy</h1>
-<p class="note">Last updated: {REVIEWED}</p>
+<p class="note">Last updated: {{{{UPDATED}}}}</p>
 <h2>The short version</h2>
 <p>Our calculators run entirely in your browser. The amounts, rates and incomes you type are never sent to us or anyone else, and are gone when you close the page.</p>
 <h2>What we collect</h2>
@@ -476,7 +502,7 @@ page("terms.html", f"Terms of Use | {SITE_NAME}",
      f"Terms of use for {SITE_NAME}, a free website of Indian finance calculators.", body=f"""
 <div class="prose">
 <h1>Terms of use</h1>
-<p class="note">Last updated: {REVIEWED}</p>
+<p class="note">Last updated: {{{{UPDATED}}}}</p>
 <p>By using {SITE_NAME} (the site) you agree to these terms. If you do not agree, please do not use the site.</p>
 <h2>Free to use</h2>
 <p>The calculators and articles are free for personal, non-commercial use. You may share links to any page. Please do not copy the site's content or code in bulk, or present it as your own, without our written permission.</p>
@@ -500,7 +526,7 @@ page("disclaimer.html", f"Disclaimer | {SITE_NAME}",
      f"{SITE_NAME} is for education only and is not financial, investment or tax advice.", body=f"""
 <div class="prose">
 <h1>Disclaimer</h1>
-<p class="note">Last updated: {REVIEWED}</p>
+<p class="note">Last updated: {{{{UPDATED}}}}</p>
 <h2>For education, not advice</h2>
 <p>{SITE_NAME} provides calculators and explanations for learning and general planning only. Nothing on this site is financial, investment, tax, legal or accounting advice, or a recommendation to buy, sell or hold any security, fund, loan or other product.</p>
 <h2>Not a registered adviser</h2>
@@ -520,11 +546,18 @@ page("404.html", f"Page not found | {SITE_NAME}", "The page you were looking for
 <div class="grid">""" + "".join(tile(c["slug"]) for c in CALCS) + "</div>")
 
 # ---------------------------------------------------------------- sitemap, robots, manifest
-urls = [""] + [c["slug"] for c in CALCS] + [p["slug"] for p in SIP_PAGES] + ["about.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html"]
+urls = [""] + [c["slug"] for c in CALCS] + ["guides.html"] + [g["slug"] for g in GUIDES] + ["about.html", "how-we-check.html", "contact.html", "privacy.html", "terms.html", "disclaimer.html"]
+if "contact.html" not in BUILT:   # kept as it is; still needs a date for the sitemap
+    with open(os.path.join(ROOT, "contact.html"), encoding="utf-8") as f:
+        stamp("contact.html", re.search(r"<main.*?</main>", f.read(), re.S).group(0))
+DATES = {k: v for k, v in sorted(DATES.items()) if k in BUILT}
+with open(DATES_FILE, "w", encoding="utf-8") as f:
+    json.dump(DATES, f, indent=1)
+    f.write("\n")
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
-        f.write(f"  <url><loc>{clean(u or 'index.html')}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n")
+        f.write(f"  <url><loc>{clean(u or 'index.html')}</loc><lastmod>{DATES[u or "index.html"]["date"]}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")

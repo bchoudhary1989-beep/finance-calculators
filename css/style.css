@@ -69,16 +69,12 @@ thead th{background:var(--head);font-weight:600;position:sticky;top:0}
 .tile:hover{border-color:var(--brand)}
 .tile h3{font-size:1.05rem;margin:0 0 6px;color:var(--brand-ink)}
 .tile p{margin:0;color:var(--muted);font-size:.95rem}
-.soon{opacity:.75}
 .prose{max-width:720px}
 .faq details{border-bottom:1px solid var(--line);padding:10px 0}
 .faq summary{font-weight:600;cursor:pointer}
 .faq details p{margin:8px 0 0}
 .note{font-size:.88rem;color:var(--muted)}
 .disclaimer{font-size:.88rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:24px}
-/* Ad slots stay invisible while empty. Paste ad code inside a slot after AdSense approval. */
-.ad-slot{margin:20px 0;min-height:100px}
-.ad-slot:empty{display:none}
 footer.site{border-top:1px solid var(--line);background:var(--card);padding:24px 0;font-size:.9rem;color:var(--muted)}
 footer.site nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 footer.site a{color:var(--muted)}
@@ -211,13 +207,7 @@ footer.site a,.crumbs a{color:var(--muted)}
 body:not([data-cat]) .hero{background:linear-gradient(120deg,#0f6e56,#1d4ed8 55%,#7c3aed)}
 .k1{background:var(--cat-2)}.chart .s1{fill:var(--cat-2)}.chart .l1{stroke:var(--cat-2)}
 [data-cat=trading]{--accent:#2563eb}
-/* Fixed-amount SIP pages: value strip, returns table highlight, amount chips */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
-.stat{border-radius:14px;padding:12px 14px;color:#fff;background:linear-gradient(150deg,var(--cat),var(--cat-2));box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cat) 70%,transparent)}
-.stat:nth-child(2){filter:hue-rotate(-18deg)}.stat:nth-child(3){filter:hue-rotate(-36deg)}.stat:nth-child(4){background:linear-gradient(150deg,#d97706,#f59e0b)}
-.stat span,.stat small{display:block;font-size:.8rem;color:rgba(255,255,255,.88)}
-.stat strong{display:block;font-size:1.35rem;line-height:1.25;margin:2px 0}
-.stats-note{margin:0 0 16px}
+/* Returns table highlight and amount chips */
 .matrix td.hi{background:var(--cat-soft);color:var(--cat-ink);font-weight:700}
 .matrix td .note{font-size:.75rem}
 .chart text.v{fill:var(--ink);font-weight:700;font-size:14px}
@@ -225,6 +215,16 @@ body:not([data-cat]) .hero{background:linear-gradient(120deg,#0f6e56,#1d4ed8 55%
 .chips a{display:inline-block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;background:var(--cat-soft,#e7f5ef);color:var(--cat-ink);border:1px solid var(--cat-line,transparent)}
 .chips a:hover{background:var(--cat);color:#fff}
 .chips a[aria-current]{background:linear-gradient(135deg,var(--cat),var(--cat-2));color:#fff;border-color:transparent}
-.sub-h{font-size:1rem;margin:18px 0 4px;color:var(--cat-ink)}
-@media(max-width:640px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}.stat strong{font-size:1.15rem}}
 @media(max-width:520px){.matrix{font-size:.76rem}.matrix th,.matrix td{padding:6px 3px}.matrix td .note{font-size:.68rem}}
+/* Guides */
+.hero .byline{color:rgba(255,255,255,.9);font-size:.9rem;margin:12px 0 0}
+.points{border-left:4px solid var(--cat-2);max-width:880px}
+.points ul{margin:0;padding-left:20px}.points li{margin:6px 0}
+.guide .scroll{margin:14px 0}
+.guide td.hi{background:var(--cat-soft);color:var(--cat-ink)}
+.guide figure{margin:18px 0}
+.guide figcaption{margin-bottom:6px}
+.guide h3{scroll-margin-top:12px}
+.guide li{margin:6px 0}
+.sources ul{padding-left:20px;font-size:.92rem}.sources a{overflow-wrap:anywhere}
+@media(max-width:640px){.guide .chart text,.guide .chart text.v{font-size:18px}}

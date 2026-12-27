@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=3f8c7b07">
+<link rel="stylesheet" href="css/style.css?v=c96e7960">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RD Calculator: Recurring Deposit Maturity and Interest (Bank and Post Office)", "description": "Free RD calculator for India. Find the maturity value and interest on a monthly recurring deposit with quarterly compounding, as banks and India Post work it out.", "url": "https://niveshcalc.com/rd-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the post office RD interest rate now?", "acceptedAnswer": {"@type": "Answer", "text": "6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at."}}, {"@type": "Question", "name": "How is RD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use."}}, {"@type": "Question", "name": "Is RD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens."}}, {"@type": "Question", "name": "What if I miss an RD instalment?", "acceptedAnswer": {"@type": "Answer", "text": "Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months."}}, {"@type": "Question", "name": "Can I close an RD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "RD calculator", "item": "https://niveshcalc.com/rd-calculator"}]}</script>
@@ -36,7 +36,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
-<nav class="main" aria-label="Calculator categories"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax</a><a href="./#trading">Trading</a></nav>
+<nav class="main" aria-label="Main"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax and salary</a><a href="./#trading">Trading</a><a href="guides">Guides</a></nav>
 <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap">
@@ -64,7 +64,6 @@
 <div class="legend"><span><i class="k1"></i>Deposits</span><span><i class="k2"></i>Interest</span></div>
 </div>
 </section>
-<div class="ad-slot" data-slot="below-result"><!-- AD SLOT: below-result. Empty until AdSense approval; never above the calculator. --></div>
 <div class="duo">
 <section class="card chart">
 <h2>Your RD balance each year</h2>
@@ -98,7 +97,6 @@
 <p class="formula"><strong>M = &Sigma; P &times; (1 + r/4)<sup>4 &times; t</sup></strong></p>
 <p>P is the monthly instalment, r is the yearly interest rate as a decimal, and t is the time in years that each instalment stays in the account. The first instalment stays for the full term, the last for one month. Interest is compounded every quarter, which is how Indian banks and India Post calculate RD maturity. The calculator adds up the grown value of every instalment.</p>
 </section>
-<div class="ad-slot" data-slot="in-content"><!-- AD SLOT: in-content. Empty until AdSense approval; never above the calculator. --></div>
 <section class="prose">
 <h2>How a recurring deposit works</h2>
 <p>A recurring deposit (RD) lets you save a fixed amount every month and earn a fixed interest rate on it, like a fixed deposit (FD) paid in instalments. It suits people who want a guaranteed return and the habit of saving from each month's salary. You choose the amount and term when you open it, and both stay fixed.</p>
@@ -107,7 +105,7 @@
 <h3>Bank RD</h3>
 <p>Bank RDs run from 6 months to 10 years. Rates are usually the same as the bank's FD rate for that term, and senior citizens often get about 0.5% more. Missing an instalment usually costs a small penalty, and breaking the RD early means a lower rate.</p>
 <h3>Tax on RD interest</h3>
-<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses &#8377;50,000 in a year (&#8377;1 lakh for senior citizens). You can submit Form 15G or 15H if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator">PPF calculator</a>.</p>
+<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses &#8377;50,000 in a year (&#8377;1 lakh for senior citizens). You can give the bank Form 121 (which replaced Forms 15G and 15H in April 2026) if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator">PPF calculator</a>.</p>
 <h3>RD or SIP?</h3>
 <p>An RD gives a fixed, guaranteed return. A <a href="sip-calculator">mutual fund SIP</a> can earn more over long periods, but returns go up and down. Many people use an RD for goals within 1 to 3 years and a SIP for longer goals.</p>
 </section>
@@ -115,19 +113,25 @@
 <h2>Common questions</h2>
 <details><summary>What is the post office RD interest rate now?</summary><p>6.7% a year, compounded quarterly, for October to December 2026. The rate is reviewed every quarter, and your account keeps the rate it was opened at.</p></details><details><summary>How is RD interest calculated?</summary><p>Each monthly instalment earns interest compounded quarterly for the time it stays in the account. The calculator adds up the grown value of every instalment, the same method banks and India Post use.</p></details><details><summary>Is RD interest taxable?</summary><p>Yes. RD interest is taxed at your slab rate under both the old and new regimes. Banks deduct 10% TDS if your interest from the bank crosses ₹50,000 in a year, or ₹1 lakh for senior citizens.</p></details><details><summary>What if I miss an RD instalment?</summary><p>Banks usually charge a small penalty for each missed month. At the post office, a default fee applies, and after four missed instalments in a row the account is stopped, though it can be revived within two months.</p></details><details><summary>Can I close an RD early?</summary><p>Yes, but you get a lower rate. Banks usually cut 0.5% to 1%. A post office RD can be closed after three years, and earns the post office savings rate if closed before maturity.</p></details>
 </section>
+<section class="prose sources">
+<h2>Sources</h2>
+<ul><li><a href="https://www.businesstoday.in/personal-finance/story/small-savings-scheme-interest-rates-unchanged-for-q3-fy27-check-ppf-scss-ssy-rates-558892-2026-09-30" rel="noopener" target="_blank">Business Today: small savings rates for October to December 2026</a></li><li><a href="https://www.simpletaxindia.net/2026/12/form-121-replaces-form-15g-and-15h-who.html" rel="noopener" target="_blank">Simple Tax India: who can file Form 121 in 2026-27</a></li></ul>
+</section>
+<!-- related -->
 <section>
 <h2>Related calculators</h2>
 <div class="grid"><a class="card tile" data-cat="investment" href="fd-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>FD calculator</h3><p>Maturity value and interest on a bank fixed deposit.</p></a><a class="card tile" data-cat="investment" href="sip-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="ppf-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>PPF calculator</h3><p>Maturity value of a Public Provident Fund account.</p></a><a class="card tile" data-cat="investment" href="ssy-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>Sukanya Samriddhi (SSY) calculator</h3><p>Maturity value of a Sukanya Samriddhi account for a girl child.</p></a></div>
 </section>
-<p class="disclaimer">Rates checked on 14 December 2026. Post office rates are set every quarter; we update them when they change. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="disclaimer">Disclaimer</a>.</p>
+<p class="disclaimer">Page updated 27 December 2026. Rates checked on 14 December 2026. Post office rates are set every quarter; we update them when they change. This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="how-we-check">How we check our figures</a> &middot; <a href="disclaimer">Disclaimer</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="about">About</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
-<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a></nav>
+<nav aria-label="Site"><a href="about">About</a><a href="how-we-check">How we check</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a><a href="goal-planner-calculator">Goal planner calculator</a><a href="cagr-calculator">CAGR calculator</a><a href="inflation-calculator">Inflation calculator</a><a href="gratuity-calculator">Gratuity calculator</a></nav>
+<nav aria-label="Guides"><a href="repo-rate-hike-home-loan-emi">Repo rate at 6%: what it does to your EMI</a><a href="old-vs-new-tax-regime-break-even">Old or new tax regime: the break-even</a><a href="prepay-home-loan-or-invest">Prepay the home loan or invest?</a><a href="real-return-after-tax-and-inflation">Is your FD beating inflation?</a><a href="what-fo-trading-really-costs">What F&amp;O trading really costs</a><a href="sip-returns-table">SIP returns table: ₹500 to ₹10,000</a></nav>
 <p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer">Read the disclaimer</a>.</p>
 <p>&copy; 2026 NiveshCalc</p>
 </div></footer>
-<script src="js/finance.js?v=f0ebbfb8" defer></script>
-<script src="js/app.js?v=42f058be" defer></script>
+<script src="js/finance.js?v=8f1490ce" defer></script>
+<script src="js/app.js?v=271ac94e" defer></script>
 </body>
 </html>

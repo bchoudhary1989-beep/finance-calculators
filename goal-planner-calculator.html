@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Planner Calculator: Monthly SIP Needed for Any Goal</title>
+<meta name="description" content="Free goal planner for India. Enter what a goal costs today and see its future price after inflation, and the monthly SIP or one-time amount you need to reach it.">
+<link rel="canonical" href="https://niveshcalc.com/goal-planner-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NiveshCalc">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Goal Planner Calculator: Monthly SIP Needed for Any Goal">
+<meta property="og:description" content="Free goal planner for India. Enter what a goal costs today and see its future price after inflation, and the monthly SIP or one-time amount you need to reach it.">
+<meta property="og:url" content="https://niveshcalc.com/goal-planner-calculator">
+<meta property="og:image" content="https://niveshcalc.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6e56">
+<meta name="msvalidate.01" content="CF2A52293A53A1D7C1FC58FD5C532598">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=c96e7960">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Goal Planner Calculator: Monthly SIP Needed for Any Goal", "description": "Free goal planner for India. Enter what a goal costs today and see its future price after inflation, and the monthly SIP or one-time amount you need to reach it.", "url": "https://niveshcalc.com/goal-planner-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the SIP needed for a goal?", "acceptedAnswer": {"@type": "Answer", "text": "Raise today's cost by the yearly price rise to get the future cost, subtract what your present savings will grow to, and find the monthly amount that grows to the difference. The calculator does all three steps."}}, {"@type": "Question", "name": "What inflation rate should I use for education?", "acceptedAnswer": {"@type": "Answer", "text": "Many planners use 8% to 10% for private college fees, which have often risen faster than general prices. If you know what the course cost five years ago, our CAGR calculator gives the actual rate for that college."}}, {"@type": "Question", "name": "What return should I expect?", "acceptedAnswer": {"@type": "Answer", "text": "For goals more than 7 years away in equity funds, 10% to 12% is a common assumption. For 3 to 7 years use 8% to 9%, and for shorter goals use a deposit rate."}}, {"@type": "Question", "name": "Is it better to invest once or monthly?", "acceptedAnswer": {"@type": "Answer", "text": "If you already have the one-time amount shown, investing it early gives it the most time. Most people do not, and a monthly SIP suits a salary. You can also do both: enter the one-time part as money already saved."}}, {"@type": "Question", "name": "What if I miss the target?", "acceptedAnswer": {"@type": "Answer", "text": "Check the plan once a year. If you are behind, raise the SIP, push the date by a year, or plan to pay a part from income or an education loan. Taking more risk to catch up in the last few years is the worst fix."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://niveshcalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Investment", "item": "https://niveshcalc.com/#investment"}, {"@type": "ListItem", "position": 3, "name": "Goal planner calculator", "item": "https://niveshcalc.com/goal-planner-calculator"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225937731498824" crossorigin="anonymous"></script>
+</head>
+<body data-calc="goal" data-cat="investment">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="./"><span>&#8377;</span>NiveshCalc</a>
+<nav class="main" aria-label="Main"><a href="./#investment">Investment</a><a href="./#loans">Loans</a><a href="./#tax">Tax and salary</a><a href="./#trading">Trading</a><a href="guides">Guides</a></nav>
+<button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="hero">
+<p class="crumbs"><a href="./">Home</a> &rsaquo; <a href="./#investment">Investment</a> &rsaquo; Goal planner</p>
+<h1>Goal Planner Calculator</h1>
+<p class="lead">Enter what your goal costs today. See what it will cost when you need it, and how much to invest each month to get there.</p>
+</div>
+<section class="calc">
+<div class="card">
+<div class="field">
+<label for="cost"><span>Cost of the goal today (&#8377;)</span><input type="number" id="cost" value="2500000" min="50000" max="50000000" step="50000" inputmode="decimal" data-money></label>
+<input type="range" id="cost-r" value="2500000" min="50000" max="50000000" step="50000" aria-label="Cost of the goal today (&#8377;)">
+</div><div class="field">
+<label for="inf"><span>Price rise for this goal (% a year)<span class="hint">College fees often rise faster than general prices</span></span><input type="number" id="inf" value="8" min="0" max="15" step="0.5" inputmode="decimal"></label>
+<input type="range" id="inf-r" value="8" min="0" max="15" step="0.5" aria-label="Price rise for this goal (% a year)">
+</div><div class="field">
+<label for="years"><span>Years until you need the money</span><input type="number" id="years" value="15" min="1" max="40" step="1" inputmode="decimal"></label>
+<input type="range" id="years-r" value="15" min="1" max="40" step="1" aria-label="Years until you need the money">
+</div><div class="field">
+<label for="rate"><span>Expected return (% a year)</span><input type="number" id="rate" value="11" min="1" max="20" step="0.1" inputmode="decimal"></label>
+<input type="range" id="rate-r" value="11" min="1" max="20" step="0.1" aria-label="Expected return (% a year)">
+</div><div class="field"><label for="sav"><span>Already saved for this goal (&#8377;)</span><input type="number" id="sav" value="300000" min="0" step="1000" inputmode="numeric" data-money></label></div><div class="field">
+<label for="step"><span>Yearly increase in SIP (%)</span><input type="number" id="step" value="0" min="0" max="20" step="1" inputmode="decimal"></label>
+<input type="range" id="step-r" value="0" min="0" max="20" step="1" aria-label="Yearly increase in SIP (%)">
+</div>
+</div>
+<div class="card results" aria-live="polite">
+<dl><dt>Cost when you need it</dt><dd id="r-target">&ndash;</dd><dt>Your savings will grow to</dt><dd id="r-sav">&ndash;</dd><dt>Or invest once today</dt><dd id="r-lump">&ndash;</dd><dt>Monthly SIP needed</dt><dd id="r-total" class=big>&ndash;</dd><dd class="words" id="r-words"></dd></dl>
+<div class="bar" aria-hidden="true"><span id="bar-a"></span></div>
+<div class="legend"><span><i class="k1"></i>You put in</span><span><i class="k2"></i>Returns</span></div>
+<p class="verdict" id="r-status"></p>
+</div>
+</section>
+<div class="duo">
+<section class="card chart">
+<h2>How the goal fund builds up</h2>
+<div class="legend"><span><i class="k1"></i>You put in</span><span><i class="k2"></i>Returns</span></div>
+<div id="chart"></div>
+</section>
+<section class="card">
+<h2>Year-by-year table</h2>
+<div class="scroll tall"><table>
+<thead><tr><th>Year</th><th>SIP a month</th><th>Put in so far</th><th>Value</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</section>
+</div>
+<div class="duo">
+<section class="card">
+<h2>How to read the result</h2>
+<p><strong>Cost when you need it</strong> is the real target, in future rupees. <strong>Monthly SIP needed</strong> fills the gap left after your present savings grow. <strong>Or invest once today</strong> is the single amount that would do the same job.</p>
+<p>If the SIP is too high, change one thing at a time. Two more years usually helps more than one extra point of return, and it is a change you control. A yearly increase of 5% to 10% lowers the starting figure sharply.</p>
+<p>Then test a bad case: lower the return by 2 points. If the plan falls apart, save a little more now.</p>
+</section>
+<section class="card example">
+<h2>Worked example</h2>
+<p>Farah's son is 3. An engineering degree of the kind she has in mind costs &#8377;25 lakh today, and she expects fees to rise 8% a year. She has &#8377;3 lakh saved and assumes an 11% return.</p>
+<div class="scroll"><table><tbody><tr><td>Cost in 15 years</td><td>25,00,000 &times; 1.08<sup>15</sup> = &#8377;79,30,423</td></tr><tr><td>Her &#8377;3 lakh grows to</td><td>&#8377;15,50,396</td></tr><tr><td>Gap to fill</td><td>&#8377;63,80,026</td></tr><tr><td><strong>Monthly SIP</strong></td><td><strong>&#8377;13,904</strong></td></tr><tr><td>Or, rising 10% a year</td><td>&#8377;7,946 in the first year</td></tr></tbody></table></div>
+<p>If Farah had planned for &#8377;25 lakh, the price today, she would have been short by more than &#8377;54 lakh. The price rise is the largest part of the plan.</p>
+</section>
+</div>
+<section class="prose">
+<h2>The formula</h2>
+<p class="formula"><strong>Future cost = Cost today &times; (1 + g)<sup>t</sup></strong></p>
+<p class="formula"><strong>SIP = Gap &times; i &divide; [((1 + i)<sup>n</sup> &minus; 1) &times; (1 + i)]</strong></p>
+<p>g is the yearly price rise and t the number of years. The gap is the future cost minus what your present savings will grow to. i is the monthly return (yearly rate &divide; 12 &divide; 100) and n is the number of months. If you add a yearly increase, the calculator finds the first-year SIP that fills the same gap when it rises once every 12 months.</p>
+</section>
+<section class="prose">
+<h2>How to plan for a goal</h2>
+<p>A goal plan has three parts: what the thing costs today, how fast that price is rising, and how long you have. People are usually careful with the first and forget the second. This calculator puts the price rise in front, because over 10 years or more it often matters more than the return you earn.</p>
+<h3>Which price rise to use</h3>
+<p>General retail prices in India rose about 4.75% a year on average between 2015 and 2025. Your goal may move differently. College and school fees at private institutions have often risen faster, so many planners use 8% to 10%. Weddings and travel are commonly planned at 6% to 7%. For a house, look at prices in that area rather than a national figure.</p>
+<h3>Match the investment to the time</h3>
+<p><strong>Under 3 years:</strong> use a recurring deposit or a liquid fund and enter 6% to 7%. Shares can fall 30% in a year, and you would have no time to recover. <strong>3 to 7 years:</strong> a hybrid fund, at 8% to 9%. <strong>Over 7 years:</strong> mostly equity funds, at 10% to 12%.</p>
+<h3>Move to safety before the date</h3>
+<p>From about three years before the goal, shift the money in steps from equity to deposits or debt funds. You give up some return so that one bad market does not decide whether the fees are paid. The calculator uses one steady return, so choose a figure slightly below your equity estimate to allow for this.</p>
+<h3>One goal, one fund</h3>
+<p>Keep a separate SIP for each goal. When a goal has a name, you are less likely to spend it on something else, and you can see at a glance which one is behind. For retirement, use the <a href="retirement-calculator">retirement calculator</a> instead, because that money is spent over many years and not in one go.</p>
+<h3>What is left out</h3>
+<p>Tax on gains is not included. For an equity fund it can take up to 12.5% of the gains above &#8377;1.25 lakh a year, so add a margin of 5% to 8% to the target for a large goal.</p>
+</section>
+<section class="prose faq">
+<h2>Common questions</h2>
+<details><summary>How do I calculate the SIP needed for a goal?</summary><p>Raise today's cost by the yearly price rise to get the future cost, subtract what your present savings will grow to, and find the monthly amount that grows to the difference. The calculator does all three steps.</p></details><details><summary>What inflation rate should I use for education?</summary><p>Many planners use 8% to 10% for private college fees, which have often risen faster than general prices. If you know what the course cost five years ago, our CAGR calculator gives the actual rate for that college.</p></details><details><summary>What return should I expect?</summary><p>For goals more than 7 years away in equity funds, 10% to 12% is a common assumption. For 3 to 7 years use 8% to 9%, and for shorter goals use a deposit rate.</p></details><details><summary>Is it better to invest once or monthly?</summary><p>If you already have the one-time amount shown, investing it early gives it the most time. Most people do not, and a monthly SIP suits a salary. You can also do both: enter the one-time part as money already saved.</p></details><details><summary>What if I miss the target?</summary><p>Check the plan once a year. If you are behind, raise the SIP, push the date by a year, or plan to pay a part from income or an education loan. Taking more risk to catch up in the last few years is the worst fix.</p></details>
+</section>
+<section class="prose sources">
+<h2>Sources</h2>
+<ul><li><a href="https://fred.stlouisfed.org/data/FPCPITOTLZGIND" rel="noopener" target="_blank">World Bank yearly inflation for India, on FRED</a></li></ul>
+</section>
+<!-- related -->
+<section>
+<h2>Guides on this topic</h2>
+<div class="grid"><a class="card tile" data-cat="investment" href="sip-returns-table"><span class="ico" aria-hidden="true">&#128176;</span><h3>SIP returns table: ₹500 to ₹10,000</h3><p>What five common SIP amounts grow to in 5 to 20 years, and what changes the result.</p></a></div>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="grid"><a class="card tile" data-cat="investment" href="sip-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>SIP calculator</h3><p>Future value of a monthly mutual fund SIP.</p></a><a class="card tile" data-cat="investment" href="step-up-sip-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>Step-up SIP calculator</h3><p>SIP that rises every year with your salary.</p></a><a class="card tile" data-cat="investment" href="inflation-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>Inflation calculator</h3><p>What today's money will buy, and what things will cost.</p></a><a class="card tile" data-cat="investment" href="ssy-calculator"><span class="ico" aria-hidden="true">&#128200;</span><h3>Sukanya Samriddhi (SSY) calculator</h3><p>Maturity value of a Sukanya Samriddhi account for a girl child.</p></a></div>
+</section>
+<p class="disclaimer">Page updated 27 December 2026.  This calculator gives estimates for learning and planning. It is not financial, tax or investment advice. <a href="how-we-check">How we check our figures</a> &middot; <a href="disclaimer">Disclaimer</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Site"><a href="about">About</a><a href="how-we-check">How we check</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></nav>
+<nav aria-label="All calculators"><a href="sip-calculator">SIP calculator</a><a href="lumpsum-calculator">Lumpsum calculator</a><a href="fd-calculator">FD calculator</a><a href="ppf-calculator">PPF calculator</a><a href="swp-calculator">SWP calculator</a><a href="retirement-calculator">Retirement calculator</a><a href="home-loan-emi-calculator">Home loan EMI calculator</a><a href="car-personal-loan-emi-calculator">Car and personal loan EMI calculator</a><a href="loan-prepayment-calculator">Loan prepayment calculator</a><a href="income-tax-calculator">Income tax calculator</a><a href="option-profit-loss-calculator">Option P&amp;L calculator</a><a href="brokerage-charges-calculator">Brokerage and charges calculator</a><a href="position-size-calculator">Position size calculator</a><a href="fo-margin-calculator">F&amp;O margin calculator</a><a href="capital-gains-tax-calculator">Capital gains tax calculator</a><a href="rd-calculator">RD calculator</a><a href="step-up-sip-calculator">Step-up SIP calculator</a><a href="ssy-calculator">Sukanya Samriddhi (SSY) calculator</a><a href="nps-calculator">NPS calculator</a><a href="hra-calculator">HRA exemption calculator</a><a href="goal-planner-calculator">Goal planner calculator</a><a href="cagr-calculator">CAGR calculator</a><a href="inflation-calculator">Inflation calculator</a><a href="gratuity-calculator">Gratuity calculator</a></nav>
+<nav aria-label="Guides"><a href="repo-rate-hike-home-loan-emi">Repo rate at 6%: what it does to your EMI</a><a href="old-vs-new-tax-regime-break-even">Old or new tax regime: the break-even</a><a href="prepay-home-loan-or-invest">Prepay the home loan or invest?</a><a href="real-return-after-tax-and-inflation">Is your FD beating inflation?</a><a href="what-fo-trading-really-costs">What F&amp;O trading really costs</a><a href="sip-returns-table">SIP returns table: ₹500 to ₹10,000</a></nav>
+<p>Results are estimates for education and planning only, not financial, tax or investment advice. Check with a qualified adviser before you decide. <a href="disclaimer">Read the disclaimer</a>.</p>
+<p>&copy; 2026 NiveshCalc</p>
+</div></footer>
+<script src="js/finance.js?v=8f1490ce" defer></script>
+<script src="js/app.js?v=271ac94e" defer></script>
+</body>
+</html>
