@@ -20,6 +20,7 @@ Every calculator page has sliders and number boxes, instant results in Indian nu
 - `js/finance.js`: all the maths, as pure functions with no page code. Works in the browser and in Node.
 - `js/app.js`: reads the inputs, calls `finance.js`, draws the results, chart and table, and runs the dark mode switch.
 - `tests/finance.test.js`: unit tests that compare every calculator with known results.
+- `tests/links.test.js`: checks that links between pages use the final address and lead to a page that exists.
 - `tools/calculators.py`: the content of every calculator page (inputs, example, formula, FAQs and so on).
 - `tools/sip_pages.py`: the fixed-amount SIP pages (₹500, ₹1,000, ₹2,000, ₹5,000 and ₹10,000 a month). Each has its own write-up and FAQs; the tables are worked out with the same maths as `sip()`. Add new ones a few a week, each with its own angle, never in bulk.
 - `tools/build.py`: the shared layout. Writes every `.html` page, `sitemap.xml`, `robots.txt` and `manifest.json`.
@@ -37,6 +38,12 @@ python3 tools/make_icons.py # only if you change the icons
 ```
 
 `contact.html` holds the contact email and is left alone by the build unless you set the `SITE_EMAIL` environment variable to your address before running `build.py`.
+
+## Page addresses
+
+Cloudflare Pages serves `sip-calculator.html` at `/sip-calculator` and redirects the `.html` address there. In `tools/` keep writing links as `sip-calculator.html`; `build.py` publishes them without `.html`, so visitors and search engines go straight to the final address. In `contact.html`, which is edited by hand, leave `.html` out of links. `tests/links.test.js` checks this.
+
+Because of this, links between pages do not work if you open the files by double-clicking them or use a basic web server. To browse the site on your own computer run `npx serve` in this folder.
 
 ## Adding a new calculator
 

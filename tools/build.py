@@ -18,6 +18,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import sys
 from datetime import date
 
@@ -67,7 +68,8 @@ def strip_tags(s):
 
 def clean(path):
     """Public URL of a page. Cloudflare Pages serves x.html at /x and 308-redirects /x.html there,
-    so canonical, og:url, schema and sitemap use the address without .html."""
+    so canonical, og:url, schema and sitemap use the address without .html.
+    page() does the same for the links between pages."""
     if path == "index.html":
         return DOMAIN + "/"
     return DOMAIN + "/" + (path[:-5] if path.endswith(".html") else path)
@@ -130,6 +132,8 @@ def page(path, title, desc, body, calc=None, schemas=None, scripts=False, ads=Tr
 </body>
 </html>
 """
+    # Content links to files (sip-calculator.html); publish the final address (sip-calculator).
+    out = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', r'href="\1\2"', out)
     with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
         f.write(out)
 
