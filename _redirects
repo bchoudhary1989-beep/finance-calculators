@@ -1,0 +1,11 @@
+# Five SIP-amount pages were combined into one guide in December 2026.
+/sip-500-per-month /sip-returns-table#sip-500 301
+/sip-1000-per-month /sip-returns-table#sip-1000 301
+/sip-2000-per-month /sip-returns-table#sip-2000 301
+/sip-5000-per-month /sip-returns-table#sip-5000 301
+/sip-10000-per-month /sip-returns-table#sip-10000 301
+/sip-500-per-month.html /sip-returns-table#sip-500 301
+/sip-1000-per-month.html /sip-returns-table#sip-1000 301
+/sip-2000-per-month.html /sip-returns-table#sip-2000 301
+/sip-5000-per-month.html /sip-returns-table#sip-5000 301
+/sip-10000-per-month.html /sip-returns-table#sip-10000 301

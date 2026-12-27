@@ -9,14 +9,9 @@ R = "&#8377;"
 CATEGORIES = [
     ("investment", "Investment"),
     ("loans", "Loans"),
-    ("tax", "Tax"),
+    ("tax", "Tax and salary"),
     ("trading", "Trading"),
 ]
-
-COMING_SOON = {
-    "trading": ["Option profit and loss", "Brokerage and charges (STT, GST, stamp duty)",
-                "Position size", "F&amp;O margin", "Capital gains tax"],
-}
 
 
 def field(id, label, value, mn, mx, step, hint="", money=False):
@@ -55,6 +50,20 @@ def example(intro, rows, outro):
     body = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows)
     return f"<p>{intro}</p>\n<div class=\"scroll\"><table><tbody>{body}</tbody></table></div>\n<p>{outro}</p>"
 
+
+
+def _inflation_rows():
+    """India's yearly CPI inflation (World Bank) and what Rs 1,000 of goods in 2014 cost each year."""
+    out, cost = [], 1000.0
+    for year, rate in CPI_INDIA:
+        cost *= 1 + rate / 100
+        out.append(f"<tr><td>{year}</td><td>{rate:.2f}%</td><td>{R}{cost:,.0f}</td></tr>")
+    return "".join(out)
+
+
+CPI_INDIA = [(2015, 4.91), (2016, 4.95), (2017, 3.33), (2018, 3.94), (2019, 3.73), (2020, 6.62),
+             (2021, 5.13), (2022, 6.70), (2023, 5.65), (2024, 4.95), (2025, 2.40)]
+INFLATION_ROWS = _inflation_rows()
 
 GROWTH_HEAD = ["Year", "Invested", "Returns", "Value"]
 
@@ -182,13 +191,13 @@ dict(
 <h3>Cumulative and payout FDs</h3>
 <p>In a non-cumulative FD, interest is paid out monthly or quarterly instead of being reinvested, so there is no compounding. Your total interest is then roughly principal &times; rate &times; years. That suits retirees who need regular income, but it ends with less money than a cumulative FD at the same rate.</p>
 <h3>Tax on FD interest</h3>
-<p>FD interest is fully taxable at your income tax slab rate in the year it accrues, even if you only receive it at maturity. Banks deduct TDS of 10% once your interest from that bank crosses {R}50,000 in a year, or {R}1,00,000 for senior citizens. If your total income is below the taxable limit, you can submit Form 15G, or Form 15H if you are a senior citizen, to avoid TDS.</p>
+<p>FD interest is fully taxable at your income tax slab rate in the year it accrues, even if you only receive it at maturity. Banks deduct TDS of 10% once your interest from that bank crosses {R}50,000 in a year, or {R}1,00,000 for senior citizens. If your total income is below the taxable limit, you can give the bank Form 121 to stop TDS. It replaced Forms 15G and 15H from 1 April 2026, and one form now covers all ages.</p>
 <h3>Things to keep in mind</h3>
 <p>Senior citizens usually get an extra 0.25% to 0.50%. Breaking an FD early typically costs a penalty of around 0.5% to 1% on the rate. Deposits in each bank are insured by DICGC up to {R}5 lakh per depositor, including interest, so consider spreading large sums across banks.</p>""",
     faqs=[
         ("How often do banks compound FD interest?", "Most Indian banks compound FD interest every quarter. Some small finance banks and NBFCs compound monthly or yearly, so check your bank's terms and change the compounding option to match."),
         ("Is FD interest taxable?", "Yes. FD interest is added to your income and taxed at your slab rate every year, even in a cumulative FD where you receive it only at maturity."),
-        ("When does the bank deduct TDS on an FD?", "Banks deduct 10% TDS when your FD interest from that bank crosses ₹50,000 in a financial year, or ₹1,00,000 for senior citizens. If your income is below the taxable limit, submit Form 15G or 15H."),
+        ("When does the bank deduct TDS on an FD?", "Banks deduct 10% TDS when your FD interest from that bank crosses ₹50,000 in a financial year, or ₹1,00,000 for senior citizens. If your income is below the taxable limit, give the bank Form 121, which replaced Forms 15G and 15H from April 2026."),
         ("Is my FD safe if the bank fails?", "DICGC insures deposits up to ₹5 lakh per depositor in each bank, including interest. Amounts above that are not insured, so spread large sums across banks."),
         ("What happens if I break my FD early?", "You usually get the rate for the period the money actually stayed, minus a penalty of around 0.5% to 1%. Tax-saving five-year FDs cannot be broken early."),
     ],
@@ -360,7 +369,7 @@ dict(
 <h3>What changes your EMI</h3>
 <p>Three things drive the EMI: the amount, the rate and the tenure. A longer tenure lowers the EMI but sharply raises total interest. On {R}50 lakh at 8.5%, a 30-year loan cuts the EMI to about {R}38,446 but pushes total interest above {R}88 lakh. A shorter tenure does the opposite. Even a 0.25% lower rate saves a meaningful sum over 20 years, so it is worth negotiating or switching lenders when rates fall.</p>
 <h3>Floating rates and prepayment</h3>
-<p>Most Indian home loans are floating rate and linked to an external benchmark such as the RBI repo rate. When the rate changes, your lender usually adjusts the tenure and keeps the EMI the same, though you can ask to change the EMI instead. Banks cannot charge a prepayment penalty on floating-rate home loans taken by individuals, so part-prepaying in the early years is one of the most effective ways to cut total interest.</p>
+<p>Most Indian home loans are floating rate and linked to an external benchmark such as the RBI repo rate. The RBI raised the repo rate from 5.25% to 6% between October and December 2026, so many EMIs are being reset now; our <a href="repo-rate-hike-home-loan-emi.html">guide to the rate rise</a> shows the cost of each choice. When the rate changes, your lender usually adjusts the tenure and keeps the EMI the same, though you can ask to change the EMI instead. Banks cannot charge a prepayment penalty on floating-rate home loans taken by individuals, so part-prepaying in the early years is one of the most effective ways to cut total interest.</p>
 <h3>Tax benefits</h3>
 <p>Under the old tax regime, you can claim up to {R}2 lakh a year on interest for a self-occupied home under Section 24(b), and principal repayment counts toward the {R}1.5 lakh Section 80C limit. The new regime does not allow these deductions for a self-occupied home. Our <a href="income-tax-calculator.html">income tax calculator</a> shows which regime works better for you.</p>
 <h3>Before you borrow</h3>
@@ -560,7 +569,6 @@ CALCS.append(dict(
 
 
 # ============================================================== Batch 3: trading and capital gains
-COMING_SOON.clear()
 RATES_DATE = "14 December 2026"
 
 
@@ -615,7 +623,8 @@ dict(
 <p><strong>Net premium</strong> tells you whether you pay to enter (debit) or receive money (credit). Credit strategies such as short straddles look attractive because you collect premium up front, but check the maximum loss before you trade.</p>
 <p>This is the payoff on expiry day only. Before expiry the option's price also depends on time left and volatility, so your actual profit or loss when you exit early will differ.</p>""",
     prose="""<h2>How the option P&amp;L calculator works</h2>
-<p>An option gives the buyer the right, but not the obligation, to buy (call) or sell (put) the underlying at the strike price on expiry. Index and stock options on NSE are European and cash-settled, so on expiry you simply receive or pay the difference between the settlement price and the strike. That makes the payoff at expiry easy to draw, which is exactly what this calculator does.</p>
+<p>An option gives the buyer the right, but not the obligation, to buy (call) or sell (put) the underlying at the strike price on expiry. All options on NSE are European style, so they can be exercised only at expiry. Index options such as Nifty are settled in cash: you receive or pay the difference between the settlement price and the strike. That makes the payoff at expiry easy to draw, which is exactly what this calculator does.</p>
+<p><strong>Stock options are different.</strong> Since October 2019 they are settled in shares. If you hold an in-the-money stock option to expiry, you must take or give delivery of the full lot, which needs far more money than the premium. Most traders close stock options before expiry for this reason. The payoff shown here is still the right profit or loss at the expiry price.</p>
 <h3>Common strategies to try</h3>
 <p><strong>Long call or put:</strong> one leg, limited loss, large possible profit. <strong>Bull call or bear put spread:</strong> buy one strike and sell another to cut the cost. <strong>Short straddle or strangle:</strong> sell a call and a put to collect premium when you expect little movement; the loss is unlimited. <strong>Iron condor:</strong> a short strangle with bought wings to cap the loss. Set Action to Off for legs you don't need.</p>
 <h3>Costs and tax</h3>
@@ -894,7 +903,7 @@ dict(
 <h3>Bank RD</h3>
 <p>Bank RDs run from 6 months to 10 years. Rates are usually the same as the bank's FD rate for that term, and senior citizens often get about 0.5% more. Missing an instalment usually costs a small penalty, and breaking the RD early means a lower rate.</p>
 <h3>Tax on RD interest</h3>
-<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses {R}50,000 in a year ({R}1 lakh for senior citizens). You can submit Form 15G or 15H if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator.html">PPF calculator</a>.</p>
+<p>RD interest is added to your income and taxed at your slab rate, under both regimes. Banks deduct 10% TDS when your total interest from the bank crosses {R}50,000 in a year ({R}1 lakh for senior citizens). You can give the bank Form 121 (which replaced Forms 15G and 15H in April 2026) if your income is below the taxable limit. For a tax-free option with a similar idea, see our <a href="ppf-calculator.html">PPF calculator</a>.</p>
 <h3>RD or SIP?</h3>
 <p>An RD gives a fixed, guaranteed return. A <a href="sip-calculator.html">mutual fund SIP</a> can earn more over long periods, but returns go up and down. Many people use an RD for goals within 1 to 3 years and a SIP for longer goals.</p>""",
     faqs=[
@@ -1029,7 +1038,7 @@ dict(
 <p>The line below the results says how much of the lump sum is tax-free. Up to 60% of the corpus is tax-free; anything you take above that is taxed at your slab rate.</p>
 <p>NPS returns depend on how your money is split between equity, corporate bonds and government bonds, and on your fund manager. Annuity rates change with interest rates. Treat the result as an estimate.</p>""",
     prose="""<h2>How the National Pension System works</h2>
-<p>The National Pension System (NPS) is a retirement scheme regulated by the Pension Fund Regulatory and Development Authority (PFRDA). Any Indian citizen aged 18 to 70 can open an account and contribute until they exit. Your money is invested by a pension fund manager you choose, in equity, corporate bonds and government bonds, in a mix you pick or one that shifts towards safety as you age.</p>
+<p>The National Pension System (NPS) is a retirement scheme regulated by the Pension Fund Regulatory and Development Authority (PFRDA). Any Indian citizen aged 18 to 85 can open an account (the upper limit was 70 before December 2025) and contribute until they exit. Your money is invested by a pension fund manager you choose, in equity, corporate bonds and government bonds, in a mix you pick or one that shifts towards safety as you age.</p>
 <h3>Exit rules from December 2025</h3>
 <p>PFRDA changed the exit rules for non-government subscribers in December 2025. At 60, or after 15 years in the scheme, you can take up to 80% of the corpus as a lump sum and must use at least 20% to buy an annuity. If the corpus is &#8377;8 lakh or less, you can take all of it. Between &#8377;8 lakh and &#8377;12 lakh, extra options let you take &#8377;6 lakh at once and the rest in instalments. Leaving before 60 and before 15 years still needs 80% to go into an annuity, unless the corpus is &#8377;5 lakh or less. Government employees follow different rules.</p>
 <h3>Tax</h3>
@@ -1096,5 +1105,207 @@ dict(
         ("Do I need my landlord's PAN for HRA?", "Yes, if the rent is more than ₹1 lakh in a year. Below that, rent receipts and the rental agreement are enough for most employers."),
     ],
     related=["income-tax-calculator.html", "home-loan-emi-calculator.html", "nps-calculator.html", "capital-gains-tax-calculator.html"],
+),
+])
+
+# ============================================================== Batch 5: gratuity, CAGR, inflation, goal planner
+CALCS.extend([
+# ============================================================== Goal planner
+dict(
+    slug="goal-planner-calculator.html", cat="investment", calc="goal", name="Goal planner",
+    tile="The monthly SIP you need for a house, college or any goal.",
+    title="Goal Planner Calculator: Monthly SIP Needed for Any Goal",
+    desc="Free goal planner for India. Enter what a goal costs today and see its future price after inflation, and the monthly SIP or one-time amount you need to reach it.",
+    h1="Goal Planner Calculator",
+    lead="Enter what your goal costs today. See what it will cost when you need it, and how much to invest each month to get there.",
+    inputs=field("cost", "Cost of the goal today (&#8377;)", 2500000, 50000, 50000000, 50000, money=True)
+         + field("inf", "Price rise for this goal (% a year)", 8, 0, 15, 0.5, "College fees often rise faster than general prices")
+         + field("years", "Years until you need the money", 15, 1, 40, 1)
+         + field("rate", "Expected return (% a year)", 11, 1, 20, 0.1)
+         + plain("sav", "Already saved for this goal (&#8377;)", 300000)
+         + field("step", "Yearly increase in SIP (%)", 0, 0, 20, 1),
+    results=status_results([("Cost when you need it", "r-target", False), ("Your savings will grow to", "r-sav", False),
+                            ("Or invest once today", "r-lump", False), ("Monthly SIP needed", "r-total", True)], ("You put in", "Returns")),
+    chart="How the goal fund builds up", legend=("You put in", "Returns"), head=["Year", "SIP a month", "Put in so far", "Value"],
+    formula="""<p class="formula"><strong>Future cost = Cost today &times; (1 + g)<sup>t</sup></strong></p>
+<p class="formula"><strong>SIP = Gap &times; i &divide; [((1 + i)<sup>n</sup> &minus; 1) &times; (1 + i)]</strong></p>
+<p>g is the yearly price rise and t the number of years. The gap is the future cost minus what your present savings will grow to. i is the monthly return (yearly rate &divide; 12 &divide; 100) and n is the number of months. If you add a yearly increase, the calculator finds the first-year SIP that fills the same gap when it rises once every 12 months.</p>""",
+    example=example("Farah's son is 3. An engineering degree of the kind she has in mind costs &#8377;25 lakh today, and she expects fees to rise 8% a year. She has &#8377;3 lakh saved and assumes an 11% return.", [
+        ("Cost in 15 years", "25,00,000 &times; 1.08<sup>15</sup> = &#8377;79,30,423"),
+        ("Her &#8377;3 lakh grows to", "&#8377;15,50,396"),
+        ("Gap to fill", "&#8377;63,80,026"),
+        ("<strong>Monthly SIP</strong>", "<strong>&#8377;13,904</strong>"),
+        ("Or, rising 10% a year", "&#8377;7,946 in the first year")],
+        "If Farah had planned for &#8377;25 lakh, the price today, she would have been short by more than &#8377;54 lakh. The price rise is the largest part of the plan."),
+    read="""<p><strong>Cost when you need it</strong> is the real target, in future rupees. <strong>Monthly SIP needed</strong> fills the gap left after your present savings grow. <strong>Or invest once today</strong> is the single amount that would do the same job.</p>
+<p>If the SIP is too high, change one thing at a time. Two more years usually helps more than one extra point of return, and it is a change you control. A yearly increase of 5% to 10% lowers the starting figure sharply.</p>
+<p>Then test a bad case: lower the return by 2 points. If the plan falls apart, save a little more now.</p>""",
+    prose="""<h2>How to plan for a goal</h2>
+<p>A goal plan has three parts: what the thing costs today, how fast that price is rising, and how long you have. People are usually careful with the first and forget the second. This calculator puts the price rise in front, because over 10 years or more it often matters more than the return you earn.</p>
+<h3>Which price rise to use</h3>
+<p>General retail prices in India rose about 4.75% a year on average between 2015 and 2025. Your goal may move differently. College and school fees at private institutions have often risen faster, so many planners use 8% to 10%. Weddings and travel are commonly planned at 6% to 7%. For a house, look at prices in that area rather than a national figure.</p>
+<h3>Match the investment to the time</h3>
+<p><strong>Under 3 years:</strong> use a recurring deposit or a liquid fund and enter 6% to 7%. Shares can fall 30% in a year, and you would have no time to recover. <strong>3 to 7 years:</strong> a hybrid fund, at 8% to 9%. <strong>Over 7 years:</strong> mostly equity funds, at 10% to 12%.</p>
+<h3>Move to safety before the date</h3>
+<p>From about three years before the goal, shift the money in steps from equity to deposits or debt funds. You give up some return so that one bad market does not decide whether the fees are paid. The calculator uses one steady return, so choose a figure slightly below your equity estimate to allow for this.</p>
+<h3>One goal, one fund</h3>
+<p>Keep a separate SIP for each goal. When a goal has a name, you are less likely to spend it on something else, and you can see at a glance which one is behind. For retirement, use the <a href="retirement-calculator.html">retirement calculator</a> instead, because that money is spent over many years and not in one go.</p>
+<h3>What is left out</h3>
+<p>Tax on gains is not included. For an equity fund it can take up to 12.5% of the gains above &#8377;1.25 lakh a year, so add a margin of 5% to 8% to the target for a large goal.</p>""",
+    faqs=[
+        ("How do I calculate the SIP needed for a goal?", "Raise today's cost by the yearly price rise to get the future cost, subtract what your present savings will grow to, and find the monthly amount that grows to the difference. The calculator does all three steps."),
+        ("What inflation rate should I use for education?", "Many planners use 8% to 10% for private college fees, which have often risen faster than general prices. If you know what the course cost five years ago, our CAGR calculator gives the actual rate for that college."),
+        ("What return should I expect?", "For goals more than 7 years away in equity funds, 10% to 12% is a common assumption. For 3 to 7 years use 8% to 9%, and for shorter goals use a deposit rate."),
+        ("Is it better to invest once or monthly?", "If you already have the one-time amount shown, investing it early gives it the most time. Most people do not, and a monthly SIP suits a salary. You can also do both: enter the one-time part as money already saved."),
+        ("What if I miss the target?", "Check the plan once a year. If you are behind, raise the SIP, push the date by a year, or plan to pay a part from income or an education loan. Taking more risk to catch up in the last few years is the worst fix."),
+    ],
+    related=["sip-calculator.html", "step-up-sip-calculator.html", "inflation-calculator.html", "ssy-calculator.html"],
+),
+# ============================================================== CAGR
+dict(
+    slug="cagr-calculator.html", cat="investment", calc="cagr", name="CAGR",
+    tile="The yearly growth rate between any two values.",
+    title="CAGR Calculator: Yearly Return on Shares, Funds, Gold or Property",
+    desc="Free CAGR calculator. Turn a start value, an end value and a period into a yearly growth rate, so you can compare shares, mutual funds, gold, property and FDs fairly.",
+    h1="CAGR Calculator",
+    lead="Find the yearly growth rate of any investment, so that you can compare a flat held for 9 years with a share held for 3.",
+    inputs=plain("start", "Value at the start (&#8377;)", 200000)
+         + plain("end", "Value at the end (&#8377;)", 350000)
+         + field("yrs", "Years held", 5, 0, 50, 1)
+         + field("mon", "Extra months", 0, 0, 11, 1),
+    results=status_results([("Gain or loss", "r-gain", False), ("Total return", "r-abs", False), ("Money grew", "r-mult", False),
+                            ("CAGR", "r-total", True)], ("Start value", "Growth")),
+    chart="The steady path between the two values", legend=("Start value", "Growth"), head=["Year", "Value at this CAGR", "Gain so far"],
+    formula="""<p class="formula"><strong>CAGR = (End value &divide; Start value)<sup>1 &divide; t</sup> &minus; 1</strong></p>
+<p>t is the time in years; 5 years and 6 months is 5.5. CAGR stands for compound annual growth rate. It answers one question: if the investment had grown by the same percentage every year, what would that percentage be?</p>""",
+    example=example("Joseph bought shares for &#8377;2,00,000. Five years later they are worth &#8377;3,50,000.", [
+        ("End &divide; start", "3,50,000 &divide; 2,00,000 = 1.75"),
+        ("Total return", "75%"),
+        ("CAGR", "1.75<sup>1/5</sup> &minus; 1"),
+        ("<strong>Yearly growth</strong>", "<strong>11.84%</strong>")],
+        "Dividing 75% by 5 gives 15% a year, which is wrong. At a true 15% a year, &#8377;2 lakh would have become about &#8377;4.02 lakh. The simple average ignores compounding and makes every long holding look better than it was."),
+    read="""<p><strong>Total return</strong> is the growth over the whole period. <strong>CAGR</strong> turns it into a yearly rate. Use CAGR, not total return, to compare two things held for different lengths of time.</p>
+<p>The table and chart show the smooth path that joins your two values. The real path was almost certainly bumpier. Two funds can have the same CAGR while one of them fell 40% on the way.</p>
+<p>To judge whether the result is good, compare it with what an FD paid in those years, and with inflation.</p>""",
+    prose="""<h2>When to use CAGR, and when not to</h2>
+<p>CAGR works when money went in once and came out once: a lump sum in a fund, a plot of land, a gold chain, or a company's sales between two years. It needs only two values and a period.</p>
+<h3>Do not use it for a SIP</h3>
+<p>In a SIP each instalment is invested for a different length of time, so there is no single start value. If you put &#8377;10,000 a month for 5 years, total &#8377;6 lakh, and have &#8377;8.2 lakh, the CAGR formula gives about 6.4%. The true yearly return is about 12%, because on average each rupee was invested for only about half the period. For a SIP, use XIRR, which your fund statement shows and any spreadsheet can work out.</p>
+<h3>Count all the costs</h3>
+<p>For property, add stamp duty, registration, brokerage and major repairs to the start value. Subtract selling costs from the end value. If you earned rent, or dividends that you did not reinvest, CAGR on price alone understates your return. A flat bought for &#8377;60 lakh and sold for &#8377;1 crore after 9 years looks like 5.8% a year. With 8% of buying costs added, it is 4.9%.</p>
+<h3>Watch the start and end dates</h3>
+<p>CAGR depends heavily on the two dates chosen. A fund measured from the bottom of a crash looks brilliant, and the same fund measured from a peak looks poor. When you see a high CAGR in an advertisement, check the dates. Rolling returns, which average many different start dates, are a fairer test.</p>
+<h3>Short periods mislead</h3>
+<p>A share that rises 10% in two months has a CAGR of about 77%. Nobody should expect that to continue. For periods under a year, look at the total return only.</p>
+<h3>Compare after inflation</h3>
+<p>A CAGR of 7% when prices rose 5% a year means you became about 2% richer each year. Our <a href="real-return-after-tax-and-inflation.html">guide to real returns</a> shows how tax and inflation change the picture.</p>""",
+    faqs=[
+        ("What is a good CAGR?", "It depends on the risk. Compare it with what a bank FD paid over the same years, and with an index fund if you took share-market risk. Beating inflation by a few points a year over a long period is a good result."),
+        ("What is the difference between CAGR and absolute return?", "Absolute or total return is the growth over the whole period, such as 75%. CAGR is the yearly rate that gives the same result, such as 11.84% a year for 5 years."),
+        ("What is the difference between CAGR and XIRR?", "CAGR handles one amount in and one amount out. XIRR handles many payments on different dates, such as a SIP. For a single investment with one sale they give the same answer."),
+        ("Can CAGR be negative?", "Yes. If the end value is below the start value, the CAGR is negative. For example, ₹1 lakh falling to ₹80,000 in 2 years is a CAGR of about −10.6%."),
+        ("How do I calculate CAGR in Excel?", "Type =(end/start)^(1/years)-1 with your own numbers or cell names, and format the cell as a percentage. For example, =(350000/200000)^(1/5)-1 gives 11.84%."),
+    ],
+    related=["lumpsum-calculator.html", "sip-calculator.html", "inflation-calculator.html", "capital-gains-tax-calculator.html"],
+),
+# ============================================================== Inflation
+dict(
+    slug="inflation-calculator.html", cat="investment", calc="inflation", name="Inflation",
+    tile="What today's money will buy, and what things will cost.",
+    title="Inflation Calculator India: Future Cost and Value of Money",
+    desc="Free inflation calculator for India. See what something will cost in 5 to 40 years, how much buying power your cash loses, and India's yearly inflation since 2015.",
+    h1="Inflation Calculator",
+    lead="See what something that costs a certain amount today will cost later, and how much your idle cash will lose.",
+    inputs=field("amt", "Amount today (&#8377;)", 100000, 100, 10000000, 100, money=True)
+         + field("rate", "Inflation (% a year)", 6, 1, 15, 0.1, "6.17% in November 2026; about 4.75% a year from 2015 to 2025")
+         + field("years", "Number of years", 15, 1, 40, 1),
+    results=status_results([("Cost today", "r-now", False), ("Price rise", "r-extra", False), ("What the same cash will buy", "r-buys", False),
+                            ("Cost in the future", "r-total", True)], ("Cost today", "Price rise")),
+    chart="Rising cost and shrinking cash", legend=("What it will cost", "What the same cash will buy"), head=["Year", "Cost", "Buying power of the cash"],
+    formula="""<p class="formula"><strong>Future cost = Amount &times; (1 + r)<sup>t</sup></strong></p>
+<p class="formula"><strong>Buying power = Amount &divide; (1 + r)<sup>t</sup></strong></p>
+<p>r is the yearly inflation rate as a decimal and t is the number of years. The first line tells you how much you will need. The second tells you what an amount kept in cash will be worth, in today's prices.</p>""",
+    example=example("Lakshmi's family spends &#8377;1,00,000 a month. She wants to know what the same life will cost in 15 years if prices rise 6% a year.", [
+        ("Growth in prices", "1.06<sup>15</sup> = 2.397"),
+        ("<strong>Same monthly expenses in 15 years</strong>", "<strong>&#8377;2,39,656</strong>"),
+        ("What &#8377;1,00,000 in cash will buy then", "&#8377;41,727 worth of today's goods"),
+        ("Buying power lost", "58%")],
+        "At 5% instead of 6% the monthly figure would be &#8377;2,07,893. One point of inflation, over 15 years, changes her plan by more than &#8377;31,000 a month."),
+    read="""<p><strong>Cost in the future</strong> is what you will pay for the same thing. <strong>What the same cash will buy</strong> is the other side: the value, in today's prices, of money you simply keep.</p>
+<p>In the chart one line rises and the other falls. The space between them is what your savings have to earn just to keep up.</p>
+<p>A quick check is the rule of 72: divide 72 by the inflation rate to find how many years prices take to double. At 6% it is 12 years.</p>""",
+    prose="""<h2>Inflation in India, year by year</h2>
+<p>These are the World Bank's yearly averages of consumer price inflation for India:</p>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Inflation</th><th>Cost of what was &#8377;1,000 in 2014</th></tr></thead><tbody>""" + INFLATION_ROWS + """</tbody></table></div>
+<p>Over these 11 years prices rose by about two-thirds, which is 4.75% a year. The rate is not steady. It was only 2.4% in 2025, then climbed through 2026 to 6.17% in November, with food prices up 9.04%.</p>
+<h3>Which rate should you enter?</h3>
+<p>For a general long-term plan, 5% to 6% is reasonable. The Reserve Bank of India aims to keep inflation near 4%, within a band of 2% to 6%, but actual inflation has often been above 4%. Use a higher rate for things that rise faster. Do not enter the latest month's figure for a 20-year plan; use an average.</p>
+<h3>Your inflation is not the official number</h3>
+<p>The Consumer Price Index follows a fixed basket for an average household. In November 2026 it rose 6.74% in villages and 5.46% in cities, because rural families spend more of their income on food. To find your own rate, compare this year's bank and card statements with last year's for the same kind of spending, and use the <a href="cagr-calculator.html">CAGR calculator</a> for longer gaps.</p>
+<h3>What inflation does to savings</h3>
+<p>Money in a savings account at 2.5% loses ground every year. Even a 7% FD can fall behind after tax. Our <a href="real-return-after-tax-and-inflation.html">guide to real returns</a> has the figures for each tax slab. Loans work the other way: with a fixed EMI, inflation slowly makes each payment easier as your income rises.</p>
+<h3>Where to use the result</h3>
+<p>Use the future cost as the target for a goal in the <a href="goal-planner-calculator.html">goal planner</a>. For income after you stop working, the <a href="retirement-calculator.html">retirement calculator</a> applies inflation to every year of retirement.</p>""",
+    faqs=[
+        ("What is the current inflation rate in India?", "Retail (CPI) inflation was 6.17% in November 2026, up from 6.09% in October. The figure for December is due on 12 January 2027."),
+        ("What will ₹1 lakh be worth in 20 years?", "At 6% inflation, ₹1 lakh kept as cash will buy what about ₹31,180 buys today. Put another way, you would need about ₹3.21 lakh to buy what ₹1 lakh buys now."),
+        ("What average inflation rate should I use for planning?", "Between 5% and 6% suits most long-term plans in India. The average from 2015 to 2025 was about 4.75% a year, but the years 2008 to 2013 were much higher, at 8% to 12%."),
+        ("How is inflation measured in India?", "The Ministry of Statistics tracks the prices of a basket of goods and services every month in the Consumer Price Index. The present series uses 2024 as the base year. Inflation is the change from the same month a year earlier."),
+        ("How can I protect my savings from inflation?", "Keep only short-term money in cash and savings accounts. For long-term money, tax-free schemes such as PPF have stayed a little ahead of average inflation, and equity has done better over long periods, with more ups and downs."),
+    ],
+    related=["goal-planner-calculator.html", "retirement-calculator.html", "cagr-calculator.html", "fd-calculator.html"],
+),
+# ============================================================== Gratuity
+dict(
+    slug="gratuity-calculator.html", cat="tax", calc="gratuity", name="Gratuity",
+    tile="Gratuity under the new labour code, with the 50% wage rule.",
+    reviewed="Rules checked on 27 December 2026: Code on Social Security, 2020, in force from 21 November 2025, and the Labour Ministry's FAQs.",
+    title="Gratuity Calculator 2026: New Labour Code Rules and 50% Wage Rule",
+    desc="Free gratuity calculator for 2026. Works out gratuity under the Code on Social Security, including the 50% wage rule, fixed-term jobs after one year and the ₹20 lakh cap.",
+    h1="Gratuity Calculator",
+    lead="Find the gratuity your employer owes you when you leave, under the rules in force since 21 November 2025.",
+    inputs=select("type", "Why the job is ending", [("regular", "Resignation or retirement", True), ("fixed", "Fixed-term contract ended", False), ("death", "Death or disablement", False)])
+         + plain("basic", "Last basic pay and DA, a month (&#8377;)", 50000)
+         + plain("allow", "All other allowances, a month (&#8377;)", 70000, "HRA, conveyance, special allowance and employer PF; not gratuity itself")
+         + field("yrs", "Completed years of service", 12, 0, 45, 1)
+         + field("mon", "Extra months", 7, 0, 11, 1, "More than 6 months counts as a full year"),
+    results=status_results([("Wages used", "r-wages", False), ("Service counted", "r-years", False), ("For each year of service", "r-per", False),
+                            ("Gratuity", "r-total", True)], ("Gratuity", "Room left under &#8377;20 lakh")),
+    chart="Gratuity by years of service", legend=("Gratuity at your present wages",), head=["Years of service", "Gratuity", "Above the &#8377;20 lakh cap"],
+    table_title="If you left after this many years",
+    formula="""<p class="formula"><strong>Gratuity = Wages &times; 15 &divide; 26 &times; Years of service</strong></p>
+<p>15 stands for 15 days' pay and 26 for the working days in a month. A last part year counts as a full year only if it is longer than six months. The result is capped at &#8377;20 lakh.</p>
+<p class="formula"><strong>Wages = Basic + DA + (Allowances &minus; 50% of total pay, if above zero)</strong></p>
+<p>This second line is the big change made by the labour codes. If your allowances are more than half of your total pay, the extra part is counted as wages.</p>""",
+    example=example("Arvind leaves his company after 12 years and 7 months. His pay is &#8377;1,20,000 a month: &#8377;50,000 basic and &#8377;70,000 in allowances.", [
+        ("Half of total pay", "1,20,000 &times; 50% = &#8377;60,000"),
+        ("Allowances above that", "70,000 &minus; 60,000 = &#8377;10,000"),
+        ("Wages used", "50,000 + 10,000 = &#8377;60,000"),
+        ("Service counted", "12 years 7 months = 13 years"),
+        ("<strong>Gratuity</strong>", "<strong>60,000 &times; 15 &divide; 26 &times; 13 = &#8377;4,50,000</strong>")],
+        "Under the old rule only his basic pay counted, and he would have got &#8377;3,75,000. The 50% rule is worth &#8377;75,000 to him."),
+    read="""<p><strong>Wages used</strong> is the monthly figure the law applies, which may be higher than your basic pay. <strong>Service counted</strong> is your service after rounding. <strong>Gratuity</strong> is what the employer must pay, at most &#8377;20 lakh.</p>
+<p>If you are a few months short of a rounding point, look at the figure for one more year of service. Leaving at 9 years 5 months instead of 9 years 7 months costs a full year's gratuity.</p>
+<p>The table uses your present wages for every row. As gratuity is based on your <em>last</em> pay, each increment raises the amount for all past years too.</p>""",
+    prose="""<h2>Gratuity rules after the labour codes</h2>
+<p>Gratuity is a one-time payment an employer makes to thank an employee for long service. The Code on Social Security, 2020 replaced the Payment of Gratuity Act, 1972 on 21 November 2025. The formula is the same. Two things around it changed: what counts as wages, and how fixed-term staff are treated.</p>
+<h3>The 50% wage rule</h3>
+<p>Many companies kept basic pay low and paid the rest as allowances, which kept gratuity low. Now allowances that go above half of total pay are added back to wages. The Labour Ministry's own example is an employee paid &#8377;60,000 with &#8377;20,000 as basic and DA. Half of the pay is &#8377;30,000, so &#8377;10,000 of the &#8377;40,000 allowances is added back and wages become &#8377;30,000. The ministry says this applies to your whole period of service if you leave on or after 21 November 2025, not only to the years after that date.</p>
+<h3>Who gets it</h3>
+<p><strong>Regular employees</strong> need five years of continuous service. <strong>Fixed-term employees</strong> qualify after one year, when the contract ends. There is no minimum if an employee dies or is disabled; the money goes to the nominee or the employee. Contract workers hired through a contractor are not fixed-term employees, and the contractor pays them after five years.</p>
+<h3>Is 4 years and 8 months enough?</h3>
+<p>It may be. A year of continuous service can be met by working 240 days in it, and some courts have allowed gratuity on that basis to people who left in their fifth year. Other employers insist on the full five years. This calculator uses the plain five-year test. If you are close, stay until the date or get legal advice first.</p>
+<h3>Tax</h3>
+<p>Gratuity of government employees is fully tax-free. For others it is tax-free up to the lowest of the amount received, the amount by formula, and &#8377;20 lakh over your whole working life. This holds in both tax regimes. The income tax law still refers to the old gratuity Act, and we have not found an official note on how the 50% wage rule affects the exemption, so ask your employer or a tax adviser if your allowances are large. Gratuity paid above the limit is taxed as salary.</p>
+<h3>When it must be paid</h3>
+<p>The employer has 30 days from the date it becomes payable, and owes interest after that. An employer can hold it back only for damage or loss you caused, or if you were dismissed for violence or a serious offence. States may have their own rules on procedure, so forms can differ.</p>""",
+    faqs=[
+        ("How is gratuity calculated in 2026?", "Multiply your last monthly wages by 15, divide by 26, and multiply by your years of service. Wages are basic pay plus DA, plus any allowances above half of your total pay."),
+        ("Can I get gratuity after one year?", "Only if you were on a fixed-term contract that has run for at least one year and has ended. Regular employees still need five years of service, except in case of death or disablement."),
+        ("What is the maximum gratuity?", "₹20 lakh under the law. An employer may pay more by its own policy or agreement, but the part above ₹20 lakh is taxable. Government employees follow separate rules."),
+        ("Do 5 years and 7 months count as 6 years?", "Yes. A last part of more than six months counts as a full year. Exactly six months or less is dropped, so 5 years and 6 months counts as 5."),
+        ("Does gratuity come out of my salary?", "It should not be deducted from the pay you receive. Many companies show a gratuity amount, about 4.81% of basic pay, inside the CTC. That is the employer's cost, and you receive it only if you qualify."),
+    ],
+    related=["income-tax-calculator.html", "hra-calculator.html", "nps-calculator.html", "retirement-calculator.html"],
 ),
 ])

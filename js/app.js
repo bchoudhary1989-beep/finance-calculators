@@ -449,6 +449,74 @@
         }));
       });
     },
+    gratuity: function () {
+      bind(['type', 'basic', 'allow', 'yrs', 'mon'], function () {
+        var o = { type: $('type').value, basic: num('basic'), allowances: num('allow'), years: Math.round(num('yrs')), months: Math.min(Math.round(num('mon')), 11) };
+        var g = F.gratuity(o), st = $('r-status');
+        set('r-wages', inr(g.wages)); set('r-years', g.counted + (g.counted === 1 ? ' year' : ' years'));
+        set('r-per', inr(g.perYear)); set('r-total', inr(g.payable)); set('r-words', words(g.payable));
+        if (st) st.textContent = !g.eligible ? 'Not payable yet: this kind of job needs at least ' + g.minYears + (g.minYears === 1 ? ' year' : ' years') + ' of service.'
+          : g.capped ? 'The formula gives ' + inr(g.formula) + ', but the law caps gratuity at ₹20 lakh. Your employer may choose to pay more.'
+          : g.addBack > 0 ? 'Your allowances are more than half of your pay, so ' + inr(g.addBack) + ' of them is added to your wages.'
+          : 'Your basic pay and DA are at least half of your pay, so nothing is added to your wages.';
+        bar(g.payable, F.GRATUITY_CAP);
+        var ys = [1, 3, 5, 7, 10, 15, 20, 25, 30, 35], res = ys.map(function (y) {
+          return F.gratuity({ type: o.type, basic: o.basic, allowances: o.allowances, years: y, months: 0 });
+        });
+        chart(ys.map(function (y) { return y + 'y'; }), [{ cls: 's1', values: res.map(function (x) { return x.payable; }) }], { label: 'Gratuity by years of service' });
+        rows(ys.map(function (y, i) { return [y, res[i].eligible ? inr(res[i].payable) : 'Not payable', res[i].eligible ? inr(Math.max(res[i].formula - res[i].payable, 0)) : '–']; }));
+      });
+    },
+    cagr: function () {
+      bind(['start', 'end', 'yrs', 'mon'], function () {
+        var a = num('start'), b = num('end'), t = Math.round(num('yrs')) + Math.min(Math.round(num('mon')), 11) / 12;
+        var c = F.cagr(a, b, t), st = $('r-status');
+        if (!c) { if (st) st.textContent = 'Enter a start value, an end value and a period above zero.'; return; }
+        var sign = function (v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d) + '%'; };
+        set('r-gain', (c.gain < 0 ? '−' : '') + inr(Math.abs(c.gain))); set('r-abs', sign(c.absolute, 1));
+        set('r-mult', c.multiple.toFixed(2) + ' times'); set('r-total', sign(c.cagr, 2)); set('r-words', 'a year, compounded');
+        if (st) st.textContent = t < 1 ? 'The period is under a year, so the CAGR stretches a short result to a full year. Use the total return instead.'
+          : c.cagr > 0 ? 'At this rate money doubles in about ' + c.doubling.toFixed(1) + ' years.'
+          : c.cagr < 0 ? 'The investment lost value, so the yearly rate is negative.' : 'The value did not change.';
+        bar(a, Math.max(a, b));
+        chart(c.yearly.map(function (y) { return 'Y' + +y.year.toFixed(1); }), [
+          { cls: 's1', values: c.yearly.map(function (y) { return Math.min(a, y.value); }) },
+          { cls: 's2', values: c.yearly.map(function (y) { return Math.max(y.value - a, 0); }) }
+        ], { label: 'Value each year at the steady CAGR' });
+        rows(c.yearly.map(function (y) { return [+y.year.toFixed(2), inr(y.value), (y.value < a ? '−' : '') + inr(Math.abs(y.value - a))]; }));
+      });
+    },
+    inflation: function () {
+      bind(['amt', 'rate', 'years'], function () {
+        var a = num('amt'), v = F.inflation(a, num('rate'), Math.round(num('years')));
+        set('r-now', inr(a)); set('r-extra', inr(v.extra)); set('r-total', inr(v.cost)); set('r-words', words(v.cost));
+        set('r-buys', inr(v.buys));
+        set('r-status', inr(a) + ' kept as cash would lose ' + v.lostPct.toFixed(0) + '% of its buying power.');
+        bar(a, v.cost);
+        chart(v.yearly.map(function (y) { return 'Y' + y.year; }), [
+          { cls: 'l1', values: v.yearly.map(function (y) { return y.cost; }) }, { cls: 'l2', values: v.yearly.map(function (y) { return y.buys; }) }
+        ], { lines: true, label: 'Rising cost and falling buying power by year' });
+        rows(v.yearly.map(function (y) { return [y.year, inr(y.cost), inr(y.buys)]; }));
+      });
+    },
+    goal: function () {
+      bind(['cost', 'inf', 'years', 'rate', 'sav', 'step'], function () {
+        var o = { costToday: num('cost'), inflationPct: num('inf'), years: Math.round(num('years')), ratePct: num('rate'), savings: num('sav'), stepPct: num('step') };
+        if (!o.years || !o.ratePct) return;
+        var g = F.goal(o), st = $('r-status');
+        set('r-target', inr(g.target)); set('r-sav', inr(g.savingsFV)); set('r-lump', inr(g.lumpsum));
+        set('r-total', inr(g.sip)); set('r-words', o.stepPct ? 'in year 1, rising ' + o.stepPct + '% a year' : 'every month for ' + o.years + ' years');
+        if (st) st.textContent = !g.gap ? 'Your savings are on track to cover this goal on their own.'
+          : o.stepPct ? 'Without the yearly increase you would need ' + inr(g.flatSip) + ' a month from the start.'
+          : 'Raising the SIP by 10% a year would let you start at ' + inr(F.goal(Object.assign({}, o, { stepPct: 10 })).sip) + ' a month.';
+        bar(g.invested, Math.max(g.target, g.invested));
+        chart(g.yearly.map(function (y) { return 'Y' + y.year; }), [
+          { cls: 's1', values: g.yearly.map(function (y) { return y.invested; }) },
+          { cls: 's2', values: g.yearly.map(function (y) { return Math.max(y.value - y.invested, 0); }) }
+        ], { label: 'Progress towards the goal by year' });
+        rows(g.yearly.map(function (y) { return [y.year, inr(y.monthly), inr(y.invested), inr(y.value)]; }));
+      });
+    },
     tax: function () {
       bind(['salary', 'other', 'age', 'd80c', 'd80d', 'hra', 'hli', 'dother'], function () {
         var t = F.incomeTax({ salary: num('salary'), other: num('other'), age: parseInt($('age').value, 10) || 0,
